@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin | Botania Coffee & Eatery</title>
+  
+  <meta name="description" content="Dashboard Pengelola Botania Coffee & Eatery: Manajemen Jadwal Reservasi, Pesanan F&B, Katalog Menu, dan Laporan Penjualan." />
+  <meta name="theme-color" content="#0f241c" />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            botania: {
+              DEFAULT: '#17382d',
+              dark: '#0f241c',
+              light: '#255243',
+              deep: '#0a1a14',
+            },
+            gold: {
+              DEFAULT: '#c5a46d',
+              light: '#dfc89b',
+              dark: '#9e7f4c',
+            },
+            cream: {
+              DEFAULT: '#faf7f2',
+              warm: '#f3efe6',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-stone-100 text-stone-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ADMIN TOP HEADER -->
+  <header class="bg-botania-dark text-white sticky top-0 z-40 border-b border-white/10 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gold text-botania-dark flex items-center justify-center font-bold shadow">
+          <i data-lucide="shield" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="font-serif font-bold text-base leading-tight">Botania Admin Suite</h1>
+          <p class="text-[10px] text-gold-light uppercase tracking-wider">Pusat Kendali Bisnis Restoran</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-4">
+        <a href="./index.html" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+          <i data-lucide="home" class="w-3.5 h-3.5"></i>
+          <span>Website Utama</span>
+        </a>
+        <a href="./upload-foto.html" target="_blank" class="px-3.5 py-1.5 rounded-full bg-gold hover:bg-gold-dark text-white text-xs font-bold flex items-center gap-1.5 transition shadow">
+          <i data-lucide="image" class="w-3.5 h-3.5"></i>
+          <span>Studio Foto</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN ADMIN WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    
+    <!-- STATS OVERVIEW CARDS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0">
+          <i data-lucide="wallet" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <p class="text-[11px] font-bold text-stone-400 uppercase tracking-wider">Total Penjualan</p>
+          <h3 class="text-xl font-bold text-stone-900 mt-0.5" id="stat-revenue">Rp 12.450.000</h3>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-800 flex items-center justify-center shrink-0">
+          <i data-lucide="calendar" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <p class="text-[11px] font-bold text-stone-400 uppercase tracking-wider">Total Reservasi</p>
+          <h3 class="text-xl font-bold text-stone-900 mt-0.5" id="stat-reservations">4 Jadwal</h3>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-800 flex items-center justify-center shrink-0">
+          <i data-lucide="utensils" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <p class="text-[11px] font-bold text-stone-400 uppercase tracking-wider">Pesanan F&B</p>
+          <h3 class="text-xl font-bold text-stone-900 mt-0.5" id="stat-orders">6 Pesanan</h3>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-800 flex items-center justify-center shrink-0">
+          <i data-lucide="users" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <p class="text-[11px] font-bold text-stone-400 uppercase tracking-wider">Okupansi Meja</p>
+          <h3 class="text-xl font-bold text-stone-900 mt-0.5">82% (Peak)</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABS NAVIGATION -->
+    <div class="bg-white rounded-2xl p-2 border border-stone-200 shadow-sm flex flex-wrap gap-2 text-xs font-semibold">
+      <button type="button" class="tab-btn px-4 py-2 rounded-xl bg-botania text-white shadow-sm transition" data-tab="reservations">
+        📅 Kelola Reservasi & Jadwal
+      </button>
+      <button type="button" class="tab-btn px-4 py-2 rounded-xl text-stone-600 hover:bg-stone-100 transition" data-tab="orders">
+        🍳 Pesanan F&B Dapur
+      </button>
+      <button type="button" class="tab-btn px-4 py-2 rounded-xl text-stone-600 hover:bg-stone-100 transition" data-tab="menu">
+        🍽 Menu & Ketersediaan Stok
+      </button>
+      <button type="button" class="tab-btn px-4 py-2 rounded-xl text-stone-600 hover:bg-stone-100 transition" data-tab="reports">
+        📊 Laporan Penjualan
+      </button>
+    </div>
+
+    <!-- TAB 1: RESERVATIONS & SCHEDULE EDITOR -->
+    <div id="tab-sec-reservations" class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-100 pb-3">
+        <div>
+          <h2 class="font-serif font-bold text-lg text-stone-900">Daftar Jadwal Reservasi</h2>
+          <p class="text-xs text-stone-500">Ubah jadwal hasil kesepakatan chat WhatsApp (0851-5620-4526) di sini.</p>
+        </div>
+        <span class="text-xs text-stone-400">Admin WhatsApp: 0851-5620-4526</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b border-stone-200 text-stone-400 uppercase text-[10px]">
+              <th class="py-3 px-3">Kode ID</th>
+              <th class="py-3 px-3">Nama Tamu</th>
+              <th class="py-3 px-3">Paket & Area</th>
+              <th class="py-3 px-3">Jadwal Kedatangan</th>
+              <th class="py-3 px-3">Status DP</th>
+              <th class="py-3 px-3 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="table-reservations-body" class="divide-y divide-stone-100">
+            <!-- Dynamic rows -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 2: KITCHEN ORDERS -->
+    <div id="tab-sec-orders" class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4 hidden">
+      <div class="border-b border-stone-100 pb-3">
+        <h2 class="font-serif font-bold text-lg text-stone-900">Antrean Pesanan Dapur F&B</h2>
+        <p class="text-xs text-stone-500">Kelola status pesanan dari pelanggan (Dine-In & Takeaway).</p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b border-stone-200 text-stone-400 uppercase text-[10px]">
+              <th class="py-3 px-3">Kode Order</th>
+              <th class="py-3 px-3">Layanan</th>
+              <th class="py-3 px-3">Rincian Hidangan</th>
+              <th class="py-3 px-3">Total</th>
+              <th class="py-3 px-3">Status Pembuatan</th>
+              <th class="py-3 px-3 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="table-orders-body" class="divide-y divide-stone-100">
+            <!-- Dynamic rows -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: MENU & STOCK MANAGER -->
+    <div id="tab-sec-menu" class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4 hidden">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+        <div>
+          <h2 class="font-serif font-bold text-lg text-stone-900">Manajemen Harga & Stok Menu</h2>
+          <p class="text-xs text-stone-500">Atur ketersediaan menu atau perbarui harga rupiah/USD.</p>
+        </div>
+        <a href="./upload-foto.html" target="_blank" class="px-3 py-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-bold hover:bg-emerald-100 transition flex items-center gap-1">
+          <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+          <span>Ganti Foto Menu</span>
+        </a>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b border-stone-200 text-stone-400 uppercase text-[10px]">
+              <th class="py-3 px-3">Foto & Nama</th>
+              <th class="py-3 px-3">Kategori</th>
+              <th class="py-3 px-3">Harga IDR</th>
+              <th class="py-3 px-3">Harga USD</th>
+              <th class="py-3 px-3">Status Stok</th>
+              <th class="py-3 px-3 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="table-menu-body" class="divide-y divide-stone-100">
+            <!-- Dynamic rows -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 4: REPORTS -->
+    <div id="tab-sec-reports" class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4 hidden">
+      <div class="border-b border-stone-100 pb-3">
+        <h2 class="font-serif font-bold text-lg text-stone-900">Ringkasan Laporan Penjualan</h2>
+        <p class="text-xs text-stone-500">Statistik penjualan harian, mingguan, dan kontribusi kategori.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+        <div class="p-5 bg-stone-50 rounded-2xl border border-stone-200 space-y-3">
+          <h3 class="font-bold text-stone-900">Penjualan Berdasarkan Kategori</h3>
+          <div class="space-y-2">
+            <div class="flex justify-between">
+              <span>Main Course (Beef Short Ribs, Salmon)</span>
+              <span class="font-bold">42%</span>
+            </div>
+            <div class="w-full bg-stone-200 h-2 rounded-full overflow-hidden">
+              <div class="bg-botania h-full w-[42%]"></div>
+            </div>
+
+            <div class="flex justify-between pt-2">
+              <span>Signature Coffee & Tea</span>
+              <span class="font-bold">35%</span>
+            </div>
+            <div class="w-full bg-stone-200 h-2 rounded-full overflow-hidden">
+              <div class="bg-gold h-full w-[35%]"></div>
+            </div>
+
+            <div class="flex justify-between pt-2">
+              <span>Pastry & Dessert</span>
+              <span class="font-bold">23%</span>
+            </div>
+            <div class="w-full bg-stone-200 h-2 rounded-full overflow-hidden">
+              <div class="bg-amber-600 h-full w-[23%]"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 bg-stone-50 rounded-2xl border border-stone-200 space-y-3">
+          <h3 class="font-bold text-stone-900">Ringkasan Pembayaran</h3>
+          <div class="space-y-2">
+            <div class="flex justify-between py-1 border-b border-stone-200">
+              <span class="text-stone-500">QRIS ShopeePay:</span>
+              <span class="font-bold text-stone-900">Rp 8.950.000 (72%)</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-stone-200">
+              <span class="text-stone-500">Direct WhatsApp Cash/Transfer:</span>
+              <span class="font-bold text-stone-900">Rp 3.500.000 (28%)</span>
+            </div>
+            <div class="flex justify-between py-1 font-bold text-botania">
+              <span>Total Penerimaan:</span>
+              <span>Rp 12.450.000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODAL EDIT JADWAL RESERVASI -->
+  <div id="modal-edit-schedule" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-stone-200 space-y-4 text-xs">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+        <h3 class="font-serif font-bold text-base text-stone-900">Ubah Jadwal Reservasi (Admin)</h3>
+        <button type="button" id="btn-close-edit-modal" class="text-stone-400 hover:text-stone-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="form-edit-schedule" class="space-y-3">
+        <input type="hidden" id="edit-booking-id" />
+        
+        <div>
+          <label class="block font-bold text-stone-700 mb-1">Tanggal Baru:</label>
+          <input type="date" id="edit-booking-date" required class="w-full px-3 py-2 bg-stone-50 border border-stone-300 rounded-xl" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-stone-700 mb-1">Jam Baru (10.00 - 22.00 WIB):</label>
+          <input type="text" id="edit-booking-time" placeholder="19:00" required class="w-full px-3 py-2 bg-stone-50 border border-stone-300 rounded-xl" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-stone-700 mb-1">Status Reservasi:</label>
+          <select id="edit-booking-status" class="w-full px-3 py-2 bg-stone-50 border border-stone-300 rounded-xl font-bold">
+            <option value="Dikonfirmasi">Dikonfirmasi</option>
+            <option value="Jadwal Diubah (Dikonfirmasi via WA)">Jadwal Diubah (Dikonfirmasi via WA)</option>
+            <option value="Selesai">Selesai</option>
+            <option value="Dibatalkan">Dibatalkan</option>
+          </select>
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-botania text-white font-bold rounded-xl hover:bg-emerald-950 transition shadow">
+          Simpan Pembaruan Jadwal
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- SCRIPT FOR ADMIN DASHBOARD -->
+  <script>
+    // Tab switching
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const sections = {
+      reservations: document.getElementById('tab-sec-reservations'),
+      orders: document.getElementById('tab-sec-orders'),
+      menu: document.getElementById('tab-sec-menu'),
+      reports: document.getElementById('tab-sec-reports')
+    };
+
+    tabBtns.forEach(btn => {
+      btn.onclick = () => {
+        const tab = btn.dataset.tab;
+        tabBtns.forEach(b => {
+          b.className = "tab-btn px-4 py-2 rounded-xl text-stone-600 hover:bg-stone-100 transition";
+        });
+        btn.className = "tab-btn px-4 py-2 rounded-xl bg-botania text-white shadow-sm transition";
+
+        Object.keys(sections).forEach(k => {
+          if (k === tab) sections[k].classList.remove('hidden');
+          else sections[k].classList.add('hidden');
+        });
+      };
+    });
+
+    function showToast(msg) {
+      const c = document.getElementById('toast-container');
+      const t = document.createElement('div');
+      t.className = 'px-4 py-2.5 bg-botania-dark text-white rounded-xl text-xs font-semibold shadow-lg border border-gold/40 flex items-center gap-2';
+      t.innerHTML = `<span>✓</span> <span>${msg}</span>`;
+      c.appendChild(t);
+      setTimeout(() => t.remove(), 3000);
+    }
+
+    // Reservations Table
+    function renderReservations() {
+      const tbody = document.getElementById('table-reservations-body');
+      const raw = localStorage.getItem('botania_reservations');
+      const list = raw ? JSON.parse(raw) : [
+        { id: "BOT-RES-9022", customerName: "Bambang & Istri", packageName: "Candlelight Dinner (2 Pax)", area: "The Glass House", date: "2026-11-25", time: "19:00", dpPaid: true, status: "Dikonfirmasi" }
+      ];
+
+      document.getElementById('stat-reservations').textContent = `${list.length} Jadwal`;
+
+      tbody.innerHTML = list.map(item => `
+        <tr class="hover:bg-stone-50 transition">
+          <td class="py-3 px-3 font-mono font-bold text-botania">${item.id}</td>
+          <td class="py-3 px-3 font-bold text-stone-800">${item.customerName || '-'}</td>
+          <td class="py-3 px-3 text-stone-600">${item.packageName}<br><span class="text-[10px] text-stone-400">${item.area || ''}</span></td>
+          <td class="py-3 px-3"><strong>${item.date}</strong><br><span class="text-stone-400">${item.time} WIB</span></td>
+          <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${item.dpPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${item.status}</span></td>
+          <td class="py-3 px-3 text-right">
+            <button type="button" class="btn-open-reschedule px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold" data-id="${item.id}" data-date="${item.date}" data-time="${item.time}" data-status="${item.status}">
+              Ubah Jadwal
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('.btn-open-reschedule').forEach(b => {
+        b.onclick = () => {
+          document.getElementById('edit-booking-id').value = b.dataset.id;
+          document.getElementById('edit-booking-date').value = b.dataset.date;
+          document.getElementById('edit-booking-time').value = b.dataset.time;
+          document.getElementById('edit-booking-status').value = b.dataset.status;
+          document.getElementById('modal-edit-schedule').classList.remove('hidden');
+        };
+      });
+    }
+
+    document.getElementById('btn-close-edit-modal').onclick = () => {
+      document.getElementById('modal-edit-schedule').classList.add('hidden');
+    };
+
+    document.getElementById('form-edit-schedule').onsubmit = (e) => {
+      e.preventDefault();
+      const id = document.getElementById('edit-booking-id').value;
+      const raw = localStorage.getItem('botania_reservations');
+      const list = raw ? JSON.parse(raw) : [];
+      const item = list.find(it => it.id === id);
+      if (item) {
+        item.date = document.getElementById('edit-booking-date').value;
+        item.time = document.getElementById('edit-booking-time').value;
+        item.status = document.getElementById('edit-booking-status').value;
+        localStorage.setItem('botania_reservations', JSON.stringify(list));
+        showToast(`Jadwal ${id} berhasil diperbarui!`);
+      }
+      document.getElementById('modal-edit-schedule').classList.add('hidden');
+      renderReservations();
+    };
+
+    // Orders Table
+    function renderOrders() {
+      const tbody = document.getElementById('table-orders-body');
+      const raw = localStorage.getItem('botania_orders');
+      const list = raw ? JSON.parse(raw) : [
+        { id: "BOT-ORD-8812", tableOrPickup: "Dine-In (Meja 08)", items: [{ name: "Beef Short Ribs Mee Sua", qty: 2 }], total: 318560, status: "Sedang Dimasak" }
+      ];
+
+      document.getElementById('stat-orders').textContent = `${list.length} Pesanan`;
+
+      tbody.innerHTML = list.map(item => `
+        <tr class="hover:bg-stone-50 transition">
+          <td class="py-3 px-3 font-mono font-bold text-botania">${item.id}</td>
+          <td class="py-3 px-3 text-stone-700 font-semibold">${item.tableOrPickup || '-'}</td>
+          <td class="py-3 px-3 text-stone-600">${item.items ? item.items.map(i => `${i.name} (${i.qty}x)`).join(', ') : '-'}</td>
+          <td class="py-3 px-3 font-bold text-stone-900">Rp ${(item.total || 0).toLocaleString('id-ID')}</td>
+          <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">${item.status}</span></td>
+          <td class="py-3 px-3 text-right">
+            <button type="button" class="btn-advance-status px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 font-bold hover:bg-emerald-100" data-id="${item.id}">
+              Update Status
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('.btn-advance-status').forEach(b => {
+        b.onclick = () => {
+          const raw = localStorage.getItem('botania_orders');
+          const list = raw ? JSON.parse(raw) : [];
+          const item = list.find(it => it.id === b.dataset.id);
+          if (item) {
+            if (item.status === 'Menunggu Diproses') item.status = 'Sedang Dimasak';
+            else if (item.status === 'Sedang Dimasak') item.status = 'Siap Saji/Diambil';
+            else item.status = 'Selesai';
+            localStorage.setItem('botania_orders', JSON.stringify(list));
+            showToast(`Status ${item.id} diubah ke ${item.status}`);
+            renderOrders();
+          }
+        };
+      });
+    }
+
+    // Menu Table
+    function renderMenu() {
+      const tbody = document.getElementById('table-menu-body');
+      const raw = localStorage.getItem('botania_menu');
+      const list = raw ? JSON.parse(raw) : [];
+
+      tbody.innerHTML = list.slice(0, 10).map(item => `
+        <tr class="hover:bg-stone-50 transition">
+          <td class="py-3 px-3 flex items-center gap-2">
+            <img src="${item.image}" alt="${item.name}" class="w-8 h-8 rounded-lg object-cover" />
+            <span class="font-bold text-stone-900">${item.name}</span>
+          </td>
+          <td class="py-3 px-3 text-stone-500 uppercase text-[10px]">${item.category}</td>
+          <td class="py-3 px-3 font-bold text-stone-800">Rp ${item.idrPrice.toLocaleString('id-ID')}</td>
+          <td class="py-3 px-3 font-mono text-stone-600">$${item.usdPrice.toFixed(2)}</td>
+          <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Tersedia</span></td>
+          <td class="py-3 px-3 text-right">
+            <a href="./upload-foto.html" target="_blank" class="text-emerald-800 hover:underline font-bold text-[11px]">Edit Foto</a>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    renderReservations();
+    renderOrders();
+    renderMenu();
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Foto & Media | Botania Coffee & Eatery</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            botania: {
+              DEFAULT: '#17382d',
+              dark: '#0f241c',
+              light: '#255243',
+              deep: '#0a1a14',
+            },
+            gold: {
+              DEFAULT: '#c5a46d',
+              light: '#dfc89b',
+              dark: '#9e7f4c',
+            },
+            cream: {
+              DEFAULT: '#faf7f2',
+              warm: '#f3efe6',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Checkerboard canvas transparency preview */
+    .canvas-container {
+      background-image: 
+        linear-gradient(45deg, #e9ecef 25%, transparent 25%), 
+        linear-gradient(-45deg, #e9ecef 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, #e9ecef 75%), 
+        linear-gradient(-45deg, transparent 75%, #e9ecef 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    }
+    input[type=range] {
+      accent-color: #17382d;
+    }
+  </style>
+</head>
+<body class="bg-cream text-stone-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ========================================================
+       TOP HEADER & NAVIGATION
+       ======================================================== -->
+  <header class="bg-botania-dark text-white border-b border-white/10 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gold text-botania-dark flex items-center justify-center font-bold shadow">
+          <i data-lucide="image-plus" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="font-serif font-bold text-base sm:text-lg leading-tight">Botania Studio Foto & Media</h1>
+          <p class="text-[11px] text-gold-light uppercase tracking-wider">Unggah, Edit & Ganti Foto Website</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a 
+          href="./index.html#admin" 
+          class="px-3 sm:px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition"
+        >
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Kembali ke Dashboard Admin</span>
+          <span class="sm:hidden">Admin</span>
+        </a>
+        <a 
+          href="./index.html" 
+          target="_blank" 
+          class="px-3 sm:px-3.5 py-1.5 rounded-full bg-gold hover:bg-gold-dark text-white text-xs font-bold flex items-center gap-1.5 transition shadow"
+        >
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Lihat Live Website</span>
+          <span class="sm:hidden">Website</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       MAIN STUDIO WORKSPACE
+       ======================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    
+    <!-- Top Hero Info Card -->
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold mb-2">
+          Sistem Penggantian Foto Otomatis (Live Real-Time)
+        </span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-botania">Kelola Foto Menu, Ruangan & Event</h2>
+        <p class="text-xs sm:text-sm text-stone-500 mt-1 max-w-2xl leading-relaxed">
+          Unggah foto baru dari komputer/HP atau masukkan tautan URL gambar. Anda dapat memutar, memperbesar (*zoom*), menyesuaikan proporsi, serta mengaplikasikan filter pencahayaan hangat khas estetika Botania Glass House. Hasilnya dapat langsung diterapkan ke website tanpa perlu mengubah kode sumber.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <button 
+          type="button" 
+          id="btn-reset-defaults" 
+          class="px-4 py-2.5 bg-stone-100 hover:bg-red-50 hover:text-red-700 text-stone-600 rounded-xl text-xs font-semibold border border-stone-200 transition flex items-center gap-1.5"
+          title="Kembalikan seluruh foto menu dan fasilitas ke foto bawaan awal pabrik"
+        >
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>Reset Semua Foto ke Awal</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2 Column Layout: Left (Upload & Canvas Editor) | Right (Target Selection & Live Preview) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- LEFT COLUMN: UPLOAD & CANVAS EDITOR (7 COLS) -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- STEP 1: UPLOAD / SOURCE PHOTO -->
+        <div class="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-3 mb-4">
+            <h3 class="font-serif font-bold text-lg text-stone-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-botania text-white text-xs flex items-center justify-center font-sans font-bold">1</span>
+              Pilih / Upload Foto
+            </h3>
+            
+            <!-- Source Selector Tabs -->
+            <div class="flex bg-stone-100 p-1 rounded-xl text-xs">
+              <button type="button" id="tab-src-file" class="px-3 py-1 rounded-lg font-bold bg-white text-botania shadow-sm transition">
+                Upload File Lokal
+              </button>
+              <button type="button" id="tab-src-url" class="px-3 py-1 rounded-lg font-medium text-stone-600 hover:text-stone-900 transition">
+                Input Link URL
+              </button>
+            </div>
+          </div>
+
+          <!-- File Upload Dropzone -->
+          <div id="section-src-file">
+            <label 
+              id="dropzone"
+              class="border-2 border-dashed border-stone-300 hover:border-botania bg-stone-50 hover:bg-emerald-50/40 rounded-2xl p-8 flex flex-col items-center justify-center cursor-pointer transition text-center group"
+            >
+              <input type="file" id="file-input" accept="image/*" class="hidden" />
+              <div class="w-16 h-16 rounded-full bg-white group-hover:bg-emerald-100 text-stone-400 group-hover:text-botania flex items-center justify-center shadow-sm mb-3 transition">
+                <i data-lucide="cloud-upload" class="w-8 h-8"></i>
+              </div>
+              <h4 class="font-bold text-sm text-stone-800">Klik untuk Pilih Foto atau Tarik & Lepas (Drag & Drop)</h4>
+              <p class="text-xs text-stone-400 mt-1">Mendukung format JPG, PNG, WEBP, GIF (Rekomendasi maks. 10MB)</p>
+              <span class="mt-4 px-4 py-2 bg-botania text-white text-xs font-semibold rounded-full group-hover:scale-105 transition shadow">
+                Pilih Berkas Dari Komputer / HP
+              </span>
+            </label>
+          </div>
+
+          <!-- URL Input Box -->
+          <div id="section-src-url" class="hidden space-y-3">
+            <label class="block text-xs font-bold text-stone-700 uppercase">Masukkan Tautan / Link Gambar Eksternal:</label>
+            <div class="flex gap-2">
+              <input 
+                type="url" 
+                id="url-input" 
+                placeholder="https://images.unsplash.com/... atau link foto online lainnya" 
+                class="flex-1 px-3.5 py-2.5 text-xs bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-botania focus:outline-none"
+              />
+              <button 
+                type="button" 
+                id="btn-load-url" 
+                class="px-4 py-2.5 bg-botania text-white text-xs font-bold rounded-xl hover:bg-emerald-950 transition"
+              >
+                Muat Foto
+              </button>
+            </div>
+            <p class="text-[11px] text-stone-400">Pastikan tautan dapat diakses secara publik (*direct image URL*).</p>
+          </div>
+
+          <!-- Quick Preset Sample Photos for Fast Testing -->
+          <div class="mt-4 pt-3 border-t border-stone-100 flex items-center gap-2 overflow-x-auto pb-1 text-xs">
+            <span class="text-stone-400 text-[11px] shrink-0 font-medium">Contoh Siap Pakai:</span>
+            <button type="button" class="sample-photo-btn px-2.5 py-1 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg shrink-0 text-[11px] transition" data-url="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=800&auto=format&fit=crop">
+              ☕ Latte Art
+            </button>
+            <button type="button" class="sample-photo-btn px-2.5 py-1 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg shrink-0 text-[11px] transition" data-url="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?q=80&w=800&auto=format&fit=crop">
+              🍜 Short Ribs
+            </button>
+            <button type="button" class="sample-photo-btn px-2.5 py-1 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg shrink-0 text-[11px] transition" data-url="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=800&auto=format&fit=crop">
+              🥐 Croissant
+            </button>
+            <button type="button" class="sample-photo-btn px-2.5 py-1 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg shrink-0 text-[11px] transition" data-url="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1000&auto=format&fit=crop">
+              🌿 Glass House
+            </button>
+            <button type="button" class="sample-photo-btn px-2.5 py-1 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg shrink-0 text-[11px] transition" data-url="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=800&auto=format&fit=crop">
+              🍰 Cheesecake
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: PHOTO EDITOR & CANVAS MANIPULATION -->
+        <div class="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm space-y-5">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+            <h3 class="font-serif font-bold text-lg text-stone-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-botania text-white text-xs flex items-center justify-center font-sans font-bold">2</span>
+              Edit & Atur Penampilan Foto
+            </h3>
+            <div class="flex items-center gap-2">
+              <span id="image-dimensions-badge" class="text-[11px] font-mono text-stone-500 bg-stone-100 px-2.5 py-0.5 rounded-md border border-stone-200">
+                0 × 0 px
+              </span>
+              <button 
+                type="button" 
+                id="btn-reset-edits" 
+                class="text-[11px] font-semibold text-stone-500 hover:text-stone-900 underline ml-1"
+                title="Kembalikan rotasi dan filter foto ini ke normal"
+              >
+                Reset Edit
+              </button>
+            </div>
+          </div>
+
+          <!-- Canvas Preview Area -->
+          <div class="relative w-full h-[340px] rounded-2xl overflow-hidden canvas-container border border-stone-200 flex items-center justify-center">
+            <canvas id="photo-canvas" class="max-h-full max-w-full object-contain shadow-lg rounded-lg transition-all"></canvas>
+            
+            <div id="canvas-empty-state" class="absolute inset-0 flex flex-col items-center justify-center text-stone-400 bg-stone-50/80 pointer-events-none">
+              <i data-lucide="image" class="w-12 h-12 text-stone-300 mb-2"></i>
+              <p class="text-xs font-semibold">Pilih atau upload foto untuk mulai mengedit</p>
+            </div>
+          </div>
+
+          <!-- Editor Tool Controls -->
+          <div class="space-y-4 text-xs">
+            
+            <!-- Toolbar: Rotate, Flip, Aspect Ratio, Zoom -->
+            <div class="flex flex-wrap items-center justify-between gap-3 p-3 bg-stone-50 rounded-2xl border border-stone-200">
+              <!-- Rotation & Flip -->
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-stone-700 mr-1">Orientasi:</span>
+                <button type="button" id="btn-rotate-left" class="p-2 rounded-xl bg-white hover:bg-stone-200 text-stone-700 border border-stone-200 transition" title="Putar 90° Berlawanan Arah Jarum Jam">
+                  <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                </button>
+                <button type="button" id="btn-rotate-right" class="p-2 rounded-xl bg-white hover:bg-stone-200 text-stone-700 border border-stone-200 transition" title="Putar 90° Searah Jarum Jam">
+                  <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+                </button>
+                <button type="button" id="btn-flip-h" class="p-2 rounded-xl bg-white hover:bg-stone-200 text-stone-700 border border-stone-200 transition" title="Cermin Balik Horizontal">
+                  <i data-lucide="flip-horizontal" class="w-4 h-4"></i>
+                </button>
+                <button type="button" id="btn-flip-v" class="p-2 rounded-xl bg-white hover:bg-stone-200 text-stone-700 border border-stone-200 transition" title="Cermin Balik Vertikal">
+                  <i data-lucide="flip-vertical" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <!-- Aspect Ratio Selection -->
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-stone-700">Rasio:</span>
+                <select id="aspect-ratio-select" class="px-2.5 py-1.5 bg-white border border-stone-200 rounded-xl text-xs font-medium text-stone-700 focus:outline-none">
+                  <option value="original" selected>Asli (Bawaan)</option>
+                  <option value="1:1">1:1 Persegi (Menu Makanan)</option>
+                  <option value="4:3">4:3 Klasik (Ruangan/Fasilitas)</option>
+                  <option value="16:9">16:9 Banner (Promo & Wallpaper)</option>
+                </select>
+              </div>
+
+              <!-- Zoom Slider -->
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-stone-700">Zoom:</span>
+                <input type="range" id="zoom-slider" min="1" max="2.5" step="0.05" value="1" class="w-20 accent-emerald-800" />
+                <span id="zoom-val" class="font-mono text-[11px] text-stone-500 w-8">1.0x</span>
+              </div>
+            </div>
+
+            <!-- Botania Aesthetic Filters -->
+            <div>
+              <label class="block font-bold text-stone-700 uppercase mb-2">Preset Filter Estetika Botania:</label>
+              <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">
+                <button type="button" class="filter-preset-btn p-2 rounded-xl border border-stone-200 bg-white hover:border-botania text-center transition font-semibold" data-filter="normal">
+                  <span class="block text-xs text-stone-800">Normal</span>
+                  <span class="text-[10px] text-stone-400 font-normal">Warna Asli</span>
+                </button>
+
+                <button type="button" class="filter-preset-btn p-2 rounded-xl border border-stone-200 bg-white hover:border-botania text-center transition font-semibold" data-filter="warm-botanical">
+                  <span class="block text-xs text-amber-800">Warm Botanical</span>
+                  <span class="text-[10px] text-stone-400 font-normal">Hangat Kayu</span>
+                </button>
+
+                <button type="button" class="filter-preset-btn p-2 rounded-xl border border-stone-200 bg-white hover:border-botania text-center transition font-semibold" data-filter="glasshouse-glow">
+                  <span class="block text-xs text-emerald-800">Glass House</span>
+                  <span class="text-[10px] text-stone-400 font-normal">Cahaya Alami</span>
+                </button>
+
+                <button type="button" class="filter-preset-btn p-2 rounded-xl border border-stone-200 bg-white hover:border-botania text-center transition font-semibold" data-filter="emerald-calm">
+                  <span class="block text-xs text-teal-800">Emerald Calm</span>
+                  <span class="text-[10px] text-stone-400 font-normal">Hijau Teduh</span>
+                </button>
+
+                <button type="button" class="filter-preset-btn p-2 rounded-xl border border-stone-200 bg-white hover:border-botania text-center transition font-semibold" data-filter="candlelight">
+                  <span class="block text-xs text-orange-800">Candlelight</span>
+                  <span class="text-[10px] text-stone-400 font-normal">Golden Glow</span>
+                </button>
+
+                <button type="button" class="filter-preset-btn p-2 rounded-xl border border-stone-200 bg-white hover:border-botania text-center transition font-semibold" data-filter="vintage-90s">
+                  <span class="block text-xs text-purple-800">Back to 90's</span>
+                  <span class="text-[10px] text-stone-400 font-normal">Retro Vintage</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Fine-Tuning Sliders: Brightness, Contrast, Saturation -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <div class="p-3 bg-stone-50 rounded-2xl border border-stone-200">
+                <div class="flex justify-between font-semibold mb-1">
+                  <span>Kecerahan:</span>
+                  <span id="brightness-val" class="text-stone-500 font-mono">100%</span>
+                </div>
+                <input type="range" id="brightness-slider" min="50" max="150" value="100" class="w-full" />
+              </div>
+
+              <div class="p-3 bg-stone-50 rounded-2xl border border-stone-200">
+                <div class="flex justify-between font-semibold mb-1">
+                  <span>Kontras:</span>
+                  <span id="contrast-val" class="text-stone-500 font-mono">100%</span>
+                </div>
+                <input type="range" id="contrast-slider" min="50" max="150" value="100" class="w-full" />
+              </div>
+
+              <div class="p-3 bg-stone-50 rounded-2xl border border-stone-200">
+                <div class="flex justify-between font-semibold mb-1">
+                  <span>Saturasi:</span>
+                  <span id="saturation-val" class="text-stone-500 font-mono">100%</span>
+                </div>
+                <input type="range" id="saturation-slider" min="0" max="200" value="100" class="w-full" />
+              </div>
+            </div>
+
+            <!-- Download Button Row -->
+            <div class="flex items-center justify-between pt-2">
+              <span class="text-stone-400 text-[11px]">Ingin menyimpan berkas hasil editan ke penyimpanan lokal?</span>
+              <button 
+                type="button" 
+                id="btn-download-photo" 
+                class="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold rounded-xl transition flex items-center gap-1.5 border border-stone-300 shadow-sm"
+              >
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Download Foto Hasil Edit (JPG)</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: TARGET SELECTION & LIVE PREVIEW (5 COLS) -->
+      <div class="lg:col-span-5 space-y-6">
+        
+        <!-- STEP 3: CHOOSE TARGET & APPLY -->
+        <div class="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm space-y-5">
+          <div class="border-b border-stone-100 pb-3">
+            <h3 class="font-serif font-bold text-lg text-stone-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-botania text-white text-xs flex items-center justify-center font-sans font-bold">3</span>
+              Pilih Target Foto yang Ingin Diganti
+            </h3>
+            <p class="text-xs text-stone-500 mt-1">Pilih bagian mana di website Botania yang akan diperbarui dengan foto ini.</p>
+          </div>
+
+          <form id="apply-photo-form" class="space-y-4 text-xs">
+            
+            <!-- Category Target Selection -->
+            <div>
+              <label class="block font-bold text-stone-700 uppercase mb-1.5">Kategori Target:</label>
+              <select 
+                id="target-category-select" 
+                class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-botania font-semibold text-stone-800"
+              >
+                <option value="menu" selected>🍽 Menu Makanan & Minuman (16 Pilihan)</option>
+                <option value="facility">🏛 Fasilitas & Ruangan Glass House (5 Pilihan)</option>
+                <option value="promo">🎉 Promo & Themed Event (3 Pilihan)</option>
+                <option value="hero">🌟 Wallpaper Banner Utama Beranda</option>
+              </select>
+            </div>
+
+            <!-- Specific Item Target Selection -->
+            <div id="target-item-container">
+              <label class="block font-bold text-stone-700 uppercase mb-1.5" id="target-item-label">Pilih Item Spesifik:</label>
+              <select 
+                id="target-item-select" 
+                class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-botania font-semibold text-stone-800"
+              >
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+
+            <!-- Target Current Preview Box -->
+            <div class="p-3 bg-stone-50 rounded-2xl border border-stone-200 space-y-2">
+              <span class="text-[11px] font-bold text-stone-400 uppercase tracking-wider block">Foto yang Saat Ini Terpasang di Website:</span>
+              <div class="flex items-center gap-3">
+                <img 
+                  id="target-current-img" 
+                  src="" 
+                  alt="Current Photo" 
+                  class="w-16 h-16 rounded-xl object-cover border border-stone-300 bg-stone-200 shrink-0"
+                />
+                <div class="flex-1 min-w-0">
+                  <h5 id="target-current-title" class="font-bold text-stone-900 truncate">Pilih item</h5>
+                  <p id="target-current-sub" class="text-[11px] text-stone-500 truncate">-</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Big Apply Button -->
+            <button 
+              type="submit" 
+              id="btn-apply-replace" 
+              class="w-full py-3.5 px-6 rounded-2xl bg-botania hover:bg-emerald-950 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition transform active:scale-95"
+            >
+              <i data-lucide="check" class="w-4 h-4 text-gold"></i>
+              <span>Simpan & Terapkan Foto ke Website Sekarang</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- LIVE RESULT PREVIEW CARD -->
+        <div class="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-2">
+            <h4 class="font-serif font-bold text-sm text-stone-900 flex items-center gap-1.5">
+              <i data-lucide="eye" class="w-4 h-4 text-botania"></i>
+              <span>Simulasi Tampilan Kartu di Website</span>
+            </h4>
+            <span class="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full font-bold">
+              Live Preview
+            </span>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-stone-50">
+            <div class="h-44 w-full bg-stone-200 relative overflow-hidden">
+              <img id="live-preview-img" src="" alt="Live Preview" class="w-full h-full object-cover transition duration-300" />
+              <span id="live-preview-badge" class="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-stone-800 text-[10px] font-bold px-2 py-0.5 rounded-full border border-stone-300 shadow">
+                Preview Kartu
+              </span>
+            </div>
+            <div class="p-4 space-y-1">
+              <h4 id="live-preview-title" class="font-serif font-bold text-stone-900 text-sm">Judul Item</h4>
+              <p id="live-preview-desc" class="text-xs text-stone-500 line-clamp-2">Deskripsi item akan tampil di kartu menu atau fasilitas website.</p>
+              <div class="pt-2 flex items-center justify-between text-xs">
+                <span class="text-botania font-bold" id="live-preview-price">Rp 0</span>
+                <span class="text-[11px] text-stone-400">Botania Eatery</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- SAVED MEDIA GALLERY (LIBRARY) -->
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-100 pb-4">
+        <div>
+          <h3 class="font-serif text-xl font-bold text-stone-900 flex items-center gap-2">
+            <i data-lucide="images" class="w-5 h-5 text-gold-dark"></i>
+            <span>Galeri Media yang Pernah Diunggah</span>
+          </h3>
+          <p class="text-xs text-stone-500 mt-0.5">Daftar seluruh foto yang tersimpan di sistem lokal Botania. Klik 'Pakai' untuk memuat kembali foto ke editor.</p>
+        </div>
+        <span id="media-count-badge" class="text-xs font-bold text-stone-600 bg-stone-100 px-3 py-1.5 rounded-xl border border-stone-200 self-start sm:self-auto">
+          0 Foto Tersimpan
+        </span>
+      </div>
+
+      <div id="media-library-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ========================================================
+       FOOTER
+       ======================================================== -->
+  <footer class="bg-white border-t border-stone-200 py-6 text-center text-xs text-stone-400 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>&copy; 2026 Botania Coffee & Eatery. Sukoharjo, Jawa Tengah (Solo Raya).</p>
+      <div class="flex items-center gap-4">
+        <a href="./index.html" class="hover:text-botania font-medium transition">Halaman Utama</a>
+        <span>•</span>
+        <a href="./index.html#admin" class="hover:text-botania font-medium transition">Dashboard Admin</a>
+        <span>•</span>
+        <a href="https://wa.me/6285156204526" target="_blank" class="hover:text-emerald-700 font-semibold transition">WhatsApp: 0851-5620-4526</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- ========================================================
+       SELF-CONTAINED STUDIO FOTO SCRIPT (NO SERVER / NO CORS ISSUES)
+       ======================================================== -->
+  <script>
+    // Master Fallback Dataset for Standalone Offline Execution
+    const DEFAULT_CONFIG = {
+      brandName: "Botania Coffee & Eatery",
+      adminPhone: "085156204526",
+      usdRate: 18100
+    };
+
+    const DEFAULT_MENU_ITEMS = [
+      { id: "sc-01", name: "Botania Botanical Latte", category: "signature-coffee", usdPrice: 4.00, idrPrice: 72400, badge: "Chef's Signature", image: "https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=800&auto=format&fit=crop", desc: "Espresso Sukoharjo Highland dengan oat milk lembut, sentuhan ekstrak pandan wangi alami dan madu hutan liar." },
+      { id: "sc-02", name: "Smoked Vanilla Cold Brew", category: "signature-coffee", usdPrice: 4.00, idrPrice: 72400, badge: "Best Seller", image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?q=80&w=800&auto=format&fit=crop", desc: "Cold brew 16 jam ekstraksi lambat dengan biji kopi single origin, infused smoked vanilla pod Madagaskar." },
+      { id: "sc-03", name: "Sukoharjo Aren Macchiato", category: "signature-coffee", usdPrice: 4.00, idrPrice: 72400, badge: "Local Heritage", image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?q=80&w=800&auto=format&fit=crop", desc: "Double ristretto dipadukan dengan gula aren organik khas petani Sukoharjo dan microfoam susu segar yang velvety." },
+      { id: "sc-04", name: "Pandan Coconut Espresso Tonic", category: "signature-coffee", usdPrice: 4.00, idrPrice: 72400, badge: "Trending", image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=800&auto=format&fit=crop", desc: "Kombinasi air kelapa muda segar, tonik botanical artisan, reduksi pandan suji, dan float double espresso." },
+      
+      { id: "tn-01", name: "Hibiscus Rose Glass House Tea", category: "tea-noncoffee", usdPrice: 3.50, idrPrice: 63350, badge: "Signature Tea", image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?q=80&w=800&auto=format&fit=crop", desc: "Infusi bunga rosella organik dan kelopak mawar merah Sukoharjo dengan aroma vanila Perancis." },
+      { id: "tn-02", name: "Earl Grey Lavender Mist", category: "tea-noncoffee", usdPrice: 3.50, idrPrice: 63350, badge: "Calming", image: "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?q=80&w=800&auto=format&fit=crop", desc: "Teh hitam imperial bergamot Italia berpadu dengan kuncup lavender Perancis kering dan steamed milk yang lembut." },
+      { id: "tn-03", name: "Matcha Blossom Cloud", category: "tea-noncoffee", usdPrice: 3.50, idrPrice: 63350, badge: "Premium Matcha", image: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=800&auto=format&fit=crop", desc: "Matcha ceremonial grade asal Uji Kyoto, disajikan dengan fresh milk dan topping cold-whipped jasmine cream." },
+      { id: "tn-04", name: "Yuzu Osmanthus Sparkling", category: "tea-noncoffee", usdPrice: 3.50, idrPrice: 63350, badge: "Refreshing", image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=800&auto=format&fit=crop", desc: "Puree buah yuzu Jepang yang sitrus dan segar dipadukan dengan bunga osmanthus emas dan soda botanical dingin." },
+
+      { id: "ps-01", name: "Artisan Almond Butter Croissant", category: "pastry-snack", usdPrice: 3.00, idrPrice: 54300, badge: "Fresh Baked", image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=800&auto=format&fit=crop", desc: "Croissant mentega Perancis dipanggang ganda, diisi krim frangipane almond manis lembut dan taburan almond panggang." },
+      { id: "ps-02", name: "Pistachio Pain au Chocolat", category: "pastry-snack", usdPrice: 3.00, idrPrice: 54300, badge: "Favorite", image: "https://images.unsplash.com/photo-1623334044303-241021148842?q=80&w=800&auto=format&fit=crop", desc: "Pastry renyah berlapis dengan isian 2 batang cokelat Valrhona 70% dan pasta pistachio Sicilia murni yang gurih." },
+      { id: "ps-03", name: "Truffle Wild Mushroom Danish", category: "pastry-snack", usdPrice: 3.00, idrPrice: 54300, badge: "Savory Snack", image: "https://images.unsplash.com/photo-1608198093002-ad4e005484ec?q=80&w=800&auto=format&fit=crop", desc: "Danish gurih dengan saus cream cheese bawang putih, jamur portobello & shimeji, dan minyak truffle putih." },
+      { id: "ps-04", name: "Truffle Parmesan Hand-Cut Fries", category: "pastry-snack", usdPrice: 3.00, idrPrice: 54300, badge: "Platter Snack", image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?q=80&w=800&auto=format&fit=crop", desc: "Kentang goreng renyah bumbu rosemary, parutan keju Grana Padano melimpah, dan aroma white truffle oil." },
+
+      { id: "ds-01", name: "Matcha Basque Burnt Cheesecake", category: "dessert", usdPrice: 5.00, idrPrice: 90500, badge: "Best Seller", image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=800&auto=format&fit=crop", desc: "Cheesecake Spanyol berkulit karamel bakar dengan lumeran creamy matcha murni Uji Kyoto dan raspberry coulis." },
+      { id: "ds-02", name: "Valrhona Lava Cake with Vanilla Gelato", category: "dessert", usdPrice: 5.00, idrPrice: 90500, badge: "Warm & Rich", image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=800&auto=format&fit=crop", desc: "Kue cokelat hangat dengan lelehan cokelat hitam Valrhona Prancis dan gelato biji vanila Madagaskar dingin." },
+      { id: "ds-03", name: "Botanical Berry Pavlova", category: "dessert", usdPrice: 5.00, idrPrice: 90500, badge: "Aesthetic", image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=800&auto=format&fit=crop", desc: "Cangkang meringue renyah berpadu curd markisa asam segar, krim kocok chantilly, dan buah beri segar liar." },
+
+      { id: "mc-01", name: "Beef Short Ribs Mee Sua", category: "main-course", usdPrice: 8.00, idrPrice: 144800, badge: "Must Try (Signature)", image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?q=80&w=800&auto=format&fit=crop", desc: "Iga sapi Australia yang di-braise perlahan selama 12 jam hingga super empuk, disajikan di atas mie sua lembut dan kaldu herbal." },
+      { id: "mc-02", name: "Pan-Seared Tasmanian Salmon", category: "main-course", usdPrice: 8.00, idrPrice: 144800, badge: "Healthy & Premium", image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=800&auto=format&fit=crop", desc: "Fillet salmon Tasmania kulit garing juicy, saus krim lemon dill segar, baby asparagus panggang, dan mashed potato." },
+      { id: "mc-03", name: "Botania Wagyu Truffle Rice Bowl", category: "main-course", usdPrice: 8.00, idrPrice: 144800, badge: "Top Rated", image: "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop", desc: "Irisan daging sapi Wagyu MB7+ ditumis saus tare truffle, telur onsen lumer, dan jamur di atas nasi pulen hangat." },
+      { id: "mc-04", name: "Nasi Campur Bebek Crispy Sukoharjo", category: "main-course", usdPrice: 8.00, idrPrice: 144800, badge: "Nusantara Heritage", image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800&auto=format&fit=crop", desc: "Bebek rempah lokal Sukoharjo goreng renyah empuk, urap bunga kecombrang, sambal matah, dan sambal korek Solo." },
+
+      { id: "bd-01", name: "Paket Mornings Sunny Side-Up", category: "bundles", usdPrice: 6.00, idrPrice: 108600, badge: "Daily Promo", image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop", desc: "Pairing pagi di Glass House: 1 Signature Coffee pilihan + 1 Artisan Pastry mentega hangat. Hemat 20%!" },
+      { id: "bd-02", name: "Glass House Sunset High Tea (2 Pax)", category: "bundles", usdPrice: 15.00, idrPrice: 271500, badge: "Special Afternoon", image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=800&auto=format&fit=crop", desc: "Set sore santai untuk 2 orang: 2 Artisan Tea pot, 2 mini Basque cheesecake, 2 croissant, dan 4 savory canapes." }
+    ];
+
+    const DEFAULT_SPACES_FACILITIES = [
+      { id: "sp-glasshouse", name: "The Glass House Sanctuary", tagline: "Cahaya Alami & Ketenangan Abadi", image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1000&auto=format&fit=crop", desc: "Struktur arsitektur kaca penuh dengan kanopi tanaman paku raksasa, monstera, dan tanaman gantung bernuansa taman Eropa." },
+      { id: "sp-indoor-garden", name: "Indoor Botanical Courtyard", tagline: "Oase Hijau di Tengah Ruang Makan", image: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1000&auto=format&fit=crop", desc: "Ruang makan utama yang dikelilingi pohon ficus mini, dinding hijau pakis, dan kolam air gemericik lembut yang menenangkan." },
+      { id: "sp-meeting-room", name: "Executive Botanical Meeting Suite", tagline: "Privasi & Produktivitas Maksimal", image: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000&auto=format&fit=crop", desc: "Ruangan privat kedap suara berkapasitas hingga 20 orang dengan Smart 4K TV, internet dedicated fiber, dan layanan kopi." },
+      { id: "sp-ac-smoking", name: "Glass AC Smoking Lounge", tagline: "Merokok Nyaman Tanpa Gerah", image: "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=1000&auto=format&fit=crop", desc: "Ruang khusus partisi kaca ber-AC 21°C dengan sirkulasi HEPA bertekanan negatif, dingin dan tidak mencemari area makan." },
+      { id: "sp-parking", name: "Spacious Parking & VIP Valet", tagline: "Akses Mudah & Keamanan Terjaga", image: "https://images.unsplash.com/photo-1590674899484-d5640e854abe?q=80&w=1000&auto=format&fit=crop", desc: "Kawasan parkir luas berkapasitas 50+ mobil dan 80+ motor dengan CCTV 24 jam serta layanan VIP Valet gratis." }
+    ];
+
+    const DEFAULT_PROMOS_EVENTS = [
+      { id: "ev-01", title: "Back to 90’s Nostalgic Acoustic Night", date: "Setiap Sabtu Malam | 19.30 – 21.30 WIB", image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop", desc: "Bernostalgia bersama lagu-lagu hits 90-an secara live acoustic di tengah hangatnya Glass House Botania." },
+      { id: "pr-01", title: "Mornings Sunny Side-Up Combo", date: "Berlaku Setiap Hari | 10.00 – 13.00 WIB", image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop", desc: "Pairing pagi di Glass House: 1 Signature Coffee + 1 Warm French Croissant seharga Rp 108.600." },
+      { id: "pr-02", title: "Executive Meeting Coffee Upgrade", date: "Senin – Jumat | 10.00 – 17.00 WIB", image: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop", desc: "Booking Meeting Room minimal 8 orang dan nikmati upgrade otomatis ke Botania Botanical Latte secara gratis." }
+    ];
+
+    // ==========================================
+    // STUDIO ENGINE & STATE
+    // ==========================================
+    let currentImage = new Image();
+    let originalDataUrl = '';
+    let canvasDataUrl = '';
+    let rotation = 0;
+    let flipH = 1;
+    let flipV = 1;
+    let zoom = 1;
+    let brightness = 100;
+    let contrast = 100;
+    let saturation = 100;
+    let activePreset = 'normal';
+    let activeAspectRatio = 'original';
+
+    // DOM Elements
+    const canvas = document.getElementById('photo-canvas');
+    const ctx = canvas.getContext('2d');
+    const canvasEmptyState = document.getElementById('canvas-empty-state');
+    const fileInput = document.getElementById('file-input');
+    const urlInput = document.getElementById('url-input');
+    const btnLoadUrl = document.getElementById('btn-load-url');
+    const dropzone = document.getElementById('dropzone');
+    const dimensionsBadge = document.getElementById('image-dimensions-badge');
+
+    const tabSrcFile = document.getElementById('tab-src-file');
+    const tabSrcUrl = document.getElementById('tab-src-url');
+    const secSrcFile = document.getElementById('section-src-file');
+    const secSrcUrl = document.getElementById('section-src-url');
+
+    const btnRotateLeft = document.getElementById('btn-rotate-left');
+    const btnRotateRight = document.getElementById('btn-rotate-right');
+    const btnFlipH = document.getElementById('btn-flip-h');
+    const btnFlipV = document.getElementById('btn-flip-v');
+    const zoomSlider = document.getElementById('zoom-slider');
+    const zoomVal = document.getElementById('zoom-val');
+    const aspectRatioSelect = document.getElementById('aspect-ratio-select');
+    const btnResetEdits = document.getElementById('btn-reset-edits');
+    const btnDownloadPhoto = document.getElementById('btn-download-photo');
+
+    const brightnessSlider = document.getElementById('brightness-slider');
+    const contrastSlider = document.getElementById('contrast-slider');
+    const saturationSlider = document.getElementById('saturation-slider');
+    const brightnessVal = document.getElementById('brightness-val');
+    const contrastVal = document.getElementById('contrast-val');
+    const saturationVal = document.getElementById('saturation-val');
+
+    const targetCategorySelect = document.getElementById('target-category-select');
+    const targetItemSelect = document.getElementById('target-item-select');
+    const targetItemContainer = document.getElementById('target-item-container');
+    const targetCurrentImg = document.getElementById('target-current-img');
+    const targetCurrentTitle = document.getElementById('target-current-title');
+    const targetCurrentSub = document.getElementById('target-current-sub');
+
+    const livePreviewImg = document.getElementById('live-preview-img');
+    const livePreviewTitle = document.getElementById('live-preview-title');
+    const livePreviewDesc = document.getElementById('live-preview-desc');
+    const livePreviewPrice = document.getElementById('live-preview-price');
+    const applyForm = document.getElementById('apply-photo-form');
+    const btnResetDefaults = document.getElementById('btn-reset-defaults');
+
+    // Helper: Toast Notifications
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bg = type === 'success' 
+        ? 'bg-botania-dark text-white border-gold/40' 
+        : (type === 'error' ? 'bg-red-950 text-white border-red-700' : 'bg-stone-900 text-white border-stone-600');
+      
+      const icon = type === 'success' ? '✓' : (type === 'error' ? '✕' : 'ℹ');
+      toast.className = `px-4 py-3 rounded-2xl shadow-2xl text-xs font-semibold border ${bg} transition-all duration-300 transform translate-y-2 opacity-0 flex items-center gap-2.5`;
+      toast.innerHTML = `<span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-[10px] font-bold">${icon}</span> <span>${msg}</span>`;
+      container.appendChild(toast);
+      
+      setTimeout(() => toast.classList.remove('translate-y-2', 'opacity-0'), 10);
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+        setTimeout(() => toast.remove(), 350);
+      }, 3500);
+    }
+
+    // Helper: Currency Formatter
+    function formatRupiah(num) {
+      return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(num);
+    }
+
+    // Source Tabs Switch
+    tabSrcFile.onclick = () => {
+      tabSrcFile.className = "px-3 py-1 rounded-lg font-bold bg-white text-botania shadow-sm transition";
+      tabSrcUrl.className = "px-3 py-1 rounded-lg font-medium text-stone-600 hover:text-stone-900 transition";
+      secSrcFile.classList.remove('hidden');
+      secSrcUrl.classList.add('hidden');
+    };
+
+    tabSrcUrl.onclick = () => {
+      tabSrcUrl.className = "px-3 py-1 rounded-lg font-bold bg-white text-botania shadow-sm transition";
+      tabSrcFile.className = "px-3 py-1 rounded-lg font-medium text-stone-600 hover:text-stone-900 transition";
+      secSrcUrl.classList.remove('hidden');
+      secSrcFile.classList.add('hidden');
+    };
+
+    // Load Image into Canvas
+    function loadImage(src) {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        currentImage = img;
+        originalDataUrl = src;
+        rotation = 0;
+        flipH = 1;
+        flipV = 1;
+        zoom = 1;
+        zoomSlider.value = 1;
+        zoomVal.textContent = "1.0x";
+        resetFilters();
+
+        dimensionsBadge.textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
+        canvasEmptyState.classList.add('hidden');
+
+        renderCanvas();
+        showToast("Foto berhasil dimuat ke editor!");
+      };
+      img.onerror = () => {
+        showToast("Gagal memuat gambar. Pastikan URL dapat diakses publik atau gunakan fitur Upload File.", "error");
+      };
+      img.src = src;
+    }
+
+    // File input handler
+    fileInput.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => loadImage(evt.target.result);
+      reader.readAsDataURL(file);
+    };
+
+    // Drag & Drop handlers
+    dropzone.ondragover = (e) => { 
+      e.preventDefault(); 
+      dropzone.classList.add('border-botania', 'bg-emerald-50'); 
+    };
+    dropzone.ondragleave = () => { 
+      dropzone.classList.remove('border-botania', 'bg-emerald-50'); 
+    };
+    dropzone.ondrop = (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-botania', 'bg-emerald-50');
+      const file = e.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = (evt) => loadImage(evt.target.result);
+        reader.readAsDataURL(file);
+      }
+    };
+
+    // URL load button
+    btnLoadUrl.onclick = () => {
+      const url = urlInput.value.trim();
+      if (!url) { 
+        showToast("Masukkan URL foto terlebih dahulu", "error"); 
+        return; 
+      }
+      loadImage(url);
+    };
+
+    // Preset sample photo buttons
+    document.querySelectorAll('.sample-photo-btn').forEach(btn => {
+      btn.onclick = () => loadImage(btn.dataset.url);
+    });
+
+    // Transformations
+    btnRotateRight.onclick = () => { rotation = (rotation + 90) % 360; renderCanvas(); };
+    btnRotateLeft.onclick = () => { rotation = (rotation - 90 + 360) % 360; renderCanvas(); };
+    btnFlipH.onclick = () => { flipH *= -1; renderCanvas(); };
+    btnFlipV.onclick = () => { flipV *= -1; renderCanvas(); };
+
+    zoomSlider.oninput = (e) => {
+      zoom = parseFloat(e.target.value);
+      zoomVal.textContent = zoom.toFixed(2) + "x";
+      renderCanvas();
+    };
+
+    aspectRatioSelect.onchange = (e) => {
+      activeAspectRatio = e.target.value;
+      renderCanvas();
+    };
+
+    btnResetEdits.onclick = () => {
+      rotation = 0;
+      flipH = 1;
+      flipV = 1;
+      zoom = 1;
+      zoomSlider.value = 1;
+      zoomVal.textContent = "1.0x";
+      activeAspectRatio = 'original';
+      aspectRatioSelect.value = 'original';
+      resetFilters();
+      renderCanvas();
+      showToast("Editan foto telah dikembalikan ke normal");
+    };
+
+    // Sliders
+    brightnessSlider.oninput = (e) => {
+      brightness = e.target.value;
+      brightnessVal.textContent = brightness + "%";
+      renderCanvas();
+    };
+    contrastSlider.oninput = (e) => {
+      contrast = e.target.value;
+      contrastVal.textContent = contrast + "%";
+      renderCanvas();
+    };
+    saturationSlider.oninput = (e) => {
+      saturation = e.target.value;
+      saturationVal.textContent = saturation + "%";
+      renderCanvas();
+    };
+
+    function resetFilters() {
+      brightness = 100; brightnessSlider.value = 100; brightnessVal.textContent = "100%";
+      contrast = 100; contrastSlider.value = 100; contrastVal.textContent = "100%";
+      saturation = 100; saturationSlider.value = 100; saturationVal.textContent = "100%";
+      activePreset = 'normal';
+      document.querySelectorAll('.filter-preset-btn').forEach(b => b.classList.remove('border-botania', 'bg-emerald-50'));
+    }
+
+    // Aesthetic Presets
+    document.querySelectorAll('.filter-preset-btn').forEach(btn => {
+      btn.onclick = () => {
+        const p = btn.dataset.filter;
+        activePreset = p;
+        document.querySelectorAll('.filter-preset-btn').forEach(b => b.classList.remove('border-botania', 'bg-emerald-50'));
+        btn.classList.add('border-botania', 'bg-emerald-50');
+
+        if (p === 'normal') {
+          resetFilters();
+        } else if (p === 'warm-botanical') {
+          brightness = 106; brightnessSlider.value = 106; brightnessVal.textContent = "106%";
+          contrast = 112; contrastSlider.value = 112; contrastVal.textContent = "112%";
+          saturation = 125; saturationSlider.value = 125; saturationVal.textContent = "125%";
+        } else if (p === 'glasshouse-glow') {
+          brightness = 118; brightnessSlider.value = 118; brightnessVal.textContent = "118%";
+          contrast = 110; contrastSlider.value = 110; contrastVal.textContent = "110%";
+          saturation = 105; saturationSlider.value = 105; saturationVal.textContent = "105%";
+        } else if (p === 'emerald-calm') {
+          brightness = 102; brightnessSlider.value = 102; brightnessVal.textContent = "102%";
+          contrast = 115; contrastSlider.value = 115; contrastVal.textContent = "115%";
+          saturation = 135; saturationSlider.value = 135; saturationVal.textContent = "135%";
+        } else if (p === 'candlelight') {
+          brightness = 108; brightnessSlider.value = 108; brightnessVal.textContent = "108%";
+          contrast = 120; contrastSlider.value = 120; contrastVal.textContent = "120%";
+          saturation = 130; saturationSlider.value = 130; saturationVal.textContent = "130%";
+        } else if (p === 'vintage-90s') {
+          brightness = 95; brightnessSlider.value = 95; brightnessVal.textContent = "95%";
+          contrast = 125; contrastSlider.value = 125; contrastVal.textContent = "125%";
+          saturation = 75; saturationSlider.value = 75; saturationVal.textContent = "75%";
+        }
+        renderCanvas();
+      };
+    });
+
+    // Render on HTML5 Canvas
+    function renderCanvas() {
+      if (!currentImage.src) return;
+
+      const img = currentImage;
+      const isSideways = rotation === 90 || rotation === 270;
+      let naturalW = isSideways ? img.naturalHeight : img.naturalWidth;
+      let naturalH = isSideways ? img.naturalWidth : img.naturalHeight;
+
+      // Apply target aspect ratio if selected
+      let targetW = naturalW;
+      let targetH = naturalH;
+      if (activeAspectRatio === '1:1') {
+        const side = Math.min(naturalW, naturalH);
+        targetW = side;
+        targetH = side;
+      } else if (activeAspectRatio === '4:3') {
+        targetW = naturalW;
+        targetH = Math.round(naturalW * (3 / 4));
+      } else if (activeAspectRatio === '16:9') {
+        targetW = naturalW;
+        targetH = Math.round(naturalW * (9 / 16));
+      }
+
+      // Constrain canvas dimensions for performance and storage
+      const maxDim = 1200;
+      let scaleRatio = 1;
+      if (Math.max(targetW, targetH) > maxDim) {
+        scaleRatio = maxDim / Math.max(targetW, targetH);
+      }
+
+      canvas.width = Math.round(targetW * scaleRatio);
+      canvas.height = Math.round(targetH * scaleRatio);
+
+      ctx.save();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Filters
+      ctx.filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%)`;
+
+      // Transform center
+      ctx.translate(canvas.width / 2, canvas.height / 2);
+      ctx.rotate((rotation * Math.PI) / 180);
+      ctx.scale(flipH * zoom, flipV * zoom);
+
+      // Draw image
+      const drawW = img.naturalWidth * scaleRatio;
+      const drawH = img.naturalHeight * scaleRatio;
+      ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+
+      ctx.restore();
+
+      // Color tint overlay for subtle mood presets
+      if (activePreset === 'candlelight') {
+        ctx.save();
+        ctx.fillStyle = 'rgba(217, 119, 6, 0.08)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.restore();
+      } else if (activePreset === 'emerald-calm') {
+        ctx.save();
+        ctx.fillStyle = 'rgba(23, 56, 45, 0.08)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.restore();
+      }
+
+      dimensionsBadge.textContent = `${canvas.width} × ${canvas.height} px`;
+      canvasDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+      livePreviewImg.src = canvasDataUrl;
+    }
+
+    // Download Rendered Canvas as Local JPG
+    btnDownloadPhoto.onclick = () => {
+      if (!canvasDataUrl && !currentImage.src) {
+        showToast("Pilih dan edit foto terlebih dahulu sebelum mengunduh", "error");
+        return;
+      }
+      const finalUrl = canvasDataUrl || currentImage.src;
+      const link = document.createElement('a');
+      const targetCat = targetCategorySelect.value;
+      const targetId = targetItemSelect.value || 'photo';
+      link.download = `botania-${targetCat}-${targetId}-${Date.now()}.jpg`;
+      link.href = finalUrl;
+      link.click();
+      showToast("Foto berhasil diunduh ke komputer/HP Anda!");
+    };
+
+    // ==========================================
+    // LOCALSTORAGE SYNCHRONIZATION ENGINE
+    // ==========================================
+    function getStoredMenu() {
+      try {
+        const s = localStorage.getItem('botania_menu');
+        return s ? JSON.parse(s) : [...DEFAULT_MENU_ITEMS];
+      } catch(e) {
+        return [...DEFAULT_MENU_ITEMS];
+      }
+    }
+
+    function getStoredSpaces() {
+      try {
+        const s = localStorage.getItem('botania_spaces');
+        return s ? JSON.parse(s) : [...DEFAULT_SPACES_FACILITIES];
+      } catch(e) {
+        return [...DEFAULT_SPACES_FACILITIES];
+      }
+    }
+
+    function getStoredPromos() {
+      try {
+        const s = localStorage.getItem('botania_promos');
+        return s ? JSON.parse(s) : [...DEFAULT_PROMOS_EVENTS];
+      } catch(e) {
+        return [...DEFAULT_PROMOS_EVENTS];
+      }
+    }
+
+    function populateTargetItems() {
+      const cat = targetCategorySelect.value;
+      targetItemSelect.innerHTML = '';
+
+      if (cat === 'menu') {
+        targetItemContainer.classList.remove('hidden');
+        const items = getStoredMenu();
+        items.forEach(it => {
+          const opt = document.createElement('option');
+          opt.value = it.id;
+          opt.textContent = `${it.name} (${formatRupiah(it.idrPrice)})`;
+          targetItemSelect.appendChild(opt);
+        });
+      } else if (cat === 'facility') {
+        targetItemContainer.classList.remove('hidden');
+        const spaces = getStoredSpaces();
+        spaces.forEach(sp => {
+          const opt = document.createElement('option');
+          opt.value = sp.id;
+          opt.textContent = `${sp.name} (${sp.tagline})`;
+          targetItemSelect.appendChild(opt);
+        });
+      } else if (cat === 'promo') {
+        targetItemContainer.classList.remove('hidden');
+        const promos = getStoredPromos();
+        promos.forEach(pr => {
+          const opt = document.createElement('option');
+          opt.value = pr.id;
+          opt.textContent = `${pr.title}`;
+          targetItemSelect.appendChild(opt);
+        });
+      } else if (cat === 'hero') {
+        targetItemContainer.classList.add('hidden');
+      }
+
+      updateTargetCurrentInfo();
+    }
+
+    function updateTargetCurrentInfo() {
+      const cat = targetCategorySelect.value;
+      const id = targetItemSelect.value;
+
+      if (cat === 'menu') {
+        const item = getStoredMenu().find(m => m.id === id);
+        if (item) {
+          targetCurrentImg.src = item.image;
+          targetCurrentTitle.textContent = item.name;
+          targetCurrentSub.textContent = item.category ? item.category.toUpperCase() : "MENU";
+          livePreviewTitle.textContent = item.name;
+          livePreviewDesc.textContent = item.desc || "Menu istimewa racikan Botania Coffee & Eatery.";
+          livePreviewPrice.textContent = formatRupiah(item.idrPrice);
+        }
+      } else if (cat === 'facility') {
+        const space = getStoredSpaces().find(s => s.id === id);
+        if (space) {
+          targetCurrentImg.src = space.image;
+          targetCurrentTitle.textContent = space.name;
+          targetCurrentSub.textContent = space.tagline;
+          livePreviewTitle.textContent = space.name;
+          livePreviewDesc.textContent = space.desc;
+          livePreviewPrice.textContent = "Area Eksklusif";
+        }
+      } else if (cat === 'promo') {
+        const promo = getStoredPromos().find(p => p.id === id);
+        if (promo) {
+          targetCurrentImg.src = promo.image;
+          targetCurrentTitle.textContent = promo.title;
+          targetCurrentSub.textContent = promo.date;
+          livePreviewTitle.textContent = promo.title;
+          livePreviewDesc.textContent = promo.desc;
+          livePreviewPrice.textContent = promo.date;
+        }
+      } else if (cat === 'hero') {
+        const currentHero = localStorage.getItem('botania_hero_image') || "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1920&auto=format&fit=crop";
+        targetCurrentImg.src = currentHero;
+        targetCurrentTitle.textContent = "Wallpaper Utama Beranda";
+        targetCurrentSub.textContent = "Hero Background Glass House";
+        livePreviewTitle.textContent = "“Timeless Calm Inside”";
+        livePreviewDesc.textContent = "Wallpaper pembuka halaman utama saat tamu mengunjungi website Botania.";
+        livePreviewPrice.textContent = "Hero Wallpaper";
+      }
+
+      if (!canvasDataUrl && targetCurrentImg.src) {
+        livePreviewImg.src = targetCurrentImg.src;
+      }
+    }
+
+    targetCategorySelect.onchange = populateTargetItems;
+    targetItemSelect.onchange = updateTargetCurrentInfo;
+
+    // Apply & Replace Execution
+    applyForm.onsubmit = (e) => {
+      e.preventDefault();
+      if (!canvasDataUrl && !currentImage.src) {
+        showToast("Silakan pilih dan edit foto terlebih dahulu!", "error");
+        return;
+      }
+
+      const finalImgUrl = canvasDataUrl || currentImage.src;
+      const cat = targetCategorySelect.value;
+      const targetId = targetItemSelect.value;
+
+      try {
+        if (cat === 'menu') {
+          const menu = getStoredMenu();
+          const target = menu.find(m => m.id === targetId);
+          if (target) {
+            target.image = finalImgUrl;
+            localStorage.setItem('botania_menu', JSON.stringify(menu));
+            saveToMediaLibrary(finalImgUrl, `Foto Menu: ${target.name}`);
+            showToast(`Foto menu "${target.name}" berhasil diganti di website!`, 'success');
+          }
+        } else if (cat === 'facility') {
+          const spaces = getStoredSpaces();
+          const target = spaces.find(s => s.id === targetId);
+          if (target) {
+            target.image = finalImgUrl;
+            localStorage.setItem('botania_spaces', JSON.stringify(spaces));
+            saveToMediaLibrary(finalImgUrl, `Foto Fasilitas: ${target.name}`);
+            showToast(`Foto fasilitas "${target.name}" berhasil diganti di website!`, 'success');
+          }
+        } else if (cat === 'promo') {
+          const promos = getStoredPromos();
+          const target = promos.find(p => p.id === targetId);
+          if (target) {
+            target.image = finalImgUrl;
+            localStorage.setItem('botania_promos', JSON.stringify(promos));
+            saveToMediaLibrary(finalImgUrl, `Foto Promo: ${target.title}`);
+            showToast(`Banner "${target.title}" berhasil diganti di website!`, 'success');
+          }
+        } else if (cat === 'hero') {
+          localStorage.setItem('botania_hero_image', finalImgUrl);
+          saveToMediaLibrary(finalImgUrl, "Wallpaper Hero Utama Beranda");
+          showToast("Wallpaper utama beranda berhasil diganti di website!", 'success');
+        }
+
+        updateTargetCurrentInfo();
+        renderMediaLibrary();
+      } catch (err) {
+        console.error(err);
+        showToast("Peringatan: LocalStorage hampir penuh atau gambar terlalu besar. Coba gunakan fitur download atau kompresi rasio.", "error");
+      }
+    };
+
+    // Save to Media Library
+    function saveToMediaLibrary(imgUrl, tag) {
+      try {
+        const raw = localStorage.getItem('botania_media_library');
+        const lib = raw ? JSON.parse(raw) : [];
+        const existing = lib.find(item => item.url === imgUrl);
+        if (existing) {
+          existing.tag = tag;
+          existing.updatedAt = new Date().toLocaleString('id-ID');
+        } else {
+          lib.unshift({
+            id: `media-${Date.now()}`,
+            url: imgUrl,
+            tag: tag,
+            createdAt: new Date().toLocaleString('id-ID')
+          });
+        }
+        localStorage.setItem('botania_media_library', JSON.stringify(lib.slice(0, 24)));
+      } catch(e) {
+        console.warn("Storage full for library", e);
+      }
+    }
+
+    function renderMediaLibrary() {
+      const container = document.getElementById('media-library-grid');
+      const countBadge = document.getElementById('media-count-badge');
+      const raw = localStorage.getItem('botania_media_library');
+      const lib = raw ? JSON.parse(raw) : [];
+
+      countBadge.textContent = `${lib.length} Foto Tersimpan`;
+
+      if (lib.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full py-8 text-center text-stone-400 text-xs">
+            Belum ada foto yang tersimpan di galeri studio. Unggah dan terapkan foto baru di atas.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = lib.map(item => `
+        <div class="group relative rounded-2xl overflow-hidden border border-stone-200 bg-stone-100 shadow-sm transition hover:shadow-md">
+          <img src="${item.url}" alt="${item.tag}" class="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-300" />
+          <div class="p-2 text-[10px] bg-white border-t border-stone-100">
+            <div class="font-bold text-stone-800 truncate" title="${item.tag}">${item.tag}</div>
+            <div class="text-stone-400 text-[9px] truncate">${item.createdAt || ''}</div>
+          </div>
+          <div class="absolute inset-0 bg-botania-dark/75 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1.5 p-2">
+            <button 
+              type="button" 
+              class="use-library-btn w-full py-1 bg-gold hover:bg-gold-dark text-botania-dark font-bold rounded-lg text-[10px] shadow transition"
+              data-url="${item.url}"
+              title="Gunakan & Edit Foto Ini"
+            >
+              Pakai
+            </button>
+            <button 
+              type="button" 
+              class="download-lib-btn w-full py-1 bg-white hover:bg-stone-200 text-stone-800 font-bold rounded-lg text-[10px] shadow transition"
+              data-url="${item.url}"
+              title="Download Berkas"
+            >
+              Download
+            </button>
+            <button 
+              type="button" 
+              class="del-library-btn w-full py-1 bg-red-600/90 hover:bg-red-700 text-white font-bold rounded-lg text-[10px] shadow transition"
+              data-id="${item.id}"
+              title="Hapus Dari Galeri"
+            >
+              Hapus
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.use-library-btn').forEach(btn => {
+        btn.onclick = () => loadImage(btn.dataset.url);
+      });
+
+      container.querySelectorAll('.download-lib-btn').forEach(btn => {
+        btn.onclick = () => {
+          const link = document.createElement('a');
+          link.download = `botania-media-${Date.now()}.jpg`;
+          link.href = btn.dataset.url;
+          link.click();
+        };
+      });
+
+      container.querySelectorAll('.del-library-btn').forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.id;
+          const updated = lib.filter(i => i.id !== id);
+          localStorage.setItem('botania_media_library', JSON.stringify(updated));
+          renderMediaLibrary();
+          showToast("Foto dihapus dari galeri studio", "info");
+        };
+      });
+    }
+
+    // Reset All to Factory Defaults
+    btnResetDefaults.onclick = () => {
+      if (confirm("Apakah Anda yakin ingin mereset seluruh foto menu, fasilitas, dan wallpaper ke foto bawaan pabrik awal?")) {
+        localStorage.removeItem('botania_menu');
+        localStorage.removeItem('botania_spaces');
+        localStorage.removeItem('botania_promos');
+        localStorage.removeItem('botania_hero_image');
+        populateTargetItems();
+        showToast("Seluruh foto berhasil direset ke foto bawaan awal!", 'success');
+      }
+    };
+
+    // Initialize Studio
+    populateTargetItems();
+    renderMediaLibrary();
+    // Default initial sample photo (Latte Art)
+    loadImage("https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=800&auto=format&fit=crop");
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>

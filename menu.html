@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu & Pemesanan F&B | Botania Coffee & Eatery</title>
+  
+  <meta name="description" content="Katalog menu lengkap Botania Coffee & Eatery Sukoharjo: Signature Coffee, Tea & Non-Coffee, Pastry, Beef Short Ribs Mee Sua, Dessert, dan paket sarapan. Pesan online langsung direct ke WhatsApp." />
+  <meta name="theme-color" content="#17382d" />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            botania: {
+              DEFAULT: '#17382d',
+              dark: '#0f241c',
+              light: '#255243',
+              deep: '#0a1a14',
+            },
+            gold: {
+              DEFAULT: '#c5a46d',
+              light: '#dfc89b',
+              dark: '#9e7f4c',
+            },
+            cream: {
+              DEFAULT: '#faf7f2',
+              warm: '#f3efe6',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --primary: #17382d;
+      --primary-dark: #0f241c;
+      --accent-gold: #c5a46d;
+    }
+    .btn-whatsapp {
+      background: #25d366;
+      color: #ffffff;
+      transition: all 0.25s ease;
+    }
+    .btn-whatsapp:hover {
+      background: #20ba5a;
+      transform: translateY(-1px);
+    }
+    .card-hover {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 25px rgba(15, 36, 28, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-cream text-stone-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- TOP BAR -->
+  <div class="bg-botania-dark text-stone-300 text-xs py-2 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center gap-4">
+        <span>Buka Setiap Hari: <strong>10.00 – 22.00 WIB</strong></span>
+        <span class="hidden md:inline text-white/30">•</span>
+        <span class="hidden md:inline text-stone-400">Jl. Slamet Riyadi No. 128, Sukoharjo</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a 
+          href="https://wa.me/6285156204526" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1"
+        >
+          <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+          <span>WA Pemesanan: 0851-5620-4526</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="bg-cream/95 backdrop-blur-md sticky top-0 z-40 border-b border-stone-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="./index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-botania text-gold flex items-center justify-center font-bold shadow">
+          <i data-lucide="sprout" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="font-serif font-bold text-xl text-botania leading-none">BOTANIA</div>
+          <div class="text-[10px] tracking-widest text-gold-dark font-semibold mt-0.5 uppercase">Coffee & Eatery</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold text-stone-700">
+        <a href="./index.html" class="hover:text-botania transition">Beranda</a>
+        <a href="./menu.html" class="text-botania font-bold border-b-2 border-gold pb-1">Menu & Pemesanan</a>
+        <a href="./reservasi.html" class="hover:text-botania transition">Reservasi Online</a>
+        <a href="./upload-foto.html" class="text-emerald-800 hover:text-emerald-950 flex items-center gap-1 font-bold">
+          <i data-lucide="image" class="w-3.5 h-3.5"></i>
+          <span>Studio Foto</span>
+        </a>
+        <a href="./admin.html" class="text-amber-800 hover:text-amber-950 font-bold">Dashboard Admin</a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-3">
+        <button 
+          type="button" 
+          id="btn-currency-toggle" 
+          class="px-3 py-1.5 rounded-full text-xs font-bold border border-stone-300 hover:border-botania bg-white text-stone-700 transition flex items-center gap-1.5 shadow-sm"
+        >
+          <i data-lucide="coins" class="w-3.5 h-3.5"></i>
+          <span id="currency-label">IDR (Rp)</span>
+        </button>
+
+        <button 
+          type="button" 
+          id="btn-open-cart" 
+          class="relative p-2.5 rounded-full bg-botania text-white hover:bg-emerald-950 transition shadow-sm"
+          title="Buka Keranjang Pesanan"
+        >
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span id="nav-cart-badge" class="absolute -top-1.5 -right-1.5 w-5 h-5 bg-gold text-botania-dark rounded-full text-[10px] font-black flex items-center justify-center border-2 border-white hidden">
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN MENU CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    
+    <!-- Hero Banner -->
+    <div class="bg-gradient-to-r from-botania to-botania-dark rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden shadow-lg">
+      <div class="relative z-10 max-w-2xl space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-gold-light border border-white/20 text-xs font-semibold">
+          Katalog Menu & Pemesanan F&B Online
+        </span>
+        <h1 class="font-serif text-2xl sm:text-4xl font-bold leading-tight">
+          Cita Rasa Premium Dalam Keasrian Glass House
+        </h1>
+        <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+          Pilih hidangan dan minuman favorit Anda, masukkan ke keranjang belanja, lalu langsung checkout ke WhatsApp resmi Botania (<strong>0851-5620-4526</strong>) untuk konfirmasi instan.
+        </p>
+      </div>
+    </div>
+
+    <!-- Search & Filter Controls -->
+    <div class="space-y-4">
+      <div class="flex flex-col sm:flex-row gap-3 items-center justify-between">
+        <!-- Search Box -->
+        <div class="relative w-full sm:w-80">
+          <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-3"></i>
+          <input 
+            type="text" 
+            id="menu-search-input" 
+            placeholder="Cari kopi, short ribs, croissant..." 
+            class="w-full pl-10 pr-4 py-2.5 bg-white border border-stone-200 rounded-2xl text-xs focus:ring-2 focus:ring-botania focus:outline-none shadow-sm"
+          />
+        </div>
+
+        <!-- Info Count -->
+        <div class="text-xs text-stone-500 font-medium self-end sm:self-auto">
+          Menampilkan <span id="item-count-label" class="font-bold text-stone-800">0</span> hidangan istimewa
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 text-xs scrollbar-none" id="category-pills-container">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+
+    <!-- Menu Grid -->
+    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Dynamic menu cards -->
+    </div>
+
+  </main>
+
+  <!-- SHOPPING CART DRAWER (DIRECT WHATSAPP CHECKOUT) -->
+  <div id="cart-drawer-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden transition-opacity">
+    <div id="cart-drawer" class="absolute top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300">
+      
+      <!-- Drawer Header -->
+      <div class="p-5 border-b border-stone-200 flex items-center justify-between bg-cream-warm">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-botania text-white flex items-center justify-center font-bold">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="font-serif font-bold text-base text-stone-900">Keranjang Pesanan</h3>
+            <p class="text-[11px] text-stone-500">Checkout langsung via WhatsApp resmi Botania</p>
+          </div>
+        </div>
+        <button type="button" id="btn-close-cart" class="p-2 rounded-full hover:bg-stone-200 text-stone-500 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Order Dining Mode Selector -->
+      <div class="p-4 bg-stone-50 border-b border-stone-200 space-y-3">
+        <label class="block text-xs font-bold text-stone-700 uppercase">Tipe Pesanan:</label>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <button type="button" id="cart-mode-dinein" class="py-2 px-3 rounded-xl font-bold bg-botania text-white text-center transition">
+            🍽 Makan di Tempat (Dine-In)
+          </button>
+          <button type="button" id="cart-mode-takeaway" class="py-2 px-3 rounded-xl font-semibold bg-white border border-stone-300 text-stone-700 text-center transition">
+            🛍 Bawa Pulang (Takeaway)
+          </button>
+        </div>
+
+        <div id="dinein-input-container">
+          <label class="block text-[11px] font-semibold text-stone-600 mb-1">Nomor Meja:</label>
+          <select id="cart-table-number" class="w-full px-3 py-2 bg-white border border-stone-300 rounded-xl text-xs">
+            <option value="Meja 01 (Glass House)">Meja 01 (Glass House)</option>
+            <option value="Meja 02 (Glass House)">Meja 02 (Glass House)</option>
+            <option value="Meja 08 (Indoor Garden)" selected>Meja 08 (Indoor Garden)</option>
+            <option value="Meja 12 (AC Smoking Lounge)">Meja 12 (AC Smoking Lounge)</option>
+            <option value="Belum Ada Meja (Pesan Langsung)">Belum Ada Meja (Pesan Langsung)</option>
+          </select>
+        </div>
+
+        <div id="takeaway-input-container" class="hidden">
+          <label class="block text-[11px] font-semibold text-stone-600 mb-1">Estimasi Waktu Pengambilan:</label>
+          <select id="cart-pickup-time" class="w-full px-3 py-2 bg-white border border-stone-300 rounded-xl text-xs">
+            <option value="15 Menit Lagi">15 Menit Lagi</option>
+            <option value="30 Menit Lagi">30 Menit Lagi</option>
+            <option value="1 Jam Lagi">1 Jam Lagi</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cart Item List -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Drawer Footer & Checkout Button -->
+      <div class="p-5 border-t border-stone-200 bg-stone-50 space-y-3">
+        <div class="space-y-1.5 text-xs">
+          <div class="flex justify-between text-stone-500">
+            <span>Subtotal:</span>
+            <span id="cart-subtotal" class="font-medium text-stone-800">Rp 0</span>
+          </div>
+          <div class="flex justify-between text-stone-500">
+            <span>Pajak Restoran PB1 (10%):</span>
+            <span id="cart-tax" class="font-medium text-stone-800">Rp 0</span>
+          </div>
+          <div class="flex justify-between text-sm font-bold text-botania pt-1 border-t border-stone-200">
+            <span>Total Tagihan:</span>
+            <span id="cart-total">Rp 0</span>
+          </div>
+        </div>
+
+        <!-- Big WhatsApp Checkout Button -->
+        <button 
+          type="button" 
+          id="btn-checkout-whatsapp" 
+          class="w-full py-3.5 px-4 rounded-2xl btn-whatsapp font-bold text-xs flex items-center justify-center gap-2 shadow-lg hover:shadow-xl"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Checkout & Pesan Langsung via WhatsApp</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ITEM DETAIL MODAL -->
+  <div id="item-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-stone-200 animate-in fade-in">
+      <div class="h-56 relative bg-stone-200">
+        <img id="modal-img" src="" alt="Item" class="w-full h-full object-cover" />
+        <button type="button" id="btn-close-modal" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/80 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+        <span id="modal-badge" class="absolute bottom-3 left-3 bg-white/95 text-botania text-xs font-bold px-3 py-1 rounded-full shadow"></span>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <h3 id="modal-title" class="font-serif font-bold text-xl text-stone-900"></h3>
+          <p id="modal-desc" class="text-xs text-stone-600 mt-1 leading-relaxed"></p>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-stone-100">
+          <span id="modal-price" class="text-lg font-bold text-botania"></span>
+          <button type="button" id="btn-modal-add" class="px-5 py-2.5 rounded-2xl bg-botania hover:bg-emerald-950 text-white font-bold text-xs flex items-center gap-2 shadow transition">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Tambah ke Keranjang</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed bottom-6 left-6 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-stone-200 py-6 text-center text-xs text-stone-400 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>&copy; 2026 Botania Coffee & Eatery. Sukoharjo (Solo Raya).</p>
+      <div class="flex items-center gap-4">
+        <a href="./index.html" class="hover:text-botania font-medium transition">Halaman Utama</a>
+        <span>•</span>
+        <a href="./reservasi.html" class="hover:text-botania font-medium transition">Reservasi Online</a>
+        <span>•</span>
+        <a href="./upload-foto.html" class="hover:text-botania font-medium transition">Studio Foto</a>
+        <span>•</span>
+        <a href="./admin.html" class="hover:text-botania font-medium transition">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT FOR MENU & DIRECT WHATSAPP CHECKOUT -->
+  <script>
+    const CONFIG = {
+      adminPhone: "085156204526",
+      adminPhoneIntl: "6285156204526",
+      adminPhoneDisplay: "0851-5620-4526",
+      usdRate: 18100
+    };
+
+    const DEFAULT_MENU = [
+      { id: "sc-01", name: "Botania Botanical Latte", category: "signature-coffee", usdPrice: 4.00, idrPrice: 72400, badge: "Chef's Signature", image: "https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=800&auto=format&fit=crop", desc: "Espresso Sukoharjo Highland dengan oat milk lembut, sentuhan ekstrak pandan wangi alami dan madu hutan liar." },
+      { id: "sc-02", name: "Smoked Vanilla Cold Brew", category: "signature-coffee", usdPrice: 4.00, idrPrice: 72400, badge: "Best Seller", image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?q=80&w=800&auto=format&fit=crop", desc: "Cold brew 16 jam ekstraksi lambat dengan biji kopi single origin, infused smoked vanilla pod Madagaskar." },
+      { id: "sc-03", name: "Sukoharjo Aren Macchiato", category: "signature-coffee", usdPrice: 4.00, idrPrice: 72400, badge: "Local Heritage", image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?q=80&w=800&auto=format&fit=crop", desc: "Double ristretto dipadukan dengan gula aren organik khas petani Sukoharjo dan microfoam susu segar yang velvety." },
+      { id: "sc-04", name: "Pandan Coconut Espresso Tonic", category: "signature-coffee", usdPrice: 4.00, idrPrice: 72400, badge: "Trending", image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=800&auto=format&fit=crop", desc: "Kombinasi air kelapa muda segar, tonik botanical artisan, reduksi pandan suji, dan float double espresso." },
+
+      { id: "tn-01", name: "Hibiscus Rose Glass House Tea", category: "tea-noncoffee", usdPrice: 3.50, idrPrice: 63350, badge: "Signature Tea", image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?q=80&w=800&auto=format&fit=crop", desc: "Infusi bunga rosella organik dan kelopak mawar merah Sukoharjo dengan aroma vanila Perancis." },
+      { id: "tn-02", name: "Earl Grey Lavender Mist", category: "tea-noncoffee", usdPrice: 3.50, idrPrice: 63350, badge: "Calming", image: "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?q=80&w=800&auto=format&fit=crop", desc: "Teh hitam imperial bergamot Italia berpadu dengan kuncup lavender Perancis kering dan steamed milk yang lembut." },
+      { id: "tn-03", name: "Matcha Blossom Cloud", category: "tea-noncoffee", usdPrice: 3.50, idrPrice: 63350, badge: "Premium Matcha", image: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=800&auto=format&fit=crop", desc: "Matcha ceremonial grade asal Uji Kyoto, disajikan dengan fresh milk dan topping cold-whipped jasmine cream." },
+      { id: "tn-04", name: "Yuzu Osmanthus Sparkling", category: "tea-noncoffee", usdPrice: 3.50, idrPrice: 63350, badge: "Refreshing", image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=800&auto=format&fit=crop", desc: "Puree buah yuzu Jepang yang sitrus dan segar dipadukan dengan bunga osmanthus emas dan soda botanical dingin." },
+
+      { id: "ps-01", name: "Artisan Almond Butter Croissant", category: "pastry-snack", usdPrice: 3.00, idrPrice: 54300, badge: "Fresh Baked", image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=800&auto=format&fit=crop", desc: "Croissant mentega Perancis dipanggang ganda, diisi krim frangipane almond manis lembut dan taburan almond panggang." },
+      { id: "ps-02", name: "Pistachio Pain au Chocolat", category: "pastry-snack", usdPrice: 3.00, idrPrice: 54300, badge: "Favorite", image: "https://images.unsplash.com/photo-1623334044303-241021148842?q=80&w=800&auto=format&fit=crop", desc: "Pastry renyah berlapis dengan isian 2 batang cokelat Valrhona 70% dan pasta pistachio Sicilia murni yang gurih." },
+      { id: "ps-03", name: "Truffle Wild Mushroom Danish", category: "pastry-snack", usdPrice: 3.00, idrPrice: 54300, badge: "Savory Snack", image: "https://images.unsplash.com/photo-1608198093002-ad4e005484ec?q=80&w=800&auto=format&fit=crop", desc: "Danish gurih dengan saus cream cheese bawang putih, jamur portobello & shimeji, dan minyak truffle putih." },
+      { id: "ps-04", name: "Truffle Parmesan Hand-Cut Fries", category: "pastry-snack", usdPrice: 3.00, idrPrice: 54300, badge: "Platter Snack", image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?q=80&w=800&auto=format&fit=crop", desc: "Kentang goreng renyah bumbu rosemary, parutan keju Grana Padano melimpah, dan aroma white truffle oil." },
+
+      { id: "ds-01", name: "Matcha Basque Burnt Cheesecake", category: "dessert", usdPrice: 5.00, idrPrice: 90500, badge: "Best Seller", image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=800&auto=format&fit=crop", desc: "Cheesecake Spanyol berkulit karamel bakar dengan lumeran creamy matcha murni Uji Kyoto dan raspberry coulis." },
+      { id: "ds-02", name: "Valrhona Lava Cake with Vanilla Gelato", category: "dessert", usdPrice: 5.00, idrPrice: 90500, badge: "Warm & Rich", image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=800&auto=format&fit=crop", desc: "Kue cokelat hangat dengan lelehan cokelat hitam Valrhona Prancis dan gelato biji vanila Madagaskar dingin." },
+      { id: "ds-03", name: "Botanical Berry Pavlova", category: "dessert", usdPrice: 5.00, idrPrice: 90500, badge: "Aesthetic", image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=800&auto=format&fit=crop", desc: "Cangkang meringue renyah berpadu curd markisa asam segar, krim kocok chantilly, dan buah beri segar liar." },
+
+      { id: "mc-01", name: "Beef Short Ribs Mee Sua", category: "main-course", usdPrice: 8.00, idrPrice: 144800, badge: "Must Try (Signature)", image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?q=80&w=800&auto=format&fit=crop", desc: "Iga sapi Australia yang di-braise perlahan selama 12 jam hingga super empuk, disajikan di atas mie sua lembut dan kaldu herbal." },
+      { id: "mc-02", name: "Pan-Seared Tasmanian Salmon", category: "main-course", usdPrice: 8.00, idrPrice: 144800, badge: "Healthy & Premium", image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=800&auto=format&fit=crop", desc: "Fillet salmon Tasmania kulit garing juicy, saus krim lemon dill segar, baby asparagus panggang, dan mashed potato." },
+      { id: "mc-03", name: "Botania Wagyu Truffle Rice Bowl", category: "main-course", usdPrice: 8.00, idrPrice: 144800, badge: "Top Rated", image: "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop", desc: "Irisan daging sapi Wagyu MB7+ ditumis saus tare truffle, telur onsen lumer, dan jamur di atas nasi pulen hangat." },
+      { id: "mc-04", name: "Nasi Campur Bebek Crispy Sukoharjo", category: "main-course", usdPrice: 8.00, idrPrice: 144800, badge: "Nusantara Heritage", image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800&auto=format&fit=crop", desc: "Bebek rempah lokal Sukoharjo goreng renyah empuk, urap bunga kecombrang, sambal matah, dan sambal korek Solo." },
+
+      { id: "bd-01", name: "Paket Mornings Sunny Side-Up", category: "bundles", usdPrice: 6.00, idrPrice: 108600, badge: "Daily Promo", image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop", desc: "Pairing pagi di Glass House: 1 Signature Coffee pilihan + 1 Artisan Pastry mentega hangat. Hemat 20%!" },
+      { id: "bd-02", name: "Glass House Sunset High Tea (2 Pax)", category: "bundles", usdPrice: 15.00, idrPrice: 271500, badge: "Special Afternoon", image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=800&auto=format&fit=crop", desc: "Set sore santai untuk 2 orang: 2 Artisan Tea pot, 2 mini Basque cheesecake, 2 croissant, dan 4 savory canapes." }
+    ];
+
+    const CATEGORIES = [
+      { id: "all", name: "Semua Menu" },
+      { id: "signature-coffee", name: "Signature Coffee" },
+      { id: "tea-noncoffee", name: "Tea & Non-Coffee" },
+      { id: "pastry-snack", name: "Pastry & Snack" },
+      { id: "main-course", name: "Main Course" },
+      { id: "dessert", name: "Dessert" },
+      { id: "bundles", name: "Paket & Daily Specials" }
+    ];
+
+    // State
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let currentCurrency = localStorage.getItem('botania_currency') || 'IDR';
+    let cart = [];
+    let diningMode = 'dinein';
+
+    function getMenu() {
+      try {
+        const s = localStorage.getItem('botania_menu');
+        return s ? JSON.parse(s) : [...DEFAULT_MENU];
+      } catch(e) {
+        return [...DEFAULT_MENU];
+      }
+    }
+
+    function formatPrice(idr, usd) {
+      if (currentCurrency === 'USD') {
+        return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(usd);
+      }
+      return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(idr);
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bg = type === 'success' ? 'bg-botania-dark text-white border-gold/40' : 'bg-red-950 text-white border-red-700';
+      toast.className = `px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold border ${bg} transition-all duration-300 transform translate-y-2 opacity-0 flex items-center gap-2`;
+      toast.innerHTML = `<span>${type === 'success' ? '✓' : 'ℹ'}</span> <span>${msg}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.classList.remove('translate-y-2', 'opacity-0'), 10);
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills-container');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = activeCategory === cat.id;
+        const cls = active ? 'bg-botania text-white shadow-sm font-bold' : 'bg-white hover:bg-stone-100 text-stone-700 border border-stone-200';
+        return `<button type="button" class="px-4 py-2 rounded-xl whitespace-nowrap transition ${cls}" data-cat="${cat.id}">${cat.name}</button>`;
+      }).join('');
+
+      container.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          activeCategory = btn.dataset.cat;
+          renderCategoryPills();
+          renderMenuItems();
+        };
+      });
+    }
+
+    function renderMenuItems() {
+      const grid = document.getElementById('menu-grid');
+      const countLabel = document.getElementById('item-count-label');
+      let items = getMenu();
+
+      if (activeCategory !== 'all') {
+        items = items.filter(it => it.category === activeCategory);
+      }
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase();
+        items = items.filter(it => it.name.toLowerCase().includes(q) || (it.desc && it.desc.toLowerCase().includes(q)));
+      }
+
+      countLabel.textContent = items.length;
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 text-center text-stone-400 text-sm">
+            Tidak ada hidangan yang cocok dengan pencarian Anda.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => `
+        <div class="bg-white rounded-3xl overflow-hidden border border-stone-200 card-hover flex flex-col shadow-sm">
+          <div class="h-48 relative overflow-hidden bg-stone-100">
+            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+            ${item.badge ? `<span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-botania text-[10px] font-bold px-2.5 py-1 rounded-full shadow border border-stone-200">${item.badge}</span>` : ''}
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif font-bold text-stone-900 text-base leading-snug">${item.name}</h3>
+              </div>
+              <p class="text-xs text-stone-500 mt-1 line-clamp-2 leading-relaxed">${item.desc || ''}</p>
+            </div>
+            
+            <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
+              <div>
+                <span class="text-xs font-bold text-botania block">${formatPrice(item.idrPrice, item.usdPrice)}</span>
+                <span class="text-[10px] text-stone-400">${currentCurrency === 'IDR' ? `($${item.usdPrice.toFixed(2)})` : `(Rp ${item.idrPrice.toLocaleString('id-ID')})`}</span>
+              </div>
+              
+              <div class="flex items-center gap-1.5">
+                <button type="button" class="btn-detail p-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold" data-id="${item.id}" title="Detail">
+                  <i data-lucide="info" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" class="btn-add py-2 px-3.5 rounded-xl bg-botania hover:bg-emerald-950 text-white text-xs font-bold flex items-center gap-1 shadow-sm transition" data-id="${item.id}">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  <span>Pesan</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Attach handlers
+      grid.querySelectorAll('.btn-add').forEach(b => {
+        b.onclick = () => addToCart(b.dataset.id);
+      });
+      grid.querySelectorAll('.btn-detail').forEach(b => {
+        b.onclick = () => openItemModal(b.dataset.id);
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // Modal
+    function openItemModal(id) {
+      const item = getMenu().find(m => m.id === id);
+      if (!item) return;
+      document.getElementById('modal-img').src = item.image;
+      document.getElementById('modal-title').textContent = item.name;
+      document.getElementById('modal-desc').textContent = item.desc || '';
+      document.getElementById('modal-badge').textContent = item.badge || 'Spesial Botania';
+      document.getElementById('modal-price').textContent = formatPrice(item.idrPrice, item.usdPrice);
+      document.getElementById('btn-modal-add').onclick = () => {
+        addToCart(item.id);
+        closeItemModal();
+      };
+      document.getElementById('item-modal').classList.remove('hidden');
+    }
+    function closeItemModal() {
+      document.getElementById('item-modal').classList.add('hidden');
+    }
+    document.getElementById('btn-close-modal').onclick = closeItemModal;
+
+    // Cart Engine
+    function loadCart() {
+      try {
+        const s = localStorage.getItem('botania_cart');
+        cart = s ? JSON.parse(s) : [];
+      } catch(e) {
+        cart = [];
+      }
+      updateCartBadge();
+    }
+
+    function saveCart() {
+      localStorage.setItem('botania_cart', JSON.stringify(cart));
+      updateCartBadge();
+      renderCartDrawer();
+    }
+
+    function addToCart(itemId) {
+      const item = getMenu().find(m => m.id === itemId);
+      if (!item) return;
+      const existing = cart.find(c => c.id === itemId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: item.id,
+          name: item.name,
+          idrPrice: item.idrPrice,
+          usdPrice: item.usdPrice,
+          image: item.image,
+          qty: 1,
+          notes: ''
+        });
+      }
+      saveCart();
+      showToast(`"${item.name}" ditambahkan ke keranjang!`);
+    }
+
+    function updateCartBadge() {
+      const totalCount = cart.reduce((acc, it) => acc + it.qty, 0);
+      const badge = document.getElementById('nav-cart-badge');
+      if (totalCount > 0) {
+        badge.textContent = totalCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function openCart() {
+      renderCartDrawer();
+      const backdrop = document.getElementById('cart-drawer-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      backdrop.classList.remove('hidden');
+      setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+    }
+
+    function closeCart() {
+      const backdrop = document.getElementById('cart-drawer-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => backdrop.classList.add('hidden'), 300);
+    }
+
+    document.getElementById('btn-open-cart').onclick = openCart;
+    document.getElementById('btn-close-cart').onclick = closeCart;
+    document.getElementById('cart-drawer-backdrop').onclick = (e) => {
+      if (e.target.id === 'cart-drawer-backdrop') closeCart();
+    };
+
+    // Mode Switcher
+    const btnDinein = document.getElementById('cart-mode-dinein');
+    const btnTakeaway = document.getElementById('cart-mode-takeaway');
+    const dineinInput = document.getElementById('dinein-input-container');
+    const takeawayInput = document.getElementById('takeaway-input-container');
+
+    btnDinein.onclick = () => {
+      diningMode = 'dinein';
+      btnDinein.className = "py-2 px-3 rounded-xl font-bold bg-botania text-white text-center transition";
+      btnTakeaway.className = "py-2 px-3 rounded-xl font-semibold bg-white border border-stone-300 text-stone-700 text-center transition";
+      dineinInput.classList.remove('hidden');
+      takeawayInput.classList.add('hidden');
+    };
+
+    btnTakeaway.onclick = () => {
+      diningMode = 'takeaway';
+      btnTakeaway.className = "py-2 px-3 rounded-xl font-bold bg-botania text-white text-center transition";
+      btnDinein.className = "py-2 px-3 rounded-xl font-semibold bg-white border border-stone-300 text-stone-700 text-center transition";
+      takeawayInput.classList.remove('hidden');
+      dineinInput.classList.add('hidden');
+    };
+
+    function renderCartDrawer() {
+      const container = document.getElementById('cart-items-container');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const taxEl = document.getElementById('cart-tax');
+      const totalEl = document.getElementById('cart-total');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="py-16 text-center text-stone-400 text-xs">
+            <i data-lucide="shopping-bag" class="w-10 h-10 mx-auto text-stone-300 mb-2"></i>
+            <p>Keranjang Anda masih kosong.</p>
+            <p class="text-[11px] mt-1">Silakan pilih menu favorit Anda di atas.</p>
+          </div>
+        `;
+        subtotalEl.textContent = "Rp 0";
+        taxEl.textContent = "Rp 0";
+        totalEl.textContent = "Rp 0";
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = cart.map(item => {
+        const itemTotal = item.idrPrice * item.qty;
+        subtotal += itemTotal;
+        return `
+          <div class="p-3 bg-stone-50 rounded-2xl border border-stone-200 flex items-center justify-between gap-3 text-xs">
+            <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-xl object-cover border border-stone-200" />
+            <div class="flex-1 min-w-0">
+              <h4 class="font-bold text-stone-900 truncate">${item.name}</h4>
+              <p class="text-stone-500 text-[11px]">Rp ${item.idrPrice.toLocaleString('id-ID')}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" class="btn-dec-qty w-6 h-6 rounded-lg bg-white border border-stone-200 flex items-center justify-center font-bold" data-id="${item.id}">-</button>
+              <span class="font-bold w-4 text-center">${item.qty}</span>
+              <button type="button" class="btn-inc-qty w-6 h-6 rounded-lg bg-white border border-stone-200 flex items-center justify-center font-bold" data-id="${item.id}">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const tax = Math.round(subtotal * 0.1);
+      const total = subtotal + tax;
+
+      subtotalEl.textContent = `Rp ${subtotal.toLocaleString('id-ID')}`;
+      taxEl.textContent = `Rp ${tax.toLocaleString('id-ID')}`;
+      totalEl.textContent = `Rp ${total.toLocaleString('id-ID')}`;
+
+      container.querySelectorAll('.btn-dec-qty').forEach(btn => {
+        btn.onclick = () => {
+          const it = cart.find(c => c.id === btn.dataset.id);
+          if (it) {
+            it.qty -= 1;
+            if (it.qty <= 0) cart = cart.filter(c => c.id !== it.id);
+            saveCart();
+          }
+        };
+      });
+
+      container.querySelectorAll('.btn-inc-qty').forEach(btn => {
+        btn.onclick = () => {
+          const it = cart.find(c => c.id === btn.dataset.id);
+          if (it) {
+            it.qty += 1;
+            saveCart();
+          }
+        };
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // Direct WhatsApp Checkout
+    document.getElementById('btn-checkout-whatsapp').onclick = () => {
+      if (cart.length === 0) {
+        showToast("Keranjang Anda masih kosong!", "error");
+        return;
+      }
+
+      const orderId = `BOT-ORD-${Date.now().toString().slice(-4)}`;
+      const table = document.getElementById('cart-table-number').value;
+      const pickup = document.getElementById('cart-pickup-time').value;
+      const diningInfo = diningMode === 'dinein' ? `Dine-In (${table})` : `Takeaway (Pickup: ${pickup})`;
+
+      let subtotal = 0;
+      let itemsListText = '';
+      cart.forEach((it, idx) => {
+        const itemTot = it.idrPrice * it.qty;
+        subtotal += itemTot;
+        itemsListText += `${idx + 1}. ${it.name} (${it.qty}x) = Rp ${itemTot.toLocaleString('id-ID')}\n`;
+      });
+
+      const tax = Math.round(subtotal * 0.1);
+      const total = subtotal + tax;
+
+      const waMessage = 
+`*PESANAN BARU F&B - BOTANIA COFFEE & EATERY*
+Kode Pesanan: *${orderId}*
+Layanan: *${diningInfo}*
+Waktu: ${new Date().toLocaleString('id-ID')}
+
+*Daftar Pesanan:*
+${itemsListText}
+Subtotal: Rp ${subtotal.toLocaleString('id-ID')}
+PB1 (10%): Rp ${tax.toLocaleString('id-ID')}
+*Total Tagihan: Rp ${total.toLocaleString('id-ID')}*
+
+Halo Admin Botania, saya ingin mengonfirmasi dan melanjutkan pesanan saya di atas. Terima kasih!`;
+
+      const encodedMsg = encodeURIComponent(waMessage);
+      const waUrl = `https://wa.me/6285156204526?text=${encodedMsg}`;
+
+      // Save order to history in LocalStorage
+      try {
+        const rawOrders = localStorage.getItem('botania_orders');
+        const orders = rawOrders ? JSON.parse(rawOrders) : [];
+        orders.unshift({
+          id: orderId,
+          serviceType: diningMode,
+          tableOrPickup: diningInfo,
+          items: [...cart],
+          subtotal: subtotal,
+          tax: tax,
+          total: total,
+          status: 'Menunggu Diproses',
+          createdAt: new Date().toLocaleString('id-ID')
+        });
+        localStorage.setItem('botania_orders', JSON.stringify(orders));
+      } catch(e) {}
+
+      // Clear cart
+      cart = [];
+      saveCart();
+      closeCart();
+
+      // Redirect directly to WhatsApp
+      window.open(waUrl, '_blank');
+    };
+
+    // Currency Switcher
+    document.getElementById('btn-currency-toggle').onclick = () => {
+      currentCurrency = currentCurrency === 'IDR' ? 'USD' : 'IDR';
+      localStorage.setItem('botania_currency', currentCurrency);
+      document.getElementById('currency-label').textContent = currentCurrency === 'IDR' ? 'IDR (Rp)' : 'USD ($)';
+      renderMenuItems();
+      showToast(`Mata uang diubah ke ${currentCurrency}`);
+    };
+
+    // Search input
+    document.getElementById('menu-search-input').oninput = (e) => {
+      searchQuery = e.target.value;
+      renderMenuItems();
+    };
+
+    // Initialize
+    loadCart();
+    renderCategoryPills();
+    renderMenuItems();
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>

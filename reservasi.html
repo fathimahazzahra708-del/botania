@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservasi Online & Ubah Jadwal | Botania Coffee & Eatery</title>
+  
+  <meta name="description" content="Reservasi online meja reguler, meeting room, dan paket candlelight dinner di Botania Coffee & Eatery Sukoharjo. DP via QRIS ShopeePay dan ubah jadwal via WhatsApp." />
+  <meta name="theme-color" content="#17382d" />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            botania: {
+              DEFAULT: '#17382d',
+              dark: '#0f241c',
+              light: '#255243',
+              deep: '#0a1a14',
+            },
+            gold: {
+              DEFAULT: '#c5a46d',
+              light: '#dfc89b',
+              dark: '#9e7f4c',
+            },
+            cream: {
+              DEFAULT: '#faf7f2',
+              warm: '#f3efe6',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    .btn-whatsapp {
+      background: #25d366;
+      color: #ffffff;
+      transition: all 0.25s ease;
+    }
+    .btn-whatsapp:hover {
+      background: #20ba5a;
+      transform: translateY(-1px);
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #22c55e;
+      display: inline-block;
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+      70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+  </style>
+</head>
+<body class="bg-cream text-stone-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- TOP BAR -->
+  <div class="bg-botania-dark text-stone-300 text-xs py-2 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5">
+          <span class="pulse-dot"></span>
+          <span>Buka Setiap Hari: <strong>10.00 – 22.00 WIB</strong></span>
+        </span>
+        <span class="hidden md:inline text-white/30">•</span>
+        <span class="hidden md:inline text-stone-400">Jl. Slamet Riyadi No. 128, Sukoharjo</span>
+      </div>
+      <div>
+        <a 
+          href="https://wa.me/6285156204526" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1"
+        >
+          <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+          <span>WA Layanan & Ubah Jadwal: 0851-5620-4526</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="bg-cream/95 backdrop-blur-md sticky top-0 z-40 border-b border-stone-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="./index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-botania text-gold flex items-center justify-center font-bold shadow">
+          <i data-lucide="sprout" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="font-serif font-bold text-xl text-botania leading-none">BOTANIA</div>
+          <div class="text-[10px] tracking-widest text-gold-dark font-semibold mt-0.5 uppercase">Coffee & Eatery</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold text-stone-700">
+        <a href="./index.html" class="hover:text-botania transition">Beranda</a>
+        <a href="./menu.html" class="hover:text-botania transition">Menu & Pemesanan</a>
+        <a href="./reservasi.html" class="text-botania font-bold border-b-2 border-gold pb-1">Reservasi Online</a>
+        <a href="./upload-foto.html" class="text-emerald-800 hover:text-emerald-950 flex items-center gap-1 font-bold">
+          <i data-lucide="image" class="w-3.5 h-3.5"></i>
+          <span>Studio Foto</span>
+        </a>
+        <a href="./admin.html" class="text-amber-800 hover:text-amber-950 font-bold">Dashboard Admin</a>
+      </nav>
+
+      <a 
+        href="https://wa.me/6285156204526" 
+        target="_blank" 
+        class="px-4 py-2 rounded-full btn-whatsapp text-xs font-bold flex items-center gap-1.5 shadow"
+      >
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        <span>Chat Admin</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN RESERVATION CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+    
+    <!-- Hero Header -->
+    <div class="bg-gradient-to-r from-botania to-botania-dark rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden shadow-lg">
+      <div class="relative z-10 max-w-2xl space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-gold-light border border-white/20 text-xs font-semibold">
+          Sistem Booking & Reservasi Ruangan
+        </span>
+        <h1 class="font-serif text-2xl sm:text-4xl font-bold leading-tight">
+          Reservasi Meja & Ruangan Eksklusif
+        </h1>
+        <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+          Pilih paket bersantap Anda: Meja Reguler santai, Meeting Room VIP ber-AC ($12.00 / Rp 217.200 per pax), atau Candlelight Dinner romantis ($50.00 / Rp 905.000 untuk 2 orang). Pembayaran DP praktis via QRIS ShopeePay dan ubah jadwal langsung melalui WhatsApp (<strong>0851-5620-4526</strong>).
+        </p>
+      </div>
+    </div>
+
+    <!-- 2 Column: Left (Form Booking) | Right (Package Info & Reschedule WA Card) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- FORM COLUMN (7 COLS) -->
+      <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
+        <div class="border-b border-stone-100 pb-3">
+          <h2 class="font-serif font-bold text-xl text-stone-900">Formulir Reservasi Online</h2>
+          <p class="text-xs text-stone-500 mt-0.5">Lengkapi detail kedatangan Anda di Botania Coffee & Eatery.</p>
+        </div>
+
+        <form id="reservation-form" class="space-y-4 text-xs">
+          
+          <!-- Package Choice -->
+          <div>
+            <label class="block font-bold text-stone-700 uppercase mb-1.5">Pilih Tipe Paket Reservasi:</label>
+            <select id="res-package-select" class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl font-semibold text-stone-800">
+              <option value="table" selected>Meja Reguler (Dine-In Santai - Free Booking)</option>
+              <option value="meeting-room">Paket Meeting Room VIP Suite ($12.00 / Rp 217.200 per orang - DP 50%)</option>
+              <option value="candlelight-dinner">Paket Candlelight Dinner 2 Orang ($50.00 / Rp 905.000 - DP 50%)</option>
+              <option value="glass-house-exclusive">Glass House Private Gathering (Acara Komunitas)</option>
+            </select>
+          </div>
+
+          <!-- Date & Time Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-stone-700 uppercase mb-1.5">Tanggal Kunjungan:</label>
+              <input type="date" id="res-date" required class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl" />
+            </div>
+
+            <div>
+              <label class="block font-bold text-stone-700 uppercase mb-1.5">Jam Kunjungan (10.00 - 22.00 WIB):</label>
+              <select id="res-time" class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl font-semibold">
+                <option value="10:00">10:00 WIB (Pagi Tenang)</option>
+                <option value="11:30">11:30 WIB (Makan Siang)</option>
+                <option value="13:00">13:00 WIB (Siang Santai)</option>
+                <option value="15:30">15:30 WIB (Afternoon Coffee)</option>
+                <option value="17:00">17:00 WIB (Sunset Glass House)</option>
+                <option value="19:00" selected>19:00 WIB (Makan Malam Romantis)</option>
+                <option value="20:30">20:30 WIB (Malam Syahdu)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Guests (Pax) & Area Preference -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-stone-700 uppercase mb-1.5">Jumlah Tamu (Orang):</label>
+              <input type="number" id="res-pax" min="1" max="25" value="2" required class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl font-bold" />
+              <span id="pax-hint" class="text-[10px] text-stone-400 mt-0.5 block">Kapasitas meja fleksibel.</span>
+            </div>
+
+            <div>
+              <label class="block font-bold text-stone-700 uppercase mb-1.5">Preferensi Area:</label>
+              <select id="res-area" class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl font-semibold">
+                <option value="Glass House Sanctuary" selected>Glass House Sanctuary (Taman Kaca)</option>
+                <option value="Indoor Botanical Courtyard">Indoor Botanical Courtyard (Kolam Air)</option>
+                <option value="Glass AC Smoking Lounge">Glass AC Smoking Lounge (Merokok Ber-AC)</option>
+                <option value="Executive Meeting Suite">Executive Meeting Suite (Privat)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Contact Details -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <div>
+              <label class="block font-bold text-stone-700 uppercase mb-1.5">Nama Pemesan:</label>
+              <input type="text" id="res-name" placeholder="Nama Lengkap" required class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl" />
+            </div>
+
+            <div>
+              <label class="block font-bold text-stone-700 uppercase mb-1.5">Nomor WhatsApp:</label>
+              <input type="tel" id="res-phone" placeholder="08123456789" required class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl" />
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div>
+            <label class="block font-bold text-stone-700 uppercase mb-1.5">Catatan Khusus (Opsional):</label>
+            <textarea id="res-notes" rows="2" placeholder="Contoh: Meja dekat tanaman monstera, dekorasi anniversary sederhana..." class="w-full px-3.5 py-2 bg-stone-50 border border-stone-300 rounded-xl text-xs"></textarea>
+          </div>
+
+          <!-- DP Calculation Box -->
+          <div id="dp-calculation-box" class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-amber-900 font-semibold" id="dp-label-title">Ketentuan Uang Muka (DP 50%):</span>
+              <span class="text-sm font-bold text-amber-950" id="dp-amount-display">Rp 0</span>
+            </div>
+            <p class="text-[11px] text-amber-800 leading-relaxed" id="dp-policy-text">
+              Reservasi meja reguler tidak memerlukan uang muka. Cukup datang sesuai jam yang ditentukan.
+            </p>
+          </div>
+
+          <!-- Submit Button -->
+          <button 
+            type="submit" 
+            id="btn-submit-booking" 
+            class="w-full py-3.5 px-6 rounded-2xl bg-botania hover:bg-emerald-950 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition transform active:scale-95"
+          >
+            <i data-lucide="calendar-check" class="w-4 h-4 text-gold"></i>
+            <span>Konfirmasi & Buat Voucher Reservasi</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- RIGHT COLUMN: WHATSAPP RESCHEDULE HIGHLIGHT & PACKAGE INFO (5 COLS) -->
+      <div class="lg:col-span-5 space-y-6">
+        
+        <!-- WhatsApp Reschedule Feature Card (Crucial Project Spec) -->
+        <div class="bg-gradient-to-br from-emerald-900 to-botania-dark rounded-3xl p-6 text-white shadow-md space-y-4 border border-emerald-700/50">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-emerald-400">
+              <i data-lucide="message-square" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-serif font-bold text-base">Ubah Jadwal via WhatsApp</h3>
+              <p class="text-[11px] text-emerald-300">Reschedule & pembatalan resmi Botania</p>
+            </div>
+          </div>
+
+          <p class="text-xs text-stone-300 leading-relaxed">
+            Perubahan jadwal atau pembatalan reservasi dapat dilakukan dengan mudah melalui WhatsApp Admin Botania di <strong>0851-5620-4526</strong>. Setiap voucher reservasi memiliki tombol langsung yang membuka chat dengan pesan terisi otomatis (Kode Reservasi, Nama, dan Tanggal).
+          </p>
+
+          <a 
+            href="https://wa.me/6285156204526?text=Halo%20Admin%20Botania%2C%20saya%20ingin%20berkonsultasi%20mengenai%20reservasi%20meja%2Fpaket%20acara." 
+            target="_blank" 
+            class="block w-full text-center py-2.5 rounded-xl btn-whatsapp font-bold text-xs shadow transition"
+          >
+            Hubungi WhatsApp Admin (0851-5620-4526)
+          </a>
+        </div>
+
+        <!-- Package Summary Card -->
+        <div class="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm space-y-4">
+          <h3 class="font-serif font-bold text-base text-stone-900">Rincian Paket Unggulan</h3>
+
+          <div class="space-y-3 text-xs">
+            <div class="p-3 bg-stone-50 rounded-2xl border border-stone-200">
+              <div class="flex justify-between items-center font-bold text-botania mb-1">
+                <span>Meeting Room VIP</span>
+                <span class="text-gold-dark">$12.00 / Rp 217.200 / pax</span>
+              </div>
+              <p class="text-[11px] text-stone-500">Kapasitas 4–20 orang, Smart TV 65” 4K, Wi-Fi 100 Mbps, 1x Coffee Break + 2 Pastry per orang. DP 50% = Rp 108.600/pax.</p>
+            </div>
+
+            <div class="p-3 bg-stone-50 rounded-2xl border border-stone-200">
+              <div class="flex justify-between items-center font-bold text-botania mb-1">
+                <span>Candlelight Dinner (2 Pax)</span>
+                <span class="text-gold-dark">$50.00 / Rp 905.000</span>
+              </div>
+              <p class="text-[11px] text-stone-500">Dekorasi bunga segar Glass House, lilin aromaterapi, 4-course curated menu untuk 2 orang, 2 mocktail wine-alternative. DP 50% = Rp 452.500.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- BOOKING VOUCHER & HISTORY SECTION -->
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-100 pb-4">
+        <div>
+          <h2 class="font-serif font-bold text-xl text-stone-900">Riwayat Reservasi & E-Voucher Anda</h2>
+          <p class="text-xs text-stone-500 mt-0.5">Voucher resmi kedatangan Anda. Gunakan tombol 'Ubah Jadwal via WhatsApp' untuk reschedule.</p>
+        </div>
+        <span id="booking-count-badge" class="text-xs font-bold text-stone-600 bg-stone-100 px-3 py-1.5 rounded-xl border border-stone-200">
+          0 Reservasi
+        </span>
+      </div>
+
+      <div id="booking-history-list" class="space-y-4">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- SHOPEEPAY QRIS MODAL -->
+  <div id="qris-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border-2 border-orange-500 animate-in fade-in">
+      <div class="bg-gradient-to-r from-orange-600 to-orange-500 text-white p-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-sm tracking-wide">QRIS ShopeePay</span>
+        </div>
+        <button type="button" id="btn-close-qris" class="text-white/80 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 text-center space-y-4">
+        <div>
+          <h4 class="font-bold text-stone-900 text-sm">Pembayaran Uang Muka (DP 50%)</h4>
+          <p class="text-xs text-stone-500 mt-0.5">Botania Coffee & Eatery</p>
+          <div class="text-xl font-extrabold text-botania mt-2" id="qris-amount-val">Rp 0</div>
+        </div>
+
+        <!-- Simulated QR -->
+        <div class="w-48 h-48 mx-auto bg-stone-100 rounded-2xl p-3 border border-stone-200 flex flex-col items-center justify-center">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=BOTANIA-SHOPEEPAY-DP" alt="QRIS QR" class="w-full h-full object-contain" />
+        </div>
+
+        <p class="text-[11px] text-stone-400">Pindai kode QR menggunakan aplikasi ShopeePay, BCA, GoPay, atau m-Banking Anda.</p>
+
+        <button 
+          type="button" 
+          id="btn-simulate-qris-paid" 
+          class="w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl shadow transition"
+        >
+          ✓ Simulasikan Pembayaran Berhasil
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed bottom-6 left-6 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-stone-200 py-6 text-center text-xs text-stone-400 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>&copy; 2026 Botania Coffee & Eatery. Sukoharjo (Solo Raya).</p>
+      <div class="flex items-center gap-4">
+        <a href="./index.html" class="hover:text-botania font-medium transition">Halaman Utama</a>
+        <span>•</span>
+        <a href="./menu.html" class="hover:text-botania font-medium transition">Katalog Menu</a>
+        <span>•</span>
+        <a href="./upload-foto.html" class="hover:text-botania font-medium transition">Studio Foto</a>
+        <span>•</span>
+        <a href="./admin.html" class="hover:text-botania font-medium transition">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT FOR RESERVATION & WHATSAPP RESCHEDULE -->
+  <script>
+    const CONFIG = {
+      adminPhone: "085156204526",
+      adminPhoneIntl: "6285156204526",
+      adminPhoneDisplay: "0851-5620-4526",
+      meetingPricePax: 217200,
+      meetingDpPax: 108600,
+      candlelightPrice: 905000,
+      candlelightDp: 452500
+    };
+
+    // Set today as min date
+    const todayStr = new Date().toISOString().split('T')[0];
+    document.getElementById('res-date').min = todayStr;
+    document.getElementById('res-date').value = todayStr;
+
+    const packageSel = document.getElementById('res-package-select');
+    const paxInp = document.getElementById('res-pax');
+    const dpBox = document.getElementById('dp-calculation-box');
+    const dpTitle = document.getElementById('dp-label-title');
+    const dpVal = document.getElementById('dp-amount-display');
+    const dpPolicy = document.getElementById('dp-policy-text');
+
+    function updateDpCalculation() {
+      const pkg = packageSel.value;
+      const pax = parseInt(paxInp.value) || 1;
+
+      if (pkg === 'table') {
+        dpTitle.textContent = "Ketentuan Uang Muka (DP):";
+        dpVal.textContent = "Rp 0 (Bebas DP)";
+        dpPolicy.textContent = "Reservasi meja reguler bebas biaya uang muka. Meja Anda akan ditahan hingga 15 menit dari jam kedatangan.";
+      } else if (pkg === 'meeting-room') {
+        const total = pax * CONFIG.meetingPricePax;
+        const dp = pax * CONFIG.meetingDpPax;
+        dpTitle.textContent = `Uang Muka 50% (${pax} Orang):`;
+        dpVal.textContent = `Rp ${dp.toLocaleString('id-ID')}`;
+        dpPolicy.textContent = `Total paket: Rp ${total.toLocaleString('id-ID')}. Uang muka (DP 50%) Rp ${dp.toLocaleString('id-ID')} dibayarkan melalui QRIS ShopeePay. Reschedule dilayani via WhatsApp 0851-5620-4526.`;
+      } else if (pkg === 'candlelight-dinner') {
+        dpTitle.textContent = "Uang Muka 50% (Paket 2 Orang):";
+        dpVal.textContent = `Rp ${CONFIG.candlelightDp.toLocaleString('id-ID')}`;
+        dpPolicy.textContent = `Total paket: Rp ${CONFIG.candlelightPrice.toLocaleString('id-ID')}. Uang muka (DP 50%) Rp ${CONFIG.candlelightDp.toLocaleString('id-ID')} dibayarkan via QRIS ShopeePay untuk persiapan dekorasi bunga segar & lilin.`;
+      } else if (pkg === 'glass-house-exclusive') {
+        dpTitle.textContent = "Uang Muka Booking Gathering:";
+        dpVal.textContent = "Rp 1.000.000";
+        dpPolicy.textContent = "Uang muka komitmen reservasi eksklusif area Glass House. Sisa pelunasan diselesaikan pada hari acara.";
+      }
+    }
+
+    packageSel.onchange = updateDpCalculation;
+    paxInp.oninput = updateDpCalculation;
+    updateDpCalculation();
+
+    // Toast
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bg = type === 'success' ? 'bg-botania-dark text-white border-gold/40' : 'bg-red-950 text-white border-red-700';
+      toast.className = `px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold border ${bg} transition-all duration-300 transform translate-y-2 opacity-0 flex items-center gap-2`;
+      toast.innerHTML = `<span>${type === 'success' ? '✓' : 'ℹ'}</span> <span>${msg}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.classList.remove('translate-y-2', 'opacity-0'), 10);
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    // Reservation Submit
+    let pendingBooking = null;
+
+    document.getElementById('reservation-form').onsubmit = (e) => {
+      e.preventDefault();
+
+      const pkg = packageSel.value;
+      const pkgName = packageSel.options[packageSel.selectedIndex].text;
+      const date = document.getElementById('res-date').value;
+      const time = document.getElementById('res-time').value;
+      const pax = parseInt(paxInp.value) || 2;
+      const area = document.getElementById('res-area').value;
+      const name = document.getElementById('res-name').value.trim();
+      const phone = document.getElementById('res-phone').value.trim();
+      const notes = document.getElementById('res-notes').value.trim();
+
+      const bookingId = `BOT-RES-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      let dpAmount = 0;
+      let totalAmount = 0;
+      if (pkg === 'meeting-room') {
+        totalAmount = pax * CONFIG.meetingPricePax;
+        dpAmount = pax * CONFIG.meetingDpPax;
+      } else if (pkg === 'candlelight-dinner') {
+        totalAmount = CONFIG.candlelightPrice;
+        dpAmount = CONFIG.candlelightDp;
+      } else if (pkg === 'glass-house-exclusive') {
+        totalAmount = 3500000;
+        dpAmount = 1000000;
+      }
+
+      pendingBooking = {
+        id: bookingId,
+        packageId: pkg,
+        packageName: pkgName,
+        date: date,
+        time: time,
+        pax: pax,
+        area: area,
+        customerName: name,
+        customerPhone: phone,
+        notes: notes,
+        totalAmount: totalAmount,
+        dpAmount: dpAmount,
+        dpPaid: dpAmount === 0,
+        status: dpAmount === 0 ? 'Dikonfirmasi' : 'Menunggu DP ShopeePay',
+        createdAt: new Date().toLocaleString('id-ID')
+      };
+
+      if (dpAmount > 0) {
+        // Open QRIS Modal
+        document.getElementById('qris-amount-val').textContent = `Rp ${dpAmount.toLocaleString('id-ID')}`;
+        document.getElementById('qris-modal').classList.remove('hidden');
+      } else {
+        saveBooking(pendingBooking);
+        showToast("Reservasi meja berhasil dikonfirmasi!");
+        renderBookings();
+      }
+    };
+
+    // QRIS ShopeePay simulator
+    document.getElementById('btn-close-qris').onclick = () => {
+      document.getElementById('qris-modal').classList.add('hidden');
+    };
+
+    document.getElementById('btn-simulate-qris-paid').onclick = () => {
+      if (pendingBooking) {
+        pendingBooking.dpPaid = true;
+        pendingBooking.status = 'Dikonfirmasi (DP Lunas)';
+        saveBooking(pendingBooking);
+        document.getElementById('qris-modal').classList.add('hidden');
+        showToast("Pembayaran DP via ShopeePay berhasil! Voucher diterbitkan.");
+        renderBookings();
+      }
+    };
+
+    function saveBooking(booking) {
+      try {
+        const raw = localStorage.getItem('botania_reservations');
+        const list = raw ? JSON.parse(raw) : [];
+        list.unshift(booking);
+        localStorage.setItem('botania_reservations', JSON.stringify(list));
+      } catch(e) {}
+    }
+
+    function getBookings() {
+      try {
+        const raw = localStorage.getItem('botania_reservations');
+        return raw ? JSON.parse(raw) : [
+          {
+            id: "BOT-RES-9022",
+            packageName: "Paket Candlelight Dinner (2 Orang)",
+            date: "2026-11-25",
+            time: "19:00",
+            pax: 2,
+            area: "The Glass House Sanctuary",
+            customerName: "Bambang & Istri",
+            customerPhone: "08123456789",
+            status: "Dikonfirmasi (DP Lunas)",
+            dpPaid: true,
+            createdAt: "2026-11-20 10:00"
+          }
+        ];
+      } catch(e) {
+        return [];
+      }
+    }
+
+    function buildRescheduleWhatsAppUrl(res) {
+      const msg = 
+`*PERMINTAAN UBAH JADWAL / RESCHEDULE RESERVASI*
+Kode Reservasi: *${res.id}*
+Nama Pemesan: *${res.customerName}*
+Paket: *${res.packageName}*
+Jadwal Saat Ini: *${res.date} pukul ${res.time} WIB*
+Area: *${res.area}*
+
+Halo Admin Botania (0851-5620-4526), saya ingin mengajukan perubahan jadwal untuk reservasi saya dengan rincian jadwal baru sebagai berikut:
+- Tanggal Baru: ...
+- Jam Baru: ...
+- Catatan Tambahan: ...
+
+Mohon konfirmasi ketersediaan jadwalnya. Terima kasih!`;
+
+      return `https://wa.me/6285156204526?text=${encodeURIComponent(msg)}`;
+    }
+
+    function renderBookings() {
+      const container = document.getElementById('booking-history-list');
+      const badge = document.getElementById('booking-count-badge');
+      const list = getBookings();
+
+      badge.textContent = `${list.length} Reservasi`;
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="py-12 text-center text-stone-400 text-xs">
+            Belum ada voucher reservasi. Buat reservasi pertama Anda di atas.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        const waRescheduleUrl = buildRescheduleWhatsAppUrl(item);
+        return `
+          <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="space-y-1 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="font-mono font-bold text-botania bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-md text-[11px]">${item.id}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${item.dpPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${item.status}</span>
+              </div>
+              <h4 class="font-bold text-stone-900 text-sm">${item.packageName}</h4>
+              <p class="text-stone-500">📅 Tanggal: <strong>${item.date}</strong> | ⏰ Jam: <strong>${item.time} WIB</strong> | 👥 <strong>${item.pax} Orang</strong></p>
+              <p class="text-stone-400 text-[11px]">📍 Area: ${item.area} • Pemesan: ${item.customerName} (${item.customerPhone})</p>
+            </div>
+
+            <div class="flex items-center gap-2 self-stretch md:self-auto shrink-0">
+              <a 
+                href="${waRescheduleUrl}" 
+                target="_blank" 
+                class="flex-1 md:flex-none px-4 py-2.5 rounded-xl btn-whatsapp text-xs font-bold flex items-center justify-center gap-1.5 shadow"
+                title="Buka chat WhatsApp otomatis ke Admin untuk reschedule"
+              >
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Ubah Jadwal via WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    renderBookings();
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>
