@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tentang Kami | Botania Coffee & Eatery</title>
+
+  <meta name="description" content="Kenali filosofi Timeless Calm Inside dari Botania Coffee & Eatery Sukoharjo: arsitektur Glass House, oase taman tropis, Meeting Suite, AC Smoking Lounge, dan kuliner berkelas." />
+  <meta name="theme-color" content="#17382d" />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            botania: {
+              DEFAULT: '#17382d',
+              dark: '#0f241c',
+              light: '#255243',
+              deep: '#0a1a14',
+            },
+            gold: {
+              DEFAULT: '#c5a46d',
+              light: '#dfc89b',
+              dark: '#9e7f4c',
+            },
+            cream: {
+              DEFAULT: '#faf7f2',
+              warm: '#f3efe6',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    .btn-primary {
+      background: linear-gradient(135deg, #17382d 0%, #0f241c 100%);
+      color: #ffffff;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(15, 36, 28, 0.25);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #c5a46d 0%, #b28e54 100%);
+      color: #ffffff;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(197, 164, 109, 0.35);
+    }
+    .badge-gold {
+      background: linear-gradient(135deg, rgba(197, 164, 109, 0.18), rgba(223, 200, 155, 0.25));
+      border: 1px solid rgba(197, 164, 109, 0.35);
+      color: #8c6a34;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+    }
+    .card-hover {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 25px rgba(15, 36, 28, 0.08);
+    }
+    .admin-only-link.hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-cream text-stone-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- TOP BAR -->
+  <div class="bg-botania-dark text-stone-300 text-xs py-2 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center gap-4">
+        <span>Buka Setiap Hari: <strong>10.00 – 22.00 WIB</strong></span>
+        <span class="hidden md:inline text-white/30">•</span>
+        <span class="hidden md:inline text-stone-400">Jl. Slamet Riyadi No. 128, Sukoharjo (Solo Raya)</span>
+      </div>
+      <div>
+        <a href="https://wa.me/6285156204526" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
+          <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+          <span>WA: 0851-5620-4526</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="bg-cream/95 backdrop-blur-md sticky top-0 z-40 border-b border-stone-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="./index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-botania text-gold flex items-center justify-center font-bold shadow">
+          <i data-lucide="sprout" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="font-serif font-bold text-xl text-botania leading-none">BOTANIA</div>
+          <div class="text-[10px] tracking-widest text-gold-dark font-semibold mt-0.5 uppercase">Coffee & Eatery</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold text-stone-700">
+        <a href="./index.html" class="hover:text-botania transition">Beranda</a>
+        <a href="./tentang.html" class="text-botania font-bold border-b-2 border-gold pb-1">Tentang</a>
+        <a href="./menu.html" class="hover:text-botania transition">Menu & Pemesanan</a>
+        <a href="./reservasi.html" class="hover:text-botania transition">Reservasi Online</a>
+        <a href="./kontak.html" class="hover:text-botania transition">Kontak</a>
+        <a href="./upload-foto.html" class="admin-only-link hidden text-emerald-800 hover:text-emerald-950 flex items-center gap-1 font-bold">
+          <i data-lucide="image" class="w-3.5 h-3.5"></i>
+          <span>Studio Foto</span>
+        </a>
+        <a href="./admin.html" class="admin-only-link hidden text-amber-800 hover:text-amber-950 font-bold">Dashboard Admin</a>
+      </nav>
+
+      <a href="./reservasi.html" class="btn-gold text-xs py-2.5 px-4 font-bold">
+        <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+        <span>Reservasi Meja</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+    <!-- Header / Intro -->
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="badge-gold">Tentang Botania Coffee & Eatery</span>
+      <h1 class="font-serif text-3xl sm:text-5xl font-bold text-botania mt-3 leading-tight">
+        “Timeless Calm Inside”
+      </h1>
+      <p class="text-stone-600 text-xs sm:text-base mt-4 leading-relaxed">
+        Botania Coffee & Eatery adalah kafe dan restoran premium di Sukoharjo (Solo Raya) yang menghadirkan ruang makan bernuansa taman tropis dan rumah kaca (<em>Glass House</em>) penuh cahaya alami, kehangatan, serta ketenangan yang tak lekang oleh waktu.
+      </p>
+    </div>
+
+    <!-- Story & Glass House Highlight -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center bg-white rounded-3xl p-6 sm:p-10 border border-stone-200 shadow-sm">
+      <div class="relative rounded-2xl overflow-hidden h-72 sm:h-96 shadow-md bg-botania-dark">
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
+          controls
+          preload="auto"
+          poster="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1000&auto=format&fit=crop"
+          class="w-full h-full object-cover"
+        >
+          <source src="./assets/botania-tentang.mp4" type="video/mp4" />
+        </video>
+        <div class="pointer-events-none absolute top-3 left-3 bg-botania-dark/80 backdrop-blur-sm text-gold-light px-3 py-1 rounded-full text-[11px] font-semibold border border-gold/30">
+          Sukoharjo • Arsitektur Glass House
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <span class="badge-gold">Filosofi Ruang & Layanan</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
+          Menyatukan Alam, Privasi & Kuliner Berkelas
+        </h2>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+          Dikelilingi oleh lebih dari 40 spesies tanaman tropis, pencahayaan matahari alami 360°, serta tata akustik yang menenangkan, Botania dirancang sebagai destinasi representatif bagi para tamu yang mengutamakan kenyamanan, privasi, dan estetika.
+        </p>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+          Dari secangkir <em>Botania Botanical Latte</em> dan pastry hangat di pagi hari, rapat bisnis di <em>Executive Meeting Suite</em>, hingga makan malam romantis <em>Candlelight Dinner</em> di bawah temaram lampu taman kaca — setiap detail kami kurasi dengan standar terbaik.
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+          <div class="p-3.5 rounded-2xl bg-cream border border-stone-200 text-center">
+            <div class="font-serif text-xl font-bold text-botania">40+</div>
+            <div class="text-[11px] text-stone-500">Spesies Tanaman</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-cream border border-stone-200 text-center">
+            <div class="font-serif text-xl font-bold text-botania">10.00–22.00</div>
+            <div class="text-[11px] text-stone-500">Jam Buka (WIB)</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-cream border border-stone-200 text-center col-span-2 sm:col-span-1">
+            <div class="font-serif text-xl font-bold text-botania">50+ Mobil</div>
+            <div class="text-[11px] text-stone-500">Parkir & VIP Valet</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Core Pillars -->
+    <div>
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="badge-gold">Didedikasikan Untuk Anda</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-2">
+          Ruang yang Tepat untuk Setiap Momen Berharga
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
+        <div class="bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-sm card-hover group flex flex-col">
+          <div class="relative h-44 w-full overflow-hidden bg-stone-100">
+            <img 
+              src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop" 
+              alt="Executive Meeting Room Botania" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+            <div class="absolute bottom-3 left-3 w-9 h-9 rounded-xl bg-white/95 text-botania flex items-center justify-center shadow">
+              <i data-lucide="briefcase" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div class="p-5 space-y-2 flex-1">
+            <h3 class="font-serif text-lg font-bold text-stone-900">Profesional & Eksekutif</h3>
+            <p class="text-stone-600 leading-relaxed">
+              Executive Meeting Room kedap suara dengan Smart 4K TV, internet dedicated, dan sajian coffee break representatif untuk jamuan klien maupun rapat bisnis.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-sm card-hover group flex flex-col">
+          <div class="relative h-44 w-full overflow-hidden bg-stone-100">
+            <img 
+              src="./assets/pasangan-dinner.jpg" 
+              alt="Pasangan sedang dinner romantis di restoran Glass House Botania" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+            <div class="absolute bottom-3 left-3 w-9 h-9 rounded-xl bg-white/95 text-amber-800 flex items-center justify-center shadow">
+              <i data-lucide="heart" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div class="p-5 space-y-2 flex-1">
+            <h3 class="font-serif text-lg font-bold text-stone-900">Pasangan Romantis</h3>
+            <p class="text-stone-600 leading-relaxed">
+              Paket eksklusif Romantic Candlelight Dinner ($50.00 / Rp 905.000 per pasangan) dengan dekorasi bunga segar, lilin aromaterapi, dan 4-course set menu.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-sm card-hover group flex flex-col">
+          <div class="relative h-44 w-full overflow-hidden bg-stone-100">
+            <img 
+              src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=800&auto=format&fit=crop" 
+              alt="Indoor Botanical Courtyard Keluarga Mapan" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+            <div class="absolute bottom-3 left-3 w-9 h-9 rounded-xl bg-white/95 text-botania flex items-center justify-center shadow">
+              <i data-lucide="users" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div class="p-5 space-y-2 flex-1">
+            <h3 class="font-serif text-lg font-bold text-stone-900">Keluarga Mapan</h3>
+            <p class="text-stone-600 leading-relaxed">
+              Area taman indoor yang asri, higienis, bebas asap rokok, serta pemisahan total dengan Glass AC Smoking Lounge berfilter HEPA demi kenyamanan keluarga.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-sm card-hover group flex flex-col">
+          <div class="relative h-44 w-full overflow-hidden bg-stone-100">
+            <img 
+              src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=800&auto=format&fit=crop" 
+              alt="Glass House Private Gathering Komunitas" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+            <div class="absolute bottom-3 left-3 w-9 h-9 rounded-xl bg-white/95 text-amber-800 flex items-center justify-center shadow">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div class="p-5 space-y-2 flex-1">
+            <h3 class="font-serif text-lg font-bold text-stone-900">Komunitas & Acara Privat</h3>
+            <p class="text-stone-600 leading-relaxed">
+              Menyelenggarakan acara bertema (seperti <em>Back to 90’s Acoustic Night</em>) hingga sewa area Glass House untuk gathering, arisan, atau perayaan khusus.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pricing Philosophy Highlight -->
+    <div class="bg-white rounded-3xl p-6 sm:p-10 border border-stone-200 shadow-sm space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-100 pb-4">
+        <div>
+          <span class="badge-gold">Standar Kualitas Premium</span>
+          <h2 class="font-serif text-2xl font-bold text-botania mt-2">Transparansi Harga & Nilai Kualitas</h2>
+        </div>
+        <span class="text-xs font-semibold text-stone-500">Kurs Standar: $1 USD = Rp 18.100</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+        <div class="p-4 rounded-2xl bg-cream border border-stone-200">
+          <div class="font-bold text-stone-900">Pastry & Signature Drinks</div>
+          <div class="text-botania font-bold text-sm mt-1">Rp 54.300 – Rp 72.400</div>
+          <div class="text-stone-500 mt-0.5">$3.00 – $4.00 USD</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-cream border border-stone-200">
+          <div class="font-bold text-stone-900">Dessert & Main Course</div>
+          <div class="text-botania font-bold text-sm mt-1">Rp 90.500 – Rp 144.800</div>
+          <div class="text-stone-500 mt-0.5">$5.00 – $8.00 USD</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-cream border border-stone-200">
+          <div class="font-bold text-stone-900">Paket Meeting Room</div>
+          <div class="text-botania font-bold text-sm mt-1">Rp 217.200 / orang</div>
+          <div class="text-stone-500 mt-0.5">$12.00 USD per pax</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-cream border border-stone-200">
+          <div class="font-bold text-stone-900">Candlelight Dinner</div>
+          <div class="text-botania font-bold text-sm mt-1">Rp 905.000 / 2 orang</div>
+          <div class="text-stone-500 mt-0.5">$50.00 USD per paket</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Banner -->
+    <div class="bg-gradient-to-r from-botania to-botania-dark rounded-3xl p-8 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
+      <div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold">Siap Merasakan Ketenangan di Botania?</h2>
+        <p class="text-stone-300 text-xs sm:text-sm mt-1">
+          Jelajahi menu signature kami atau reservasi meja dan ruangan pilihan Anda secara online.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href="./menu.html" class="btn-gold text-xs py-3 px-6 font-bold">Lihat Menu</a>
+        <a href="./kontak.html" class="btn-primary text-xs py-3 px-6 bg-white/15 hover:bg-white/25 border border-white/25">Hubungi Kami</a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-stone-200 py-6 text-center text-xs text-stone-400 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>&copy; 2026 Botania Coffee & Eatery. Sukoharjo (Solo Raya).</p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="./index.html" class="hover:text-botania font-medium transition">Halaman Utama</a>
+        <span>•</span>
+        <a href="./menu.html" class="hover:text-botania font-medium transition">Katalog Menu</a>
+        <span>•</span>
+        <a href="./reservasi.html" class="hover:text-botania font-medium transition">Reservasi Online</a>
+        <span>•</span>
+        <a href="./kontak.html" class="hover:text-botania font-medium transition">Kontak</a>
+        <span class="admin-only-link hidden">•</span>
+        <a href="./upload-foto.html" class="admin-only-link hidden hover:text-botania font-medium transition">Studio Foto</a>
+        <span class="admin-only-link hidden">•</span>
+        <a href="./admin.html" class="admin-only-link hidden hover:text-botania font-medium transition">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    if (localStorage.getItem('botania_active_role') === 'admin') {
+      document.querySelectorAll('.admin-only-link').forEach(el => el.classList.remove('hidden'));
+    }
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontak & Lokasi | Botania Coffee & Eatery</title>
+
+  <meta name="description" content="Hubungi Botania Coffee & Eatery Sukoharjo melalui WhatsApp 0851-5620-4526, kunjungi Jl. Slamet Riyadi No. 128 Sukoharjo, atau kirim pesan pertanyaan langsung." />
+  <meta name="theme-color" content="#17382d" />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            botania: {
+              DEFAULT: '#17382d',
+              dark: '#0f241c',
+              light: '#255243',
+              deep: '#0a1a14',
+            },
+            gold: {
+              DEFAULT: '#c5a46d',
+              light: '#dfc89b',
+              dark: '#9e7f4c',
+            },
+            cream: {
+              DEFAULT: '#faf7f2',
+              warm: '#f3efe6',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    .btn-primary {
+      background: linear-gradient(135deg, #17382d 0%, #0f241c 100%);
+      color: #ffffff;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(15, 36, 28, 0.25);
+    }
+    .btn-whatsapp {
+      background: #25d366;
+      color: #ffffff;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+    .btn-whatsapp:hover {
+      background: #20ba5a;
+      transform: translateY(-1px);
+    }
+    .badge-gold {
+      background: linear-gradient(135deg, rgba(197, 164, 109, 0.18), rgba(223, 200, 155, 0.25));
+      border: 1px solid rgba(197, 164, 109, 0.35);
+      color: #8c6a34;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+    }
+    .admin-only-link.hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-cream text-stone-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- TOP BAR -->
+  <div class="bg-botania-dark text-stone-300 text-xs py-2 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center gap-4">
+        <span>Buka Setiap Hari: <strong>10.00 – 22.00 WIB</strong></span>
+        <span class="hidden md:inline text-white/30">•</span>
+        <span class="hidden md:inline text-stone-400">Jl. Slamet Riyadi No. 128, Sukoharjo (Solo Raya)</span>
+      </div>
+      <div>
+        <a href="https://wa.me/6285156204526" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
+          <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+          <span>WA: 0851-5620-4526</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="bg-cream/95 backdrop-blur-md sticky top-0 z-40 border-b border-stone-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="./index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-botania text-gold flex items-center justify-center font-bold shadow">
+          <i data-lucide="sprout" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="font-serif font-bold text-xl text-botania leading-none">BOTANIA</div>
+          <div class="text-[10px] tracking-widest text-gold-dark font-semibold mt-0.5 uppercase">Coffee & Eatery</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold text-stone-700">
+        <a href="./index.html" class="hover:text-botania transition">Beranda</a>
+        <a href="./tentang.html" class="hover:text-botania transition">Tentang</a>
+        <a href="./menu.html" class="hover:text-botania transition">Menu & Pemesanan</a>
+        <a href="./reservasi.html" class="hover:text-botania transition">Reservasi Online</a>
+        <a href="./kontak.html" class="text-botania font-bold border-b-2 border-gold pb-1">Kontak</a>
+        <a href="./upload-foto.html" class="admin-only-link hidden text-emerald-800 hover:text-emerald-950 flex items-center gap-1 font-bold">
+          <i data-lucide="image" class="w-3.5 h-3.5"></i>
+          <span>Studio Foto</span>
+        </a>
+        <a href="./admin.html" class="admin-only-link hidden text-amber-800 hover:text-amber-950 font-bold">Dashboard Admin</a>
+      </nav>
+
+      <a href="https://wa.me/6285156204526" target="_blank" rel="noopener noreferrer" class="px-4 py-2 btn-whatsapp text-xs font-bold shadow">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        <span>Chat Admin</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+
+    <!-- Header -->
+    <div class="text-center max-w-2xl mx-auto">
+      <span class="badge-gold">Customer Service & Pengaduan Pelanggan</span>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-botania mt-2">
+        Hubungi, Customer Service & Pengaduan
+      </h1>
+      <p class="text-stone-500 text-xs sm:text-sm mt-2">
+        Tim Customer Service dan Pusat Pengaduan Botania siap membantu reservasi, informasi menu, perubahan jadwal, hingga penanganan keluhan & masukan pelanggan.
+      </p>
+    </div>
+
+    <!-- Highlight Cards: Customer Service & Pusat Pengaduan -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-emerald-200/80 shadow-sm flex flex-col justify-between space-y-4">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-botania flex items-center justify-center shrink-0">
+            <i data-lucide="headphones" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-bold uppercase tracking-wider">Layanan Pelanggan</span>
+            <h2 class="font-serif text-xl font-bold text-stone-900 mt-1">Customer Service Botania</h2>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+              Konsultasi menu, informasi alergi bahan, pemesanan paket <em>Meeting Room</em>, <em>Candlelight Dinner</em>, acara privat, dan bantuan <em>reschedule</em> jadwal setiap hari pukul <strong>10.00 – 22.00 WIB</strong>.
+            </p>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <span class="text-stone-500">WhatsApp CS: <strong class="text-botania font-mono">0851-5620-4526</strong></span>
+          <a 
+            href="https://wa.me/6285156204526?text=Halo%20Customer%20Service%20Botania%2C%20saya%20membutuhkan%20bantuan%20terkait%20layanan%20Botania." 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="btn-whatsapp py-2 px-4 text-xs font-bold"
+          >
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+            <span>Chat Customer Service</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-amber-200/90 shadow-sm flex flex-col justify-between space-y-4">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-800 flex items-center justify-center shrink-0">
+            <i data-lucide="shield-alert" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold uppercase tracking-wider">Garansi Pelayanan</span>
+            <h2 class="font-serif text-xl font-bold text-stone-900 mt-1">Pusat Pengaduan & Masukan</h2>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+              Sampaikan keluhan pelayanan, kualitas hidangan/minuman, kenyamanan ruangan, parkir, atau kendala pembayaran QRIS. Setiap laporan mendapat nomor tiket dan ditindaklanjuti langsung oleh manajemen.
+            </p>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <span class="text-stone-500">Hotline Pengaduan: <strong class="text-amber-900 font-mono">0851-5620-4526</strong></span>
+          <button 
+            type="button" 
+            onclick="switchContactTab('pengaduan')" 
+            class="px-4 py-2 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition inline-flex items-center gap-1.5"
+          >
+            <i data-lucide="file-warning" class="w-3.5 h-3.5"></i>
+            <span>Buat Laporan Pengaduan</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 Column: Contact Info + Form -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+      <!-- Left: Official Details & Map (6 Cols) -->
+      <div class="lg:col-span-6 space-y-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-5 text-xs sm:text-sm">
+          <h2 class="font-serif font-bold text-xl text-stone-900 border-b border-stone-100 pb-3">
+            Informasi Resmi Botania Coffee & Eatery
+          </h2>
+
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-botania flex items-center justify-center shrink-0">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <strong class="block text-stone-900 font-bold">Alamat Kafe & Restoran:</strong>
+              <p class="text-stone-600 mt-0.5">Jl. Slamet Riyadi No. 128, Sukoharjo, Jawa Tengah (Solo Raya)</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-botania flex items-center justify-center shrink-0">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <strong class="block text-stone-900 font-bold">Jam Operasional:</strong>
+              <p class="text-stone-600 mt-0.5">Setiap Hari: <strong>10.00 – 22.00 WIB</strong> (Last Order 21.30 WIB)</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <strong class="block text-stone-900 font-bold">WhatsApp Resmi Admin & Reservasi:</strong>
+              <a href="https://wa.me/6285156204526" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-bold hover:underline mt-0.5 inline-block">
+                0851-5620-4526 (Klik untuk Chat Langsung)
+              </a>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-2xl bg-amber-50 text-amber-800 flex items-center justify-center shrink-0">
+              <i data-lucide="car" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <strong class="block text-stone-900 font-bold">Area Parkir & Metode Pembayaran:</strong>
+              <p class="text-stone-600 mt-0.5">Kapasitas 50+ Mobil & 80+ Motor (VIP Valet Gratis) • Pembayaran Resmi QRIS (ShopeePay)</p>
+            </div>
+          </div>
+
+          <div class="pt-3 flex flex-wrap gap-3">
+            <a 
+              href="https://maps.google.com/?q=Jl.+Slamet+Riyadi+No.+128+Sukoharjo+Jawa+Tengah" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="btn-primary text-xs py-2.5 px-5 font-semibold"
+            >
+              <i data-lucide="navigation" class="w-4 h-4"></i>
+              <span>Buka Google Maps</span>
+            </a>
+            <a 
+              href="https://wa.me/6285156204526" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="btn-whatsapp text-xs py-2.5 px-5 font-bold"
+            >
+              <i data-lucide="message-square" class="w-4 h-4"></i>
+              <span>Chat WhatsApp Sekarang</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Map Visual Card -->
+        <div class="rounded-3xl overflow-hidden border border-stone-200 shadow-sm relative h-56 bg-stone-100">
+          <img 
+            src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1000&auto=format&fit=crop" 
+            alt="Peta Lokasi Botania Sukoharjo" 
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-botania-dark/45 backdrop-blur-[1px] flex items-center justify-center p-6 text-center text-white">
+            <div class="bg-stone-900/80 px-6 py-4 rounded-2xl border border-gold/30">
+              <i data-lucide="map-pin" class="w-6 h-6 text-gold mx-auto mb-1.5"></i>
+              <div class="font-serif font-bold text-base">Botania Coffee & Eatery</div>
+              <div class="text-[11px] text-stone-300">Jl. Slamet Riyadi No. 128, Sukoharjo (Solo Raya)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: 2-Tab Form (Customer Service & Pengaduan Pelanggan) (6 Cols) -->
+      <div class="lg:col-span-6" id="contact-forms-card">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-5">
+          <!-- Tab Switcher -->
+          <div class="grid grid-cols-2 gap-2 p-1.5 bg-stone-100 rounded-2xl text-xs font-bold">
+            <button 
+              type="button" 
+              id="tab-btn-cs" 
+              onclick="switchContactTab('cs')" 
+              class="py-2.5 px-3 rounded-xl bg-botania text-white shadow-sm transition flex items-center justify-center gap-1.5"
+            >
+              <i data-lucide="headphones" class="w-3.5 h-3.5"></i>
+              <span>Customer Service</span>
+            </button>
+            <button 
+              type="button" 
+              id="tab-btn-pengaduan" 
+              onclick="switchContactTab('pengaduan')" 
+              class="py-2.5 px-3 rounded-xl text-stone-600 hover:text-stone-900 transition flex items-center justify-center gap-1.5"
+            >
+              <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+              <span>Pengaduan Pelanggan</span>
+            </button>
+          </div>
+
+          <!-- Panel 1: Customer Service -->
+          <div id="panel-contact-cs" class="space-y-4">
+            <div class="border-b border-stone-100 pb-3">
+              <span class="badge-gold">Customer Service (Respon Cepat)</span>
+              <h2 class="font-serif font-bold text-xl text-stone-900 mt-2">
+                Hubungi Customer Service via WhatsApp
+              </h2>
+              <p class="text-xs text-stone-500 mt-0.5">
+                Tanyakan ketersediaan meja, paket acara, atau bantuan pemesanan langsung ke tim CS Botania (<strong>0851-5620-4526</strong>).
+              </p>
+            </div>
+
+            <form id="contact-whatsapp-form" class="space-y-4 text-xs">
+              <div>
+                <label class="block font-bold text-stone-700 uppercase mb-1.5">Nama Lengkap *</label>
+                <input 
+                  type="text" 
+                  id="contact-name" 
+                  placeholder="Contoh: Ibu Kartika Sari" 
+                  required 
+                  class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-botania focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label class="block font-bold text-stone-700 uppercase mb-1.5">Nomor WhatsApp Anda *</label>
+                <input 
+                  type="tel" 
+                  id="contact-phone" 
+                  placeholder="08xxxxxxxxxx" 
+                  required 
+                  class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-botania focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label class="block font-bold text-stone-700 uppercase mb-1.5">Topik Layanan CS:</label>
+                <select id="contact-topic" class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl font-semibold text-stone-800">
+                  <option value="Informasi Reservasi Meja">Informasi Reservasi Meja</option>
+                  <option value="Paket Meeting Room VIP">Paket Meeting Room VIP ($12 / pax)</option>
+                  <option value="Paket Candlelight Dinner">Paket Candlelight Dinner ($50 / 2 pax)</option>
+                  <option value="Acara Privat / Gathering Komunitas">Acara Privat / Gathering Komunitas</option>
+                  <option value="Ubah Jadwal / Pembatalan Reservasi">Ubah Jadwal / Pembatalan Reservasi</option>
+                  <option value="Pertanyaan Menu & Lainnya">Pertanyaan Menu & Lainnya</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block font-bold text-stone-700 uppercase mb-1.5">Pesan / Pertanyaan Anda *</label>
+                <textarea 
+                  id="contact-message" 
+                  rows="4" 
+                  required 
+                  placeholder="Tuliskan pertanyaan, rencana tanggal acara, atau permintaan khusus Anda..." 
+                  class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-botania focus:outline-none"
+                ></textarea>
+              </div>
+
+              <button 
+                type="submit" 
+                class="w-full btn-whatsapp py-3.5 text-xs font-bold shadow-lg"
+              >
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Kirim ke Customer Service via WhatsApp</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Panel 2: Formulir Komplain Pelanggan (Ala Shopee - Produk, Pelayanan & Upload Foto) -->
+          <div id="panel-contact-pengaduan" class="hidden space-y-4">
+            <div class="border-b border-stone-100 pb-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold">Pusat Komplain Resmi (Seperti Shopee)</span>
+              <h2 class="font-serif font-bold text-xl text-stone-900 mt-2">
+                Ajukan Komplain Produk, Pelayanan & Lainnya
+              </h2>
+              <p class="text-xs text-stone-500 mt-0.5">
+                Pilih masalah Anda, unggah foto bukti produk/kondisi langsung, lalu pilih solusi yang diharapkan. Tim kami akan menindaklanjuti via WhatsApp (<strong>0851-5620-4526</strong>).
+              </p>
+            </div>
+
+            <form id="complaint-whatsapp-form" class="space-y-4 text-xs">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-bold text-stone-700 uppercase mb-1.5">Nama Pelanggan *</label>
+                  <input 
+                    type="text" 
+                    id="complaint-name" 
+                    placeholder="Nama Anda" 
+                    required 
+                    class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-amber-600 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label class="block font-bold text-stone-700 uppercase mb-1.5">No. WhatsApp Aktif *</label>
+                  <input 
+                    type="tel" 
+                    id="complaint-phone" 
+                    placeholder="08xxxxxxxxxx" 
+                    required 
+                    class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-amber-600 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <!-- Pilihan Jenis Komplain (Ala Shopee) -->
+              <div>
+                <label class="block font-bold text-stone-700 uppercase mb-1.5">Apa yang Ingin Anda Komplain? *</label>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  <label class="p-2.5 rounded-xl border border-stone-300 bg-stone-50 cursor-pointer has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50 has-[:checked]:text-amber-950 font-semibold flex items-center gap-1.5 transition">
+                    <input type="radio" name="complaint-type" value="Produk / Menu Makanan & Minuman" required class="accent-amber-600" />
+                    <span>🍽️ Produk / Menu</span>
+                  </label>
+                  <label class="p-2.5 rounded-xl border border-stone-300 bg-stone-50 cursor-pointer has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50 has-[:checked]:text-amber-950 font-semibold flex items-center gap-1.5 transition">
+                    <input type="radio" name="complaint-type" value="Pelayanan Staf / Kasir" class="accent-amber-600" />
+                    <span>🧑‍🍳 Pelayanan</span>
+                  </label>
+                  <label class="p-2.5 rounded-xl border border-stone-300 bg-stone-50 cursor-pointer has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50 has-[:checked]:text-amber-950 font-semibold flex items-center gap-1.5 transition">
+                    <input type="radio" name="complaint-type" value="Kebersihan & Fasilitas Ruangan" class="accent-amber-600" />
+                    <span>🏛️ Fasilitas</span>
+                  </label>
+                  <label class="p-2.5 rounded-xl border border-stone-300 bg-stone-50 cursor-pointer has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50 has-[:checked]:text-amber-950 font-semibold flex items-center gap-1.5 transition">
+                    <input type="radio" name="complaint-type" value="Pembayaran QRIS / DP / Harga" class="accent-amber-600" />
+                    <span>💳 Pembayaran</span>
+                  </label>
+                  <label class="p-2.5 rounded-xl border border-stone-300 bg-stone-50 cursor-pointer has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50 has-[:checked]:text-amber-950 font-semibold flex items-center gap-1.5 transition">
+                    <input type="radio" name="complaint-type" value="Reservasi / Parkir / Lainnya" class="accent-amber-600" />
+                    <span>📌 Lainnya</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Pilih Menu dengan Foto (Klik Menu yang Dikomplain) -->
+              <div id="complaint-menu-picker-wrapper" class="space-y-2.5 hidden">
+                <div class="flex items-center justify-between gap-2">
+                  <label class="block font-bold text-stone-700 uppercase">Pilih Menu yang Ingin Dikomplain (Klik Foto Menu):</label>
+                  <input 
+                    type="text" 
+                    id="complaint-menu-search" 
+                    placeholder="Cari menu..." 
+                    class="w-32 sm:w-40 px-2.5 py-1 text-[11px] bg-stone-50 border border-stone-300 rounded-lg focus:ring-1 focus:ring-amber-600 focus:outline-none"
+                  />
+                </div>
+
+                <!-- Selected Menu Pill -->
+                <div id="complaint-selected-menu-pill" class="hidden p-2 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <img id="complaint-selected-menu-img" src="" alt="Menu dipilih" class="w-9 h-9 rounded-lg object-cover border border-amber-200 shrink-0" />
+                    <div class="min-w-0">
+                      <span class="text-[10px] font-bold text-amber-800 uppercase block">Menu Dipilih:</span>
+                      <span id="complaint-selected-menu-name" class="font-bold text-stone-900 truncate block"></span>
+                    </div>
+                  </div>
+                  <button type="button" id="complaint-clear-menu-btn" class="px-2 py-1 text-[10px] font-bold text-amber-900 hover:bg-amber-200 rounded-lg">✕ Ganti</button>
+                </div>
+
+                <!-- Grid Foto Menu untuk Diklik -->
+                <div id="complaint-menu-picker-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-52 overflow-y-auto p-1.5 bg-stone-50 rounded-2xl border border-stone-200">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+
+              <!-- Pilih Fasilitas dengan Foto (Hanya Muncul Saat Klik Fasilitas) -->
+              <div id="complaint-facility-picker-wrapper" class="space-y-2.5 hidden">
+                <div class="flex items-center justify-between gap-2">
+                  <label class="block font-bold text-stone-700 uppercase">Pilih Fasilitas yang Ingin Dikomplain (Klik Foto Fasilitas):</label>
+                  <input 
+                    type="text" 
+                    id="complaint-facility-search" 
+                    placeholder="Cari fasilitas..." 
+                    class="w-32 sm:w-40 px-2.5 py-1 text-[11px] bg-stone-50 border border-stone-300 rounded-lg focus:ring-1 focus:ring-amber-600 focus:outline-none"
+                  />
+                </div>
+
+                <!-- Selected Facility Pill -->
+                <div id="complaint-selected-facility-pill" class="hidden p-2 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <img id="complaint-selected-facility-img" src="" alt="Fasilitas dipilih" class="w-9 h-9 rounded-lg object-cover border border-amber-200 shrink-0" />
+                    <div class="min-w-0">
+                      <span class="text-[10px] font-bold text-amber-800 uppercase block">Fasilitas Dipilih:</span>
+                      <span id="complaint-selected-facility-name" class="font-bold text-stone-900 truncate block"></span>
+                    </div>
+                  </div>
+                  <button type="button" id="complaint-clear-facility-btn" class="px-2 py-1 text-[10px] font-bold text-amber-900 hover:bg-amber-200 rounded-lg">✕ Ganti</button>
+                </div>
+
+                <!-- Grid Foto Fasilitas untuk Diklik -->
+                <div id="complaint-facility-picker-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-52 overflow-y-auto p-1.5 bg-stone-50 rounded-2xl border border-stone-200">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-bold text-stone-700 uppercase mb-1.5">Menu / Fasilitas / No. Pesanan</label>
+                  <input 
+                    type="text" 
+                    id="complaint-product" 
+                    placeholder="Klik foto menu/fasilitas di atas atau ketik nama / ORD-1088" 
+                    class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-amber-600 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label class="block font-bold text-stone-700 uppercase mb-1.5">Tanggal Kejadian</label>
+                  <input 
+                    type="date" 
+                    id="complaint-date" 
+                    class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-amber-600 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-bold text-stone-700 uppercase mb-1.5">Solusi yang Diajukan *</label>
+                <select id="complaint-solution" class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl font-semibold text-stone-800">
+                  <option value="Penggantian Produk / Menu Baru">Penggantian Produk / Menu Baru</option>
+                  <option value="Pengembalian Dana (Refund)">Pengembalian Dana (Refund)</option>
+                  <option value="Perbaikan Layanan & Tindak Lanjut Manajemen">Perbaikan Layanan & Tindak Lanjut Manajemen</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block font-bold text-stone-700 uppercase mb-1.5">Alasan & Detail Komplain *</label>
+                <textarea 
+                  id="complaint-detail" 
+                  rows="3" 
+                  required 
+                  placeholder="Contoh: Pesanan kopi tumpah / makanan datang dingin / pelayanan staf terlalu lama..." 
+                  class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-amber-600 focus:outline-none"
+                ></textarea>
+              </div>
+
+              <!-- Upload Foto Bukti Komplain oleh Pelanggan (Ala Shopee) -->
+              <div class="p-4 rounded-2xl bg-amber-50/60 border border-dashed border-amber-300 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span class="font-bold text-stone-800 block">📸 Upload Foto Produk / Bukti Komplain</span>
+                    <span class="text-[11px] text-stone-500">Pelanggan dapat memasukkan hingga 4 foto (JPG, PNG, WEBP).</span>
+                  </div>
+                  <span id="complaint-photo-count" class="text-[11px] font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">0 / 4 Foto</span>
+                </div>
+
+                <label id="complaint-photo-dropzone" class="flex flex-col items-center justify-center p-4 rounded-xl bg-white border border-stone-200 hover:border-amber-500 cursor-pointer transition text-center">
+                  <input type="file" id="complaint-photo-input" accept="image/*" multiple class="hidden" />
+                  <i data-lucide="camera" class="w-6 h-6 text-amber-700 mb-1"></i>
+                  <span class="font-bold text-stone-700">Klik untuk Tambah Foto Produk / Bukti dari HP atau Komputer</span>
+                  <span class="text-[10px] text-stone-400 mt-0.5">Bisa pilih beberapa foto sekaligus</span>
+                </label>
+
+                <div id="complaint-photo-preview-grid" class="grid grid-cols-4 gap-2 hidden">
+                  <!-- Dynamic thumbnails -->
+                </div>
+              </div>
+
+              <button 
+                type="submit" 
+                class="w-full py-3.5 px-5 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-lg transition"
+              >
+                <i data-lucide="shield-alert" class="w-4 h-4"></i>
+                <span>Ajukan Komplain & Kirim ke WhatsApp Admin</span>
+              </button>
+            </form>
+
+            <div id="complaint-ticket-box" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-1">
+              <div class="font-bold">✓ Tiket Komplain Berhasil Diajukan</div>
+              <p>Nomor Tiket: <strong id="complaint-ticket-id" class="font-mono"></strong> — Laporan dan foto bukti Anda tercatat di bawah dan siap ditindaklanjuti via WhatsApp.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Riwayat & Status Tiket Komplain Pelanggan (Ala Shopee) -->
+    <div id="complaint-history-section" class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-100 pb-3">
+        <div>
+          <span class="badge-gold">Pusat Resolusi Pelanggan</span>
+          <h2 class="font-serif font-bold text-xl text-stone-900 mt-1">Daftar Komplain & Bukti Foto Terkirim</h2>
+          <p class="text-xs text-stone-500">Pantau status komplain Anda (produk, pelayanan, fasilitas, pembayaran) beserta foto bukti yang telah dilampirkan.</p>
+        </div>
+        <span id="complaint-history-badge" class="text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl self-start sm:self-auto">
+          0 Tiket Komplain
+        </span>
+      </div>
+
+      <div id="complaint-history-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed bottom-6 left-6 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-stone-200 py-6 text-center text-xs text-stone-400 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>&copy; 2026 Botania Coffee & Eatery. Sukoharjo (Solo Raya).</p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="./index.html" class="hover:text-botania font-medium transition">Halaman Utama</a>
+        <span>•</span>
+        <a href="./tentang.html" class="hover:text-botania font-medium transition">Tentang</a>
+        <span>•</span>
+        <a href="./menu.html" class="hover:text-botania font-medium transition">Katalog Menu</a>
+        <span>•</span>
+        <a href="./reservasi.html" class="hover:text-botania font-medium transition">Reservasi Online</a>
+        <span class="admin-only-link hidden">•</span>
+        <a href="./upload-foto.html" class="admin-only-link hidden hover:text-botania font-medium transition">Studio Foto</a>
+        <span class="admin-only-link hidden">•</span>
+        <a href="./admin.html" class="admin-only-link hidden hover:text-botania font-medium transition">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    if (localStorage.getItem('botania_active_role') === 'admin') {
+      document.querySelectorAll('.admin-only-link').forEach(el => el.classList.remove('hidden'));
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold border bg-botania-dark text-white border-gold/40 flex items-center gap-2';
+      toast.innerHTML = `<span>✓</span> <span>${msg}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    document.getElementById('contact-whatsapp-form').onsubmit = (e) => {
+      e.preventDefault();
+      const cName = document.getElementById('contact-name').value.trim();
+      const cPhone = document.getElementById('contact-phone').value.trim();
+      const cTopic = document.getElementById('contact-topic').value;
+      const cMsg = document.getElementById('contact-message').value.trim();
+
+      const waText =
+        `*PESAN PENGUNJUNG - BOTANIA COFFEE & EATERY*\n` +
+        `-----------------------------------\n` +
+        `👤 *Nama*: ${cName}\n` +
+        `📱 *No. WhatsApp*: ${cPhone}\n` +
+        `🏷️ *Topik*: ${cTopic}\n\n` +
+        `💬 *Pesan*:\n${cMsg}\n` +
+        `-----------------------------------\n` +
+        `Dikirim melalui halaman Kontak Website Botania.`;
+
+      const waUrl = `https://wa.me/6285156204526?text=${encodeURIComponent(waText)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showToast('Pesan disiapkan & diarahkan ke WhatsApp Admin!');
+      e.target.reset();
+    };
+
+    function switchContactTab(tab) {
+      const btnCs = document.getElementById('tab-btn-cs');
+      const btnPengaduan = document.getElementById('tab-btn-pengaduan');
+      const panelCs = document.getElementById('panel-contact-cs');
+      const panelPengaduan = document.getElementById('panel-contact-pengaduan');
+      if (tab === 'pengaduan') {
+        btnPengaduan.className = 'py-2.5 px-3 rounded-xl bg-amber-600 text-white shadow-sm transition flex items-center justify-center gap-1.5';
+        btnCs.className = 'py-2.5 px-3 rounded-xl text-stone-600 hover:text-stone-900 transition flex items-center justify-center gap-1.5';
+        panelPengaduan.classList.remove('hidden');
+        panelCs.classList.add('hidden');
+        document.getElementById('contact-forms-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        btnCs.className = 'py-2.5 px-3 rounded-xl bg-botania text-white shadow-sm transition flex items-center justify-center gap-1.5';
+        btnPengaduan.className = 'py-2.5 px-3 rounded-xl text-stone-600 hover:text-stone-900 transition flex items-center justify-center gap-1.5';
+        panelCs.classList.remove('hidden');
+        panelPengaduan.classList.add('hidden');
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // Komplain Pelanggan ala Shopee + Pilih Foto Menu + Upload Foto Bukti
+    const DEFAULT_COMPLAINT_MENUS = [
+      { id: "sc-01", name: "Botania Botanical Latte", idrPrice: 72400, image: "https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=800&auto=format&fit=crop" },
+      { id: "sc-02", name: "Smoked Vanilla Cold Brew", idrPrice: 72400, image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?q=80&w=800&auto=format&fit=crop" },
+      { id: "sc-03", name: "Sukoharjo Aren Macchiato", idrPrice: 72400, image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?q=80&w=800&auto=format&fit=crop" },
+      { id: "sc-04", name: "Pandan Coconut Espresso Tonic", idrPrice: 72400, image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=800&auto=format&fit=crop" },
+      { id: "tn-01", name: "Hibiscus Rose Glass House Tea", idrPrice: 63350, image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?q=80&w=800&auto=format&fit=crop" },
+      { id: "tn-02", name: "Earl Grey Lavender Mist", idrPrice: 63350, image: "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?q=80&w=800&auto=format&fit=crop" },
+      { id: "tn-03", name: "Matcha Blossom Cloud", idrPrice: 63350, image: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=800&auto=format&fit=crop" },
+      { id: "tn-04", name: "Yuzu Osmanthus Sparkling", idrPrice: 63350, image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=800&auto=format&fit=crop" },
+      { id: "ps-01", name: "Artisan Almond Butter Croissant", idrPrice: 54300, image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=800&auto=format&fit=crop" },
+      { id: "ps-02", name: "Pistachio Pain au Chocolat", idrPrice: 54300, image: "https://images.unsplash.com/photo-1623334044303-241021148842?q=80&w=800&auto=format&fit=crop" },
+      { id: "ps-03", name: "Truffle Wild Mushroom Danish", idrPrice: 54300, image: "https://images.unsplash.com/photo-1608198093002-ad4e005484ec?q=80&w=800&auto=format&fit=crop" },
+      { id: "ps-04", name: "Truffle Parmesan Hand-Cut Fries", idrPrice: 54300, image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?q=80&w=800&auto=format&fit=crop" },
+      { id: "ds-01", name: "Matcha Basque Burnt Cheesecake", idrPrice: 90500, image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=800&auto=format&fit=crop" },
+      { id: "ds-02", name: "Valrhona Lava Cake with Vanilla Gelato", idrPrice: 90500, image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=800&auto=format&fit=crop" },
+      { id: "ds-03", name: "Botanical Berry Pavlova", idrPrice: 90500, image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=800&auto=format&fit=crop" },
+      { id: "mc-01", name: "Beef Short Ribs Mee Sua", idrPrice: 144800, image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?q=80&w=800&auto=format&fit=crop" },
+      { id: "mc-02", name: "Pan-Seared Tasmanian Salmon", idrPrice: 144800, image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=800&auto=format&fit=crop" },
+      { id: "mc-03", name: "Botania Wagyu Truffle Rice Bowl", idrPrice: 144800, image: "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop" },
+      { id: "mc-04", name: "Nasi Campur Bebek Crispy Sukoharjo", idrPrice: 144800, image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800&auto=format&fit=crop" },
+      { id: "bd-01", name: "Paket Mornings Sunny Side-Up", idrPrice: 108600, image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop" },
+      { id: "bd-02", name: "Glass House Sunset High Tea (2 Pax)", idrPrice: 271500, image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=800&auto=format&fit=crop" }
+    ];
+
+    function getComplaintMenus() {
+      try {
+        const s = localStorage.getItem('botania_menu');
+        return s ? JSON.parse(s) : DEFAULT_COMPLAINT_MENUS;
+      } catch(e) { return DEFAULT_COMPLAINT_MENUS; }
+    }
+
+    let selectedComplaintMenuId = '';
+    let complaintMenuSearchQuery = '';
+    const complaintMenuGrid = document.getElementById('complaint-menu-picker-grid');
+    const complaintMenuSearch = document.getElementById('complaint-menu-search');
+    const complaintSelectedPill = document.getElementById('complaint-selected-menu-pill');
+    const complaintSelectedImg = document.getElementById('complaint-selected-menu-img');
+    const complaintSelectedName = document.getElementById('complaint-selected-menu-name');
+    const complaintClearMenuBtn = document.getElementById('complaint-clear-menu-btn');
+
+    function renderComplaintMenuPicker() {
+      if (!complaintMenuGrid) return;
+      const q = complaintMenuSearchQuery.toLowerCase().trim();
+      const items = getComplaintMenus().filter(m => !q || m.name.toLowerCase().includes(q));
+
+      if (items.length === 0) {
+        complaintMenuGrid.innerHTML = `<div class="col-span-full py-6 text-center text-stone-400 text-[11px]">Menu tidak ditemukan.</div>`;
+        return;
+      }
+
+      complaintMenuGrid.innerHTML = items.map(m => {
+        const isSelected = m.id === selectedComplaintMenuId;
+        return `
+          <button 
+            type="button" 
+            class="text-left rounded-xl overflow-hidden border transition flex flex-col bg-white ${
+              isSelected ? 'border-amber-600 ring-2 ring-amber-500/40 bg-amber-50/40' : 'border-stone-200 hover:border-amber-400'
+            }"
+            onclick="pickComplaintMenu('${m.id}')"
+          >
+            <div class="relative h-16 w-full bg-stone-100 overflow-hidden">
+              ${m.image ? `<img src="${m.image}" alt="${m.name}" class="w-full h-full object-cover" loading="lazy" />` : `<div class="w-full h-full flex items-center justify-center text-stone-300 text-[10px]">No Foto</div>`}
+              ${isSelected ? `<span class="absolute top-1 right-1 px-1.5 py-0.5 rounded-full bg-amber-600 text-white text-[9px] font-bold shadow">✓ Dipilih</span>` : ''}
+            </div>
+            <div class="p-1.5">
+              <div class="font-bold text-[10px] text-stone-900 truncate" title="${m.name}">${m.name}</div>
+              <div class="text-[9px] text-botania font-semibold">Rp ${(m.idrPrice || 0).toLocaleString('id-ID')}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function pickComplaintMenu(menuId) {
+      const m = getComplaintMenus().find(it => it.id === menuId);
+      if (!m) return;
+      selectedComplaintMenuId = menuId;
+      document.getElementById('complaint-product').value = m.name;
+      complaintSelectedImg.src = m.image || '';
+      complaintSelectedName.textContent = m.name;
+      complaintSelectedPill.classList.remove('hidden');
+      renderComplaintMenuPicker();
+    }
+
+    complaintClearMenuBtn.onclick = () => {
+      selectedComplaintMenuId = '';
+      document.getElementById('complaint-product').value = '';
+      complaintSelectedPill.classList.add('hidden');
+      renderComplaintMenuPicker();
+    };
+
+    complaintMenuSearch.oninput = (e) => {
+      complaintMenuSearchQuery = e.target.value;
+      renderComplaintMenuPicker();
+    };
+
+    renderComplaintMenuPicker();
+
+    const DEFAULT_COMPLAINT_FACILITIES = [
+      { id: "sp-glasshouse", name: "The Glass House Sanctuary", tagline: "Cahaya Alami & Ketenangan Abadi", image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1000&auto=format&fit=crop" },
+      { id: "sp-indoor-garden", name: "Indoor Botanical Courtyard", tagline: "Oase Hijau di Tengah Ruang Makan", image: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1000&auto=format&fit=crop" },
+      { id: "sp-meeting-room", name: "Executive Botanical Meeting Suite", tagline: "Privasi & Produktivitas Maksimal", image: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000&auto=format&fit=crop" },
+      { id: "sp-ac-smoking", name: "Glass AC Smoking Lounge", tagline: "Merokok Nyaman Tanpa Gerah", image: "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=1000&auto=format&fit=crop" },
+      { id: "sp-parking", name: "Spacious Parking & VIP Valet", tagline: "Akses Mudah & Keamanan Terjaga", image: "https://images.unsplash.com/photo-1590674899484-d5640e854abe?q=80&w=1000&auto=format&fit=crop" }
+    ];
+
+    function getComplaintFacilities() {
+      try {
+        const s = localStorage.getItem('botania_spaces');
+        return s ? JSON.parse(s) : DEFAULT_COMPLAINT_FACILITIES;
+      } catch(e) { return DEFAULT_COMPLAINT_FACILITIES; }
+    }
+
+    let selectedComplaintFacilityId = '';
+    let complaintFacilitySearchQuery = '';
+    const complaintFacilityGrid = document.getElementById('complaint-facility-picker-grid');
+    const complaintFacilitySearch = document.getElementById('complaint-facility-search');
+    const complaintSelectedFacilityPill = document.getElementById('complaint-selected-facility-pill');
+    const complaintSelectedFacilityImg = document.getElementById('complaint-selected-facility-img');
+    const complaintSelectedFacilityName = document.getElementById('complaint-selected-facility-name');
+    const complaintClearFacilityBtn = document.getElementById('complaint-clear-facility-btn');
+
+    function renderComplaintFacilityPicker() {
+      if (!complaintFacilityGrid) return;
+      const q = complaintFacilitySearchQuery.toLowerCase().trim();
+      const items = getComplaintFacilities().filter(f => !q || f.name.toLowerCase().includes(q) || (f.tagline || '').toLowerCase().includes(q));
+
+      if (items.length === 0) {
+        complaintFacilityGrid.innerHTML = `<div class="col-span-full py-6 text-center text-stone-400 text-[11px]">Fasilitas tidak ditemukan.</div>`;
+        return;
+      }
+
+      complaintFacilityGrid.innerHTML = items.map(f => {
+        const isSelected = f.id === selectedComplaintFacilityId;
+        return `
+          <button 
+            type="button" 
+            class="text-left rounded-xl overflow-hidden border transition flex flex-col bg-white ${
+              isSelected ? 'border-amber-600 ring-2 ring-amber-500/40 bg-amber-50/40' : 'border-stone-200 hover:border-amber-400'
+            }"
+            onclick="pickComplaintFacility('${f.id}')"
+          >
+            <div class="relative h-16 w-full bg-stone-100 overflow-hidden">
+              ${f.image ? `<img src="${f.image}" alt="${f.name}" class="w-full h-full object-cover" loading="lazy" />` : `<div class="w-full h-full flex items-center justify-center text-stone-300 text-[10px]">No Foto</div>`}
+              ${isSelected ? `<span class="absolute top-1 right-1 px-1.5 py-0.5 rounded-full bg-amber-600 text-white text-[9px] font-bold shadow">✓ Dipilih</span>` : ''}
+            </div>
+            <div class="p-1.5">
+              <div class="font-bold text-[10px] text-stone-900 truncate" title="${f.name}">${f.name}</div>
+              <div class="text-[9px] text-botania font-semibold truncate">${f.tagline || 'Fasilitas Botania'}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function pickComplaintFacility(facilityId) {
+      const f = getComplaintFacilities().find(it => it.id === facilityId);
+      if (!f) return;
+      selectedComplaintFacilityId = facilityId;
+      document.getElementById('complaint-product').value = f.name;
+      complaintSelectedFacilityImg.src = f.image || '';
+      complaintSelectedFacilityName.textContent = f.name;
+      complaintSelectedFacilityPill.classList.remove('hidden');
+      renderComplaintFacilityPicker();
+    }
+
+    complaintClearFacilityBtn.onclick = () => {
+      selectedComplaintFacilityId = '';
+      document.getElementById('complaint-product').value = '';
+      complaintSelectedFacilityPill.classList.add('hidden');
+      renderComplaintFacilityPicker();
+    };
+
+    complaintFacilitySearch.oninput = (e) => {
+      complaintFacilitySearchQuery = e.target.value;
+      renderComplaintFacilityPicker();
+    };
+
+    renderComplaintFacilityPicker();
+
+    const complaintMenuPickerWrapper = document.getElementById('complaint-menu-picker-wrapper');
+    const complaintFacilityPickerWrapper = document.getElementById('complaint-facility-picker-wrapper');
+    const syncComplaintMenuPickerVisibility = () => {
+      const selectedType = document.querySelector('input[name="complaint-type"]:checked')?.value || '';
+      const isMenuComplaint = selectedType === 'Produk / Menu Makanan & Minuman';
+      const isFacilityComplaint = selectedType === 'Kebersihan & Fasilitas Ruangan';
+      if (complaintMenuPickerWrapper) {
+        complaintMenuPickerWrapper.classList.toggle('hidden', !isMenuComplaint);
+      }
+      if (complaintFacilityPickerWrapper) {
+        complaintFacilityPickerWrapper.classList.toggle('hidden', !isFacilityComplaint);
+      }
+      if (!isMenuComplaint) {
+        if (selectedComplaintMenuId) {
+          const prodInp = document.getElementById('complaint-product');
+          if (prodInp) prodInp.value = '';
+        }
+        selectedComplaintMenuId = '';
+        if (complaintSelectedPill) complaintSelectedPill.classList.add('hidden');
+        renderComplaintMenuPicker();
+      }
+      if (!isFacilityComplaint) {
+        if (selectedComplaintFacilityId) {
+          const prodInp = document.getElementById('complaint-product');
+          if (prodInp) prodInp.value = '';
+        }
+        selectedComplaintFacilityId = '';
+        if (complaintSelectedFacilityPill) complaintSelectedFacilityPill.classList.add('hidden');
+        renderComplaintFacilityPicker();
+      }
+    };
+
+    document.querySelectorAll('input[name="complaint-type"]').forEach((radio) => {
+      radio.addEventListener('change', syncComplaintMenuPickerVisibility);
+    });
+    const complaintFormEl = document.getElementById('complaint-whatsapp-form');
+    if (complaintFormEl) {
+      complaintFormEl.addEventListener('reset', () => setTimeout(syncComplaintMenuPickerVisibility, 0));
+    }
+    syncComplaintMenuPickerVisibility();
+
+    let complaintPhotos = [];
+    const complaintPhotoInp = document.getElementById('complaint-photo-input');
+    const complaintPhotoGrid = document.getElementById('complaint-photo-preview-grid');
+    const complaintPhotoCount = document.getElementById('complaint-photo-count');
+
+    function compressComplaintImage(file, callback) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 700;
+          let w = img.naturalWidth;
+          let h = img.naturalHeight;
+          if (Math.max(w, h) > maxDim) {
+            const ratio = maxDim / Math.max(w, h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          const cx = c.getContext('2d');
+          cx.drawImage(img, 0, 0, w, h);
+          callback(c.toDataURL('image/jpeg', 0.8));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderComplaintPhotoPreviews() {
+      if (complaintPhotoCount) complaintPhotoCount.textContent = `${complaintPhotos.length} / 4 Foto`;
+      if (!complaintPhotoGrid) return;
+
+      if (complaintPhotos.length === 0) {
+        complaintPhotoGrid.classList.add('hidden');
+        complaintPhotoGrid.innerHTML = '';
+        return;
+      }
+
+      complaintPhotoGrid.classList.remove('hidden');
+      complaintPhotoGrid.innerHTML = complaintPhotos.map((src, idx) => `
+        <div class="relative rounded-xl overflow-hidden border border-stone-300 bg-white aspect-square group">
+          <img src="${src}" alt="Bukti Komplain ${idx + 1}" class="w-full h-full object-cover" />
+          <button 
+            type="button" 
+            class="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center shadow"
+            onclick="removeComplaintPhoto(${idx})"
+            title="Hapus Foto"
+          >✕</button>
+        </div>
+      `).join('');
+    }
+
+    function removeComplaintPhoto(idx) {
+      complaintPhotos.splice(idx, 1);
+      renderComplaintPhotoPreviews();
+    }
+
+    if (complaintPhotoInp) {
+      complaintPhotoInp.onchange = (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        const remaining = 4 - complaintPhotos.length;
+        if (remaining <= 0) {
+          showToast('Maksimal 4 foto bukti komplain.');
+          return;
+        }
+        files.slice(0, remaining).forEach(file => {
+          if (!file.type.startsWith('image/')) return;
+          compressComplaintImage(file, (dataUrl) => {
+            if (complaintPhotos.length < 4) {
+              complaintPhotos.push(dataUrl);
+              renderComplaintPhotoPreviews();
+            }
+          });
+        });
+        complaintPhotoInp.value = '';
+      };
+    }
+
+    function renderComplaintHistory() {
+      const listEl = document.getElementById('complaint-history-list');
+      const badgeEl = document.getElementById('complaint-history-badge');
+      if (!listEl) return;
+
+      let list = [];
+      try {
+        const raw = localStorage.getItem('botania_complaints');
+        list = raw ? JSON.parse(raw) : [];
+      } catch(e) { list = []; }
+
+      if (badgeEl) badgeEl.textContent = `${list.length} Tiket Komplain`;
+
+      if (list.length === 0) {
+        listEl.innerHTML = `
+          <div class="col-span-full py-10 text-center text-stone-400 bg-stone-50 rounded-2xl border border-stone-200">
+            Belum ada tiket komplain yang diajukan. Gunakan formulir komplain di atas jika Anda mengalami kendala produk atau pelayanan.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = list.map((item, idx) => {
+        const waFollowUp = `https://wa.me/6285156204526?text=${encodeURIComponent(
+          `*TINDAK LANJUT KOMPLAIN ${item.id}*\nNama: ${item.name}\nJenis: ${item.category}\nProduk/Pesanan: ${item.product || '-'}\nSolusi: ${item.solution || '-'}\nDetail: ${item.detail}\n(${(item.photos || []).length} foto bukti dilampirkan di website)`
+        )}`;
+        return `
+          <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono font-bold text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-md text-[11px]">${item.id}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">${item.status || 'Menunggu Tinjauan'}</span>
+              </div>
+              <div>
+                <div class="font-bold text-stone-900">${item.category}</div>
+                <div class="text-[11px] text-stone-500">Pelapor: <strong>${item.name}</strong> • ${item.createdAt || ''}</div>
+                ${item.product ? `<div class="text-[11px] text-botania font-semibold mt-0.5">Produk/Pesanan: ${item.product}</div>` : ''}
+                ${item.solution ? `<div class="text-[11px] text-amber-800 font-semibold">Solusi Diajukan: ${item.solution}</div>` : ''}
+              </div>
+              <p class="text-stone-600 bg-white p-2.5 rounded-xl border border-stone-200 leading-relaxed">"${item.detail}"</p>
+              ${(item.photos && item.photos.length > 0) ? `
+                <div>
+                  <span class="text-[10px] font-bold text-stone-500 uppercase block mb-1">Foto Bukti Pelanggan (${item.photos.length}):</span>
+                  <div class="grid grid-cols-4 gap-1.5">
+                    ${item.photos.map((ph, pIdx) => `
+                      <a href="${ph}" target="_blank" class="block aspect-square rounded-lg overflow-hidden border border-stone-300 bg-white" title="Lihat foto bukti ${pIdx + 1}">
+                        <img src="${ph}" alt="Bukti ${pIdx + 1}" class="w-full h-full object-cover" />
+                      </a>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+            <div class="pt-2 border-t border-stone-200 flex items-center justify-between gap-2">
+              <a href="${waFollowUp}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp py-1.5 px-3 text-[11px] font-bold">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                <span>Lanjutkan di WhatsApp</span>
+              </a>
+              <button type="button" class="text-[11px] text-red-600 hover:underline font-semibold" onclick="deleteComplaint(${idx})">
+                Hapus Tiket
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function deleteComplaint(idx) {
+      try {
+        const raw = localStorage.getItem('botania_complaints');
+        const list = raw ? JSON.parse(raw) : [];
+        list.splice(idx, 1);
+        localStorage.setItem('botania_complaints', JSON.stringify(list));
+        renderComplaintHistory();
+        showToast('Tiket komplain dihapus.');
+      } catch(e) {}
+    }
+
+    renderComplaintHistory();
+
+    document.getElementById('complaint-whatsapp-form').onsubmit = (e) => {
+      e.preventDefault();
+      const name = document.getElementById('complaint-name').value.trim();
+      const phone = document.getElementById('complaint-phone').value.trim();
+      const category = document.querySelector('input[name="complaint-type"]:checked')?.value || 'Produk / Menu';
+      const product = document.getElementById('complaint-product').value.trim() || '-';
+      const visitDate = document.getElementById('complaint-date').value || '-';
+      const solution = document.getElementById('complaint-solution').value || '-';
+      const detail = document.getElementById('complaint-detail').value.trim();
+      const ticketId = `KMP-BOT-${Math.floor(1000 + Math.random() * 9000)}`;
+      const attachedPhotos = [...complaintPhotos];
+
+      try {
+        const raw = localStorage.getItem('botania_complaints');
+        const list = raw ? JSON.parse(raw) : [];
+        list.unshift({
+          id: ticketId,
+          name,
+          phone,
+          category,
+          product,
+          visitDate,
+          solution,
+          detail,
+          photos: attachedPhotos,
+          status: 'Menunggu Tinjauan CS',
+          createdAt: new Date().toLocaleString('id-ID')
+        });
+        localStorage.setItem('botania_complaints', JSON.stringify(list.slice(0, 20)));
+      } catch(err) {
+        showToast('Penyimpanan penuh, coba kurangi jumlah foto bukti.');
+      }
+
+      document.getElementById('complaint-ticket-id').textContent = ticketId;
+      document.getElementById('complaint-ticket-box').classList.remove('hidden');
+
+      const photoNote = attachedPhotos.length > 0
+        ? `📸 *Foto Bukti*: ${attachedPhotos.length} foto dilampirkan (akan saya kirimkan di chat ini)`
+        : `📸 *Foto Bukti*: Tidak ada foto dilampirkan`;
+
+      const waText =
+        `*PENGAJUAN KOMPLAIN PELANGGAN - BOTANIA*\n` +
+        `-----------------------------------\n` +
+        `🎫 *Nomor Tiket*: ${ticketId}\n` +
+        `👤 *Nama Pelanggan*: ${name}\n` +
+        `📱 *No. WhatsApp*: ${phone}\n` +
+        `📂 *Jenis Komplain*: ${category}\n` +
+        `🍽️ *Produk / Pesanan*: ${product}\n` +
+        `📅 *Tgl Kejadian*: ${visitDate}\n` +
+        `🤝 *Solusi Diajukan*: ${solution}\n` +
+        `${photoNote}\n\n` +
+        `📝 *Alasan & Detail Komplain*:\n${detail}\n` +
+        `-----------------------------------\n` +
+        `Mohon peninjauan dan penyelesaian dari tim Botania. Terima kasih.`;
+
+      const waUrl = `https://wa.me/6285156204526?text=${encodeURIComponent(waText)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showToast(`Komplain ${ticketId} berhasil diajukan!`);
+      e.target.reset();
+      selectedComplaintMenuId = '';
+      complaintSelectedPill.classList.add('hidden');
+      renderComplaintMenuPicker();
+      complaintPhotos = [];
+      renderComplaintPhotoPreviews();
+      renderComplaintHistory();
+    };
+
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>

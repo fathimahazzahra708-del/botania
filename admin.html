@@ -136,6 +136,9 @@
       <button type="button" class="tab-btn px-4 py-2 rounded-xl text-stone-600 hover:bg-stone-100 transition" data-tab="reports">
         📊 Laporan Penjualan
       </button>
+      <button type="button" class="tab-btn px-4 py-2 rounded-xl text-stone-600 hover:bg-stone-100 transition" data-tab="photos">
+        📷 Kelola Foto (Tambah / Edit / Hapus)
+      </button>
     </div>
 
     <!-- TAB 1: RESERVATIONS & SCHEDULE EDITOR -->
@@ -282,6 +285,82 @@
       </div>
     </div>
 
+    <!-- TAB 5: PHOTO CRUD (TAMBAH, EDIT, HAPUS FOTO WEBSITE) -->
+    <div id="tab-sec-photos" class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-100 pb-4">
+        <div>
+          <h2 class="font-serif font-bold text-lg text-stone-900">Kelola Foto Website (Tambah • Edit • Hapus)</h2>
+          <p class="text-xs text-stone-500">Tambah foto baru ke galeri web, edit foto menu/fasilitas/promo, atau hapus foto.</p>
+        </div>
+        <a href="./upload-foto.html" target="_blank" class="px-4 py-2 rounded-xl bg-botania text-white text-xs font-bold hover:bg-emerald-950 transition inline-flex items-center gap-1.5">
+          <i data-lucide="image-plus" class="w-4 h-4"></i>
+          <span>Studio Canvas Lengkap</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+        <!-- Left Form: Tambah / Edit Foto -->
+        <form id="admin-photo-crud-form" class="lg:col-span-5 p-5 bg-stone-50 rounded-2xl border border-stone-200 space-y-3">
+          <input type="hidden" id="crud-edit-type" value="gallery-add" />
+          <input type="hidden" id="crud-edit-id" value="" />
+
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif font-bold text-base text-stone-900" id="crud-form-heading">Tambah Foto Baru</h3>
+            <button type="button" id="crud-btn-new-mode" class="text-[11px] font-bold text-botania hover:underline">+ Mode Tambah Baru</button>
+          </div>
+
+          <div id="crud-meta-fields" class="space-y-2.5">
+            <div>
+              <label class="block font-bold text-stone-700 mb-1">Judul Foto:</label>
+              <input type="text" id="crud-photo-title" placeholder="Contoh: Sudut Sore Glass House" class="w-full px-3 py-2 bg-white border border-stone-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block font-bold text-stone-700 mb-1">Kategori Galeri:</label>
+              <select id="crud-photo-cat" class="w-full px-3 py-2 bg-white border border-stone-300 rounded-xl font-semibold">
+                <option value="Suasana & Interior">Suasana & Interior</option>
+                <option value="Kuliner & Kopi">Kuliner & Kopi</option>
+                <option value="Event & Momen">Event & Momen</option>
+                <option value="Ruang & Fasilitas">Ruang & Fasilitas</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-stone-700 mb-1">Upload File Foto (Komputer / HP):</label>
+            <input type="file" id="crud-photo-file" accept="image/*" class="w-full px-3 py-2 bg-white border border-stone-300 rounded-xl" />
+          </div>
+
+          <div>
+            <label class="block font-bold text-stone-700 mb-1">Atau Masukkan URL Gambar:</label>
+            <input type="url" id="crud-photo-url" placeholder="https://..." class="w-full px-3 py-2 bg-white border border-stone-300 rounded-xl" />
+          </div>
+
+          <div class="p-2.5 bg-white rounded-xl border border-stone-200 flex items-center gap-3">
+            <img id="crud-photo-preview" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=400&auto=format&fit=crop" alt="Preview" class="w-16 h-16 rounded-lg object-cover bg-stone-100" />
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-stone-800 truncate" id="crud-preview-label">Pratinjau Foto</div>
+              <div class="text-[11px] text-stone-400">Siap disimpan ke website</div>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 bg-botania hover:bg-emerald-950 text-white font-bold rounded-xl shadow transition">
+            Simpan Foto ke Website
+          </button>
+        </form>
+
+        <!-- Right Grid: Daftar Foto Website -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-stone-700">Daftar Foto Galeri & Menu Website</span>
+            <span id="crud-photo-count" class="text-[11px] text-stone-400">0 foto</span>
+          </div>
+          <div id="crud-photos-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[460px] overflow-y-auto p-1">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
   </main>
 
   <!-- MODAL EDIT JADWAL RESERVASI -->
@@ -335,7 +414,8 @@
       reservations: document.getElementById('tab-sec-reservations'),
       orders: document.getElementById('tab-sec-orders'),
       menu: document.getElementById('tab-sec-menu'),
-      reports: document.getElementById('tab-sec-reports')
+      reports: document.getElementById('tab-sec-reports'),
+      photos: document.getElementById('tab-sec-photos')
     };
 
     tabBtns.forEach(btn => {
@@ -484,9 +564,184 @@
       `).join('');
     }
 
+    // Photo CRUD Manager
+    const DEFAULT_GALLERY_ADMIN = [
+      { id: "gal-01", title: "Cahaya Pagi di The Glass House", category: "Suasana & Interior", image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=900&auto=format&fit=crop", createdAt: "2026-11-20" },
+      { id: "gal-02", title: "Botania Botanical Latte & Croissant", category: "Kuliner & Kopi", image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=900&auto=format&fit=crop", createdAt: "2026-11-20" },
+      { id: "gal-03", title: "Makan Malam Romantis di Glass House", category: "Event & Momen", image: "./assets/pasangan-dinner.jpg", createdAt: "2026-12-16" },
+      { id: "gal-04", title: "Indoor Botanical Courtyard", category: "Ruang & Fasilitas", image: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=900&auto=format&fit=crop", createdAt: "2026-11-20" }
+    ];
+    let crudDataUrl = '';
+
+    function getCrudGallery() {
+      try {
+        const raw = localStorage.getItem('botania_gallery');
+        return raw ? JSON.parse(raw) : [...DEFAULT_GALLERY_ADMIN];
+      } catch(e) { return [...DEFAULT_GALLERY_ADMIN]; }
+    }
+
+    function resetCrudToAdd() {
+      document.getElementById('crud-edit-type').value = 'gallery-add';
+      document.getElementById('crud-edit-id').value = '';
+      document.getElementById('crud-form-heading').textContent = 'Tambah Foto Baru';
+      document.getElementById('crud-meta-fields').classList.remove('hidden');
+      document.getElementById('crud-photo-title').value = '';
+      document.getElementById('crud-photo-url').value = '';
+      document.getElementById('crud-photo-file').value = '';
+      crudDataUrl = '';
+      document.getElementById('crud-preview-label').textContent = 'Foto Baru';
+    }
+
+    document.getElementById('crud-btn-new-mode').onclick = resetCrudToAdd;
+
+    document.getElementById('crud-photo-file').onchange = (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        crudDataUrl = ev.target.result;
+        document.getElementById('crud-photo-preview').src = crudDataUrl;
+      };
+      r.readAsDataURL(f);
+    };
+
+    document.getElementById('crud-photo-url').oninput = (e) => {
+      const v = e.target.value.trim();
+      if (v) {
+        crudDataUrl = v;
+        document.getElementById('crud-photo-preview').src = v;
+      }
+    };
+
+    document.getElementById('admin-photo-crud-form').onsubmit = (e) => {
+      e.preventDefault();
+      const mode = document.getElementById('crud-edit-type').value;
+      const editId = document.getElementById('crud-edit-id').value;
+      const title = document.getElementById('crud-photo-title').value.trim();
+      const cat = document.getElementById('crud-photo-cat').value;
+
+      if (mode === 'gallery-add') {
+        if (!crudDataUrl) { showToast('Pilih file foto atau URL terlebih dahulu!'); return; }
+        const list = getCrudGallery();
+        list.unshift({
+          id: `gal-${Date.now()}`,
+          title: title || `Foto Botania #${Date.now().toString().slice(-4)}`,
+          category: cat,
+          image: crudDataUrl,
+          createdAt: new Date().toLocaleDateString('id-ID')
+        });
+        localStorage.setItem('botania_gallery', JSON.stringify(list));
+        showToast('Foto baru berhasil ditambahkan ke Galeri Website!');
+        resetCrudToAdd();
+      } else if (mode === 'gallery') {
+        const list = getCrudGallery();
+        const item = list.find(g => g.id === editId);
+        if (item) {
+          if (crudDataUrl) item.image = crudDataUrl;
+          if (title) item.title = title;
+          item.category = cat;
+          localStorage.setItem('botania_gallery', JSON.stringify(list));
+          showToast(`Foto "${item.title}" diperbarui!`);
+        }
+      } else if (mode === 'menu') {
+        const raw = localStorage.getItem('botania_menu');
+        const list = raw ? JSON.parse(raw) : [];
+        const item = list.find(m => m.id === editId);
+        if (item && crudDataUrl) {
+          item.image = crudDataUrl;
+          localStorage.setItem('botania_menu', JSON.stringify(list));
+          showToast(`Foto menu "${item.name}" diperbarui!`);
+        }
+      }
+      renderPhotosCrudGrid();
+      renderMenu();
+    };
+
+    function renderPhotosCrudGrid() {
+      const grid = document.getElementById('crud-photos-grid');
+      const gallery = getCrudGallery();
+      const rawMenu = localStorage.getItem('botania_menu');
+      const menu = rawMenu ? JSON.parse(rawMenu) : [];
+
+      const cards = [
+        ...gallery.map(g => ({ type: 'gallery', id: g.id, name: g.title, sub: g.category, image: g.image })),
+        ...menu.map(m => ({ type: 'menu', id: m.id, name: m.name, sub: 'Menu', image: m.image }))
+      ];
+
+      document.getElementById('crud-photo-count').textContent = `${cards.length} foto`;
+
+      grid.innerHTML = cards.map(c => `
+        <div class="rounded-xl overflow-hidden border border-stone-200 bg-white flex flex-col justify-between">
+          <div class="h-24 bg-stone-100 relative">
+            ${c.image ? `<img src="${c.image}" alt="${c.name}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-stone-400 text-[10px]">Foto Dihapus</div>`}
+            <span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-black/60 text-white text-[9px] font-bold">${c.type.toUpperCase()}</span>
+          </div>
+          <div class="p-2 space-y-1.5">
+            <div class="font-bold text-stone-900 truncate text-[11px]">${c.name}</div>
+            <div class="flex gap-1">
+              <button type="button" class="btn-crud-edit flex-1 py-1 bg-emerald-50 hover:bg-botania text-botania hover:text-white rounded font-bold text-[10px]" data-type="${c.type}" data-id="${c.id}">Edit</button>
+              <button type="button" class="btn-crud-del py-1 px-2 bg-red-50 hover:bg-red-600 text-red-700 hover:text-white rounded font-bold text-[10px]" data-type="${c.type}" data-id="${c.id}">Hapus</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('.btn-crud-edit').forEach(b => {
+        b.onclick = () => {
+          const { type, id } = b.dataset;
+          document.getElementById('crud-edit-type').value = type;
+          document.getElementById('crud-edit-id').value = id;
+          if (type === 'gallery') {
+            const g = getCrudGallery().find(it => it.id === id);
+            if (g) {
+              document.getElementById('crud-form-heading').textContent = `Edit: ${g.title}`;
+              document.getElementById('crud-meta-fields').classList.remove('hidden');
+              document.getElementById('crud-photo-title').value = g.title;
+              document.getElementById('crud-photo-cat').value = g.category || 'Suasana & Interior';
+              crudDataUrl = g.image;
+              document.getElementById('crud-photo-preview').src = g.image;
+              document.getElementById('crud-preview-label').textContent = g.title;
+            }
+          } else {
+            const m = (JSON.parse(localStorage.getItem('botania_menu') || '[]')).find(it => it.id === id);
+            if (m) {
+              document.getElementById('crud-form-heading').textContent = `Edit Menu: ${m.name}`;
+              document.getElementById('crud-meta-fields').classList.add('hidden');
+              crudDataUrl = m.image;
+              document.getElementById('crud-photo-preview').src = m.image || '';
+              document.getElementById('crud-preview-label').textContent = m.name;
+            }
+          }
+        };
+      });
+
+      grid.querySelectorAll('.btn-crud-del').forEach(b => {
+        b.onclick = () => {
+          const { type, id } = b.dataset;
+          if (type === 'gallery') {
+            const list = getCrudGallery();
+            const target = list.find(it => it.id === id);
+            if (!target || !confirm(`Hapus foto "${target.title}"?`)) return;
+            localStorage.setItem('botania_gallery', JSON.stringify(list.filter(it => it.id !== id)));
+            showToast(`Foto "${target.title}" dihapus!`);
+          } else if (type === 'menu') {
+            const list = JSON.parse(localStorage.getItem('botania_menu') || '[]');
+            const target = list.find(it => it.id === id);
+            if (!target || !confirm(`Hapus foto dari menu "${target.name}"?`)) return;
+            target.image = '';
+            localStorage.setItem('botania_menu', JSON.stringify(list));
+            showToast(`Foto menu "${target.name}" dihapus!`);
+          }
+          renderPhotosCrudGrid();
+          renderMenu();
+        };
+      });
+    }
+
     renderReservations();
     renderOrders();
     renderMenu();
+    renderPhotosCrudGrid();
     if (window.lucide) window.lucide.createIcons();
   </script>
 </body>

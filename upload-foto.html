@@ -391,11 +391,30 @@
                 id="target-category-select" 
                 class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-botania font-semibold text-stone-800"
               >
-                <option value="menu" selected>🍽 Menu Makanan & Minuman (16 Pilihan)</option>
-                <option value="facility">🏛 Fasilitas & Ruangan Glass House (5 Pilihan)</option>
-                <option value="promo">🎉 Promo & Themed Event (3 Pilihan)</option>
+                <option value="gallery-add">➕ Tambah Foto Baru ke Galeri Website</option>
+                <option value="gallery">🖼️ Edit / Hapus Foto Galeri Website</option>
+                <option value="menu" selected>🍽 Menu Makanan & Minuman</option>
+                <option value="facility">🏛 Fasilitas & Ruangan Glass House</option>
+                <option value="promo">🎉 Promo & Themed Event</option>
                 <option value="hero">🌟 Wallpaper Banner Utama Beranda</option>
               </select>
+            </div>
+
+            <!-- Add New Gallery Photo Metadata -->
+            <div id="gallery-new-meta-box" class="hidden space-y-3">
+              <div>
+                <label class="block font-bold text-stone-700 uppercase mb-1">Judul / Keterangan Foto *</label>
+                <input type="text" id="gallery-new-title" placeholder="Contoh: Sudut Sore Glass House" class="w-full px-3.5 py-2 bg-stone-50 border border-stone-300 rounded-xl" />
+              </div>
+              <div>
+                <label class="block font-bold text-stone-700 uppercase mb-1">Kategori Galeri:</label>
+                <select id="gallery-new-category" class="w-full px-3.5 py-2 bg-stone-50 border border-stone-300 rounded-xl font-semibold">
+                  <option value="Suasana & Interior">Suasana & Interior</option>
+                  <option value="Kuliner & Kopi">Kuliner & Kopi</option>
+                  <option value="Event & Momen">Event & Momen</option>
+                  <option value="Ruang & Fasilitas">Ruang & Fasilitas</option>
+                </select>
+              </div>
             </div>
 
             <!-- Specific Item Target Selection -->
@@ -426,15 +445,26 @@
               </div>
             </div>
 
-            <!-- Big Apply Button -->
-            <button 
-              type="submit" 
-              id="btn-apply-replace" 
-              class="w-full py-3.5 px-6 rounded-2xl bg-botania hover:bg-emerald-950 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition transform active:scale-95"
-            >
-              <i data-lucide="check" class="w-4 h-4 text-gold"></i>
-              <span>Simpan & Terapkan Foto ke Website Sekarang</span>
-            </button>
+            <!-- Big Apply & Delete Buttons -->
+            <div class="flex flex-col sm:flex-row gap-2">
+              <button 
+                type="submit" 
+                id="btn-apply-replace" 
+                class="flex-1 py-3.5 px-5 rounded-2xl bg-botania hover:bg-emerald-950 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition transform active:scale-95"
+              >
+                <i data-lucide="check" class="w-4 h-4 text-gold"></i>
+                <span id="btn-apply-label">Simpan & Terapkan Foto ke Website</span>
+              </button>
+              <button 
+                type="button" 
+                id="btn-delete-target-photo" 
+                class="py-3.5 px-4 rounded-2xl bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 font-bold text-xs flex items-center justify-center gap-1.5 transition"
+                title="Hapus foto dari target website ini"
+              >
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                <span>Hapus Foto</span>
+              </button>
+            </div>
           </form>
         </div>
 
@@ -946,39 +976,83 @@
       }
     }
 
+    const DEFAULT_GALLERY = [
+      { id: "gal-01", title: "Cahaya Pagi di The Glass House", category: "Suasana & Interior", image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=900&auto=format&fit=crop", createdAt: "2026-11-20" },
+      { id: "gal-02", title: "Botania Botanical Latte & Croissant", category: "Kuliner & Kopi", image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=900&auto=format&fit=crop", createdAt: "2026-11-20" },
+      { id: "gal-03", title: "Makan Malam Romantis di Glass House", category: "Event & Momen", image: "./assets/pasangan-dinner.jpg", createdAt: "2026-12-16" },
+      { id: "gal-04", title: "Indoor Botanical Courtyard", category: "Ruang & Fasilitas", image: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=900&auto=format&fit=crop", createdAt: "2026-11-20" }
+    ];
+
+    function getStoredGallery() {
+      try {
+        const s = localStorage.getItem('botania_gallery');
+        return s ? JSON.parse(s) : [...DEFAULT_GALLERY];
+      } catch(e) {
+        return [...DEFAULT_GALLERY];
+      }
+    }
+
+    const galleryMetaBox = document.getElementById('gallery-new-meta-box');
+    const galleryTitleInp = document.getElementById('gallery-new-title');
+    const galleryCatInp = document.getElementById('gallery-new-category');
+    const btnApplyLabel = document.getElementById('btn-apply-label');
+    const btnDeleteTarget = document.getElementById('btn-delete-target-photo');
+
     function populateTargetItems() {
       const cat = targetCategorySelect.value;
       targetItemSelect.innerHTML = '';
 
-      if (cat === 'menu') {
-        targetItemContainer.classList.remove('hidden');
-        const items = getStoredMenu();
-        items.forEach(it => {
-          const opt = document.createElement('option');
-          opt.value = it.id;
-          opt.textContent = `${it.name} (${formatRupiah(it.idrPrice)})`;
-          targetItemSelect.appendChild(opt);
-        });
-      } else if (cat === 'facility') {
-        targetItemContainer.classList.remove('hidden');
-        const spaces = getStoredSpaces();
-        spaces.forEach(sp => {
-          const opt = document.createElement('option');
-          opt.value = sp.id;
-          opt.textContent = `${sp.name} (${sp.tagline})`;
-          targetItemSelect.appendChild(opt);
-        });
-      } else if (cat === 'promo') {
-        targetItemContainer.classList.remove('hidden');
-        const promos = getStoredPromos();
-        promos.forEach(pr => {
-          const opt = document.createElement('option');
-          opt.value = pr.id;
-          opt.textContent = `${pr.title}`;
-          targetItemSelect.appendChild(opt);
-        });
-      } else if (cat === 'hero') {
+      if (cat === 'gallery-add') {
         targetItemContainer.classList.add('hidden');
+        if (galleryMetaBox) galleryMetaBox.classList.remove('hidden');
+        if (btnApplyLabel) btnApplyLabel.textContent = 'Tambah Foto Baru ke Galeri Website';
+        if (btnDeleteTarget) btnDeleteTarget.classList.add('hidden');
+      } else if (cat === 'gallery') {
+        targetItemContainer.classList.remove('hidden');
+        if (galleryMetaBox) galleryMetaBox.classList.remove('hidden');
+        if (btnApplyLabel) btnApplyLabel.textContent = 'Simpan Perubahan Foto Galeri';
+        if (btnDeleteTarget) btnDeleteTarget.classList.remove('hidden');
+        getStoredGallery().forEach(g => {
+          const opt = document.createElement('option');
+          opt.value = g.id;
+          opt.textContent = `${g.title} (${g.category || 'Galeri'})`;
+          targetItemSelect.appendChild(opt);
+        });
+      } else {
+        if (galleryMetaBox) galleryMetaBox.classList.add('hidden');
+        if (btnApplyLabel) btnApplyLabel.textContent = 'Simpan & Terapkan Foto ke Website';
+        if (btnDeleteTarget) btnDeleteTarget.classList.remove('hidden');
+
+        if (cat === 'menu') {
+          targetItemContainer.classList.remove('hidden');
+          const items = getStoredMenu();
+          items.forEach(it => {
+            const opt = document.createElement('option');
+            opt.value = it.id;
+            opt.textContent = `${it.name} (${formatRupiah(it.idrPrice)})`;
+            targetItemSelect.appendChild(opt);
+          });
+        } else if (cat === 'facility') {
+          targetItemContainer.classList.remove('hidden');
+          const spaces = getStoredSpaces();
+          spaces.forEach(sp => {
+            const opt = document.createElement('option');
+            opt.value = sp.id;
+            opt.textContent = `${sp.name} (${sp.tagline})`;
+            targetItemSelect.appendChild(opt);
+          });
+        } else if (cat === 'promo') {
+          targetItemContainer.classList.remove('hidden');
+          const promos = getStoredPromos();
+          promos.forEach(pr => {
+            const opt = document.createElement('option');
+            opt.value = pr.id;
+            opt.textContent = `${pr.title}`;
+            targetItemSelect.appendChild(opt);
+          });
+        } else if (cat === 'hero') {
+          targetItemContainer.classList.add('hidden');
+        }
       }
 
       updateTargetCurrentInfo();
@@ -988,7 +1062,26 @@
       const cat = targetCategorySelect.value;
       const id = targetItemSelect.value;
 
-      if (cat === 'menu') {
+      if (cat === 'gallery-add') {
+        targetCurrentImg.src = canvasDataUrl || "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=400&auto=format&fit=crop";
+        targetCurrentTitle.textContent = "Tambah Foto Galeri Baru";
+        targetCurrentSub.textContent = "Akan tampil di halaman Galeri & Fasilitas";
+        livePreviewTitle.textContent = (galleryTitleInp && galleryTitleInp.value.trim()) || "Judul Foto Baru";
+        livePreviewDesc.textContent = "Foto baru akan ditambahkan ke Galeri Foto Botania.";
+        livePreviewPrice.textContent = (galleryCatInp && galleryCatInp.value) || "Galeri";
+      } else if (cat === 'gallery') {
+        const g = getStoredGallery().find(it => it.id === id);
+        if (g) {
+          targetCurrentImg.src = g.image || '';
+          targetCurrentTitle.textContent = g.title;
+          targetCurrentSub.textContent = g.category || 'Galeri Website';
+          if (galleryTitleInp) galleryTitleInp.value = g.title;
+          if (galleryCatInp && g.category) galleryCatInp.value = g.category;
+          livePreviewTitle.textContent = g.title;
+          livePreviewDesc.textContent = "Foto yang ditampilkan di Galeri Foto Botania.";
+          livePreviewPrice.textContent = g.category || 'Galeri';
+        }
+      } else if (cat === 'menu') {
         const item = getStoredMenu().find(m => m.id === id);
         if (item) {
           targetCurrentImg.src = item.image;
@@ -1049,7 +1142,33 @@
       const targetId = targetItemSelect.value;
 
       try {
-        if (cat === 'menu') {
+        if (cat === 'gallery-add') {
+          const gallery = getStoredGallery();
+          const newTitle = (galleryTitleInp && galleryTitleInp.value.trim()) || `Foto Botania #${Date.now().toString().slice(-4)}`;
+          const newCat = (galleryCatInp && galleryCatInp.value) || 'Suasana & Interior';
+          gallery.unshift({
+            id: `gal-${Date.now()}`,
+            title: newTitle,
+            category: newCat,
+            image: finalImgUrl,
+            createdAt: new Date().toLocaleDateString('id-ID')
+          });
+          localStorage.setItem('botania_gallery', JSON.stringify(gallery));
+          saveToMediaLibrary(finalImgUrl, `Galeri Baru: ${newTitle}`);
+          showToast(`Foto "${newTitle}" berhasil ditambahkan ke Galeri Website!`, 'success');
+          if (galleryTitleInp) galleryTitleInp.value = '';
+        } else if (cat === 'gallery') {
+          const gallery = getStoredGallery();
+          const g = gallery.find(it => it.id === targetId);
+          if (g) {
+            g.image = finalImgUrl;
+            if (galleryTitleInp && galleryTitleInp.value.trim()) g.title = galleryTitleInp.value.trim();
+            if (galleryCatInp && galleryCatInp.value) g.category = galleryCatInp.value;
+            localStorage.setItem('botania_gallery', JSON.stringify(gallery));
+            saveToMediaLibrary(finalImgUrl, `Galeri: ${g.title}`);
+            showToast(`Foto galeri "${g.title}" berhasil diperbarui!`, 'success');
+          }
+        } else if (cat === 'menu') {
           const menu = getStoredMenu();
           const target = menu.find(m => m.id === targetId);
           if (target) {
@@ -1190,12 +1309,56 @@
       });
     }
 
+    // Delete Target Photo Handler
+    if (btnDeleteTarget) {
+      btnDeleteTarget.onclick = () => {
+        const cat = targetCategorySelect.value;
+        const targetId = targetItemSelect.value;
+
+        if (cat === 'gallery') {
+          const gallery = getStoredGallery();
+          const target = gallery.find(g => g.id === targetId);
+          if (!target || !confirm(`Hapus foto galeri "${target.title}" dari website?`)) return;
+          const updated = gallery.filter(g => g.id !== targetId);
+          localStorage.setItem('botania_gallery', JSON.stringify(updated));
+          showToast(`Foto "${target.title}" dihapus dari galeri website!`, 'success');
+        } else if (cat === 'menu') {
+          const menu = getStoredMenu();
+          const target = menu.find(m => m.id === targetId);
+          if (!target || !confirm(`Hapus foto dari menu "${target.name}"?`)) return;
+          target.image = '';
+          localStorage.setItem('botania_menu', JSON.stringify(menu));
+          showToast(`Foto menu "${target.name}" berhasil dihapus!`, 'success');
+        } else if (cat === 'facility') {
+          const spaces = getStoredSpaces();
+          const target = spaces.find(s => s.id === targetId);
+          if (!target || !confirm(`Hapus foto dari fasilitas "${target.name}"?`)) return;
+          target.image = '';
+          localStorage.setItem('botania_spaces', JSON.stringify(spaces));
+          showToast(`Foto fasilitas "${target.name}" berhasil dihapus!`, 'success');
+        } else if (cat === 'promo') {
+          const promos = getStoredPromos();
+          const target = promos.find(p => p.id === targetId);
+          if (!target || !confirm(`Hapus banner foto "${target.title}"?`)) return;
+          target.image = '';
+          localStorage.setItem('botania_promos', JSON.stringify(promos));
+          showToast(`Foto promo "${target.title}" berhasil dihapus!`, 'success');
+        } else if (cat === 'hero') {
+          if (!confirm('Hapus wallpaper foto utama beranda?')) return;
+          localStorage.setItem('botania_hero_image', '');
+          showToast('Wallpaper utama beranda berhasil dihapus!', 'success');
+        }
+        populateTargetItems();
+      };
+    }
+
     // Reset All to Factory Defaults
     btnResetDefaults.onclick = () => {
-      if (confirm("Apakah Anda yakin ingin mereset seluruh foto menu, fasilitas, dan wallpaper ke foto bawaan pabrik awal?")) {
+      if (confirm("Apakah Anda yakin ingin mereset seluruh foto menu, fasilitas, galeri, dan wallpaper ke foto bawaan pabrik awal?")) {
         localStorage.removeItem('botania_menu');
         localStorage.removeItem('botania_spaces');
         localStorage.removeItem('botania_promos');
+        localStorage.removeItem('botania_gallery');
         localStorage.removeItem('botania_hero_image');
         populateTargetItems();
         showToast("Seluruh foto berhasil direset ke foto bawaan awal!", 'success');

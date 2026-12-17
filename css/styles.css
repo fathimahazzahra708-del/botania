@@ -1,0 +1,380 @@
+/* ====================================================
+   BOTANIA COFFEE & EATERY - PREMIUM LUXURY STYLESHEET
+   Concept: "Timeless Calm Inside" - Glass House & Botanical
+   ==================================================== */
+
+:root {
+  --primary-dark: #0f241c;
+  --primary: #17382d;
+  --primary-light: #255243;
+  --accent-gold: #c5a46d;
+  --accent-gold-light: #dfc89b;
+  --accent-gold-dark: #9e7f4c;
+  --sage-light: #e8eee9;
+  --sage-medium: #7a9c8b;
+  --bg-cream: #faf7f2;
+  --bg-warm: #f3efe6;
+  --surface-card: #ffffff;
+  --text-dark: #1b2621;
+  --text-muted: #5f7067;
+  --border-soft: rgba(23, 56, 45, 0.12);
+  --border-gold: rgba(197, 164, 109, 0.35);
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --shadow-sm: 0 4px 12px rgba(15, 36, 28, 0.05);
+  --shadow-md: 0 10px 30px rgba(15, 36, 28, 0.08);
+  --shadow-lg: 0 20px 45px rgba(15, 36, 28, 0.14);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Global Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Utility */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.text-gold {
+  color: var(--accent-gold);
+}
+
+.text-botania {
+  color: var(--primary);
+}
+
+.bg-botania {
+  background-color: var(--primary);
+}
+
+.bg-botania-dark {
+  background-color: var(--primary-dark);
+}
+
+.bg-cream-soft {
+  background-color: var(--bg-warm);
+}
+
+/* Glass House Aesthetics */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-md);
+}
+
+.glass-card-dark {
+  background: rgba(15, 36, 28, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(197, 164, 109, 0.25);
+  color: #f7f9f7;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1ede4;
+}
+::-webkit-scrollbar-thumb {
+  background: #b5c7bc;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-light);
+}
+
+/* Badges & Tags */
+.badge-gold {
+  background: linear-gradient(135deg, rgba(197, 164, 109, 0.18), rgba(223, 200, 155, 0.25));
+  border: 1px solid var(--border-gold);
+  color: #8c6a34;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+}
+
+.badge-botania {
+  background: rgba(23, 56, 45, 0.08);
+  border: 1px solid rgba(23, 56, 45, 0.15);
+  color: var(--primary);
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(197, 164, 109, 0.3);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(15, 36, 28, 0.18);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1c4538 0%, #122b22 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(15, 36, 28, 0.28);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #c5a46d 0%, #b28e54 100%);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(197, 164, 109, 0.35);
+}
+.btn-gold:hover {
+  background: linear-gradient(135deg, #d3b47f 0%, #a48045 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(197, 164, 109, 0.45);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+  font-weight: 600;
+  padding: 11px 22px;
+  border-radius: var(--radius-full);
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.btn-outline:hover {
+  background: var(--primary);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.btn-whatsapp {
+  background: #25d366;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+}
+.btn-whatsapp:hover {
+  background: #20ba5a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45);
+}
+
+/* Header & Navigation */
+.navbar-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  transition: all 0.3s ease;
+  background: rgba(250, 247, 242, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.nav-link {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  transition: color 0.2s ease;
+  position: relative;
+  padding: 8px 0;
+}
+.nav-link:hover, .nav-link.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent-gold);
+  border-radius: 2px;
+}
+
+/* Hero Section */
+.hero-glass-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(15, 36, 28, 0.72) 0%,
+    rgba(15, 36, 28, 0.55) 50%,
+    rgba(15, 36, 28, 0.88) 100%
+  );
+}
+
+/* Card Hover Animations */
+.card-hover {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Shimmer / Skeleton Animation */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* QRIS Modal & Payment Styles */
+.qris-card {
+  background: #ffffff;
+  border-radius: 20px;
+  border: 2px solid #ea5455; /* ShopeePay / QRIS reddish highlight */
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+.qris-header {
+  background: linear-gradient(135deg, #ee4d2d 0%, #ff6b4a 100%);
+  color: white;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Modal Transitions */
+.modal-overlay {
+  background-color: rgba(15, 36, 28, 0.65);
+  backdrop-filter: blur(8px);
+  transition: opacity 0.3s ease;
+}
+
+/* Admin Dashboard Specific Styles */
+.admin-sidebar {
+  background: #0f241c;
+  color: #e5ece8;
+  min-height: 100vh;
+}
+
+.admin-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #9cb1a5;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.admin-nav-item:hover, .admin-nav-item.active {
+  background: rgba(197, 164, 109, 0.15);
+  color: #ffffff;
+  font-weight: 600;
+}
+.admin-nav-item.active {
+  border-left: 3px solid var(--accent-gold);
+}
+
+.stat-card {
+  background: white;
+  border-radius: 16px;
+  padding: 22px;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Floating Action Button for Cart & Reservation Quick View */
+.floating-cart-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 40;
+  box-shadow: 0 10px 25px rgba(15, 36, 28, 0.3);
+}
+
+/* Pulsing Status Dot */
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  background-color: #22c55e;
+  box-shadow: 0 0 0 rgba(34, 197, 94, 0.4);
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}

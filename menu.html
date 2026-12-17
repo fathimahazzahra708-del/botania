@@ -70,6 +70,9 @@
       transform: translateY(-4px);
       box-shadow: 0 12px 25px rgba(15, 36, 28, 0.08);
     }
+    .admin-only-link.hidden {
+      display: none !important;
+    }
   </style>
 </head>
 <body class="bg-cream text-stone-900 font-sans antialiased min-h-screen flex flex-col">
@@ -112,13 +115,15 @@
       <!-- Desktop Nav -->
       <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold text-stone-700">
         <a href="./index.html" class="hover:text-botania transition">Beranda</a>
+        <a href="./tentang.html" class="hover:text-botania transition">Tentang</a>
         <a href="./menu.html" class="text-botania font-bold border-b-2 border-gold pb-1">Menu & Pemesanan</a>
         <a href="./reservasi.html" class="hover:text-botania transition">Reservasi Online</a>
-        <a href="./upload-foto.html" class="text-emerald-800 hover:text-emerald-950 flex items-center gap-1 font-bold">
+        <a href="./kontak.html" class="hover:text-botania transition">Kontak</a>
+        <a href="./upload-foto.html" class="admin-only-link hidden text-emerald-800 hover:text-emerald-950 flex items-center gap-1 font-bold">
           <i data-lucide="image" class="w-3.5 h-3.5"></i>
           <span>Studio Foto</span>
         </a>
-        <a href="./admin.html" class="text-amber-800 hover:text-amber-950 font-bold">Dashboard Admin</a>
+        <a href="./admin.html" class="admin-only-link hidden text-amber-800 hover:text-amber-950 font-bold">Dashboard Admin</a>
       </nav>
 
       <!-- Right Controls -->
@@ -150,9 +155,9 @@
   <!-- MAIN MENU CONTAINER -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
     
-    <!-- Hero Banner -->
-    <div class="bg-gradient-to-r from-botania to-botania-dark rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden shadow-lg">
-      <div class="relative z-10 max-w-2xl space-y-3">
+    <!-- Hero Banner + Autoplay Video -->
+    <div class="bg-gradient-to-r from-botania to-botania-dark rounded-3xl overflow-hidden text-white shadow-lg grid grid-cols-1 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7 p-6 sm:p-10 space-y-3">
         <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-gold-light border border-white/20 text-xs font-semibold">
           Katalog Menu & Pemesanan F&B Online
         </span>
@@ -162,6 +167,19 @@
         <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
           Pilih hidangan dan minuman favorit Anda, masukkan ke keranjang belanja, lalu langsung checkout ke WhatsApp resmi Botania (<strong>0851-5620-4526</strong>) untuk konfirmasi instan.
         </p>
+      </div>
+      <div class="lg:col-span-5 h-56 sm:h-64 lg:h-full bg-black">
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
+          controls
+          preload="auto"
+          class="w-full h-full object-cover"
+        >
+          <source src="./assets/botania-beranda.mp4" type="video/mp4" />
+        </video>
       </div>
     </div>
 
@@ -185,16 +203,19 @@
         </div>
       </div>
 
-      <!-- Category Filter Pills -->
-      <div class="flex items-center gap-2 overflow-x-auto pb-2 text-xs scrollbar-none" id="category-pills-container">
+      <!-- Category Filter Cards (Kelompok Makanan dengan Gambar) -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-7 gap-3 text-xs" id="category-pills-container">
         <!-- Rendered via JS -->
       </div>
     </div>
 
-    <!-- Menu Grid -->
-    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    <!-- Menu Grid (3 Gambar Awal + Show More) -->
+    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       <!-- Dynamic menu cards -->
     </div>
+
+    <!-- Show More Container -->
+    <div id="menu-show-more-container" class="text-center pt-2"></div>
 
   </main>
 
@@ -320,14 +341,18 @@
   <footer class="bg-white border-t border-stone-200 py-6 text-center text-xs text-stone-400 mt-auto">
     <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
       <p>&copy; 2026 Botania Coffee & Eatery. Sukoharjo (Solo Raya).</p>
-      <div class="flex items-center gap-4">
+      <div class="flex flex-wrap items-center gap-4">
         <a href="./index.html" class="hover:text-botania font-medium transition">Halaman Utama</a>
+        <span>•</span>
+        <a href="./tentang.html" class="hover:text-botania font-medium transition">Tentang</a>
         <span>•</span>
         <a href="./reservasi.html" class="hover:text-botania font-medium transition">Reservasi Online</a>
         <span>•</span>
-        <a href="./upload-foto.html" class="hover:text-botania font-medium transition">Studio Foto</a>
-        <span>•</span>
-        <a href="./admin.html" class="hover:text-botania font-medium transition">Admin</a>
+        <a href="./kontak.html" class="hover:text-botania font-medium transition">Kontak</a>
+        <span class="admin-only-link hidden">•</span>
+        <a href="./upload-foto.html" class="admin-only-link hidden hover:text-botania font-medium transition">Studio Foto</a>
+        <span class="admin-only-link hidden">•</span>
+        <a href="./admin.html" class="admin-only-link hidden hover:text-botania font-medium transition">Admin</a>
       </div>
     </div>
   </footer>
@@ -371,18 +396,19 @@
     ];
 
     const CATEGORIES = [
-      { id: "all", name: "Semua Menu" },
-      { id: "signature-coffee", name: "Signature Coffee" },
-      { id: "tea-noncoffee", name: "Tea & Non-Coffee" },
-      { id: "pastry-snack", name: "Pastry & Snack" },
-      { id: "main-course", name: "Main Course" },
-      { id: "dessert", name: "Dessert" },
-      { id: "bundles", name: "Paket & Daily Specials" }
+      { id: "all", name: "Semua Menu", image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=400&auto=format&fit=crop" },
+      { id: "signature-coffee", name: "Signature Coffee", image: "https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=400&auto=format&fit=crop" },
+      { id: "tea-noncoffee", name: "Tea & Non-Coffee", image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?q=80&w=400&auto=format&fit=crop" },
+      { id: "pastry-snack", name: "Pastry & Snack", image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=400&auto=format&fit=crop" },
+      { id: "main-course", name: "Main Course", image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?q=80&w=400&auto=format&fit=crop" },
+      { id: "dessert", name: "Dessert", image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=400&auto=format&fit=crop" },
+      { id: "bundles", name: "Paket & Specials", image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=400&auto=format&fit=crop" }
     ];
 
     // State
     let activeCategory = 'all';
     let searchQuery = '';
+    let showAllMenuItems = false;
     let currentCurrency = localStorage.getItem('botania_currency') || 'IDR';
     let cart = [];
     let diningMode = 'dinein';
@@ -419,15 +445,28 @@
 
     function renderCategoryPills() {
       const container = document.getElementById('category-pills-container');
+      const allMenu = getMenu();
       container.innerHTML = CATEGORIES.map(cat => {
         const active = activeCategory === cat.id;
-        const cls = active ? 'bg-botania text-white shadow-sm font-bold' : 'bg-white hover:bg-stone-100 text-stone-700 border border-stone-200';
-        return `<button type="button" class="px-4 py-2 rounded-xl whitespace-nowrap transition ${cls}" data-cat="${cat.id}">${cat.name}</button>`;
+        const count = cat.id === 'all' ? allMenu.length : allMenu.filter(m => m.category === cat.id).length;
+        const cls = active
+          ? 'bg-botania text-white border-botania shadow-md font-bold'
+          : 'bg-white hover:bg-stone-50 text-stone-700 border border-stone-200 hover:border-botania/40';
+        return `
+          <button type="button" class="p-2 rounded-2xl text-left transition flex items-center gap-2.5 border ${cls}" data-cat="${cat.id}">
+            <img src="${cat.image}" alt="${cat.name}" class="w-10 h-10 rounded-xl object-cover shrink-0 border ${active ? 'border-gold/60' : 'border-stone-200'}" loading="lazy" />
+            <div class="min-w-0">
+              <div class="text-xs font-bold leading-tight truncate">${cat.name}</div>
+              <div class="text-[10px] ${active ? 'text-gold-light' : 'text-stone-400'} mt-0.5">${count} Menu</div>
+            </div>
+          </button>
+        `;
       }).join('');
 
       container.querySelectorAll('button').forEach(btn => {
         btn.onclick = () => {
           activeCategory = btn.dataset.cat;
+          showAllMenuItems = false;
           renderCategoryPills();
           renderMenuItems();
         };
@@ -437,6 +476,7 @@
     function renderMenuItems() {
       const grid = document.getElementById('menu-grid');
       const countLabel = document.getElementById('item-count-label');
+      const showMoreContainer = document.getElementById('menu-show-more-container');
       let items = getMenu();
 
       if (activeCategory !== 'all') {
@@ -447,9 +487,11 @@
         items = items.filter(it => it.name.toLowerCase().includes(q) || (it.desc && it.desc.toLowerCase().includes(q)));
       }
 
-      countLabel.textContent = items.length;
+      const visibleItems = showAllMenuItems ? items : items.slice(0, 3);
+      countLabel.textContent = `${visibleItems.length} dari ${items.length}`;
 
       if (items.length === 0) {
+        if (showMoreContainer) showMoreContainer.innerHTML = '';
         grid.innerHTML = `
           <div class="col-span-full py-12 text-center text-stone-400 text-sm">
             Tidak ada hidangan yang cocok dengan pencarian Anda.
@@ -458,10 +500,17 @@
         return;
       }
 
-      grid.innerHTML = items.map(item => `
+      grid.innerHTML = visibleItems.map(item => `
         <div class="bg-white rounded-3xl overflow-hidden border border-stone-200 card-hover flex flex-col shadow-sm">
           <div class="h-48 relative overflow-hidden bg-stone-100">
-            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+            ${item.image ? `
+              <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+            ` : `
+              <div class="w-full h-full flex flex-col items-center justify-center bg-stone-100 text-stone-400 text-xs gap-1.5">
+                <i data-lucide="image-off" class="w-8 h-8 text-stone-300"></i>
+                <span>Foto belum tersedia</span>
+              </div>
+            `}
             ${item.badge ? `<span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-botania text-[10px] font-bold px-2.5 py-1 rounded-full shadow border border-stone-200">${item.badge}</span>` : ''}
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
@@ -499,6 +548,31 @@
       grid.querySelectorAll('.btn-detail').forEach(b => {
         b.onclick = () => openItemModal(b.dataset.id);
       });
+
+      if (showMoreContainer) {
+        if (items.length > 3) {
+          const remaining = items.length - 3;
+          showMoreContainer.innerHTML = showAllMenuItems
+            ? `<button type="button" id="btn-toggle-show-more" class="px-6 py-2.5 rounded-full border-2 border-botania text-botania hover:bg-botania hover:text-white text-xs font-bold transition inline-flex items-center gap-2">
+                <i data-lucide="chevron-up" class="w-4 h-4"></i>
+                <span>Tampilkan Lebih Sedikit (3 Menu)</span>
+              </button>`
+            : `<button type="button" id="btn-toggle-show-more" class="px-7 py-3 rounded-full bg-botania hover:bg-emerald-950 text-white text-xs font-bold shadow-lg transition inline-flex items-center gap-2">
+                <span>Show More (${remaining} Menu Lainnya)</span>
+                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+              </button>`;
+
+          const toggleBtn = document.getElementById('btn-toggle-show-more');
+          if (toggleBtn) {
+            toggleBtn.onclick = () => {
+              showAllMenuItems = !showAllMenuItems;
+              renderMenuItems();
+            };
+          }
+        } else {
+          showMoreContainer.innerHTML = '';
+        }
+      }
 
       if (window.lucide) window.lucide.createIcons();
     }
@@ -766,8 +840,14 @@ Halo Admin Botania, saya ingin mengonfirmasi dan melanjutkan pesanan saya di ata
     // Search input
     document.getElementById('menu-search-input').oninput = (e) => {
       searchQuery = e.target.value;
+      showAllMenuItems = false;
       renderMenuItems();
     };
+
+    // Show admin links only in admin mode
+    if (localStorage.getItem('botania_active_role') === 'admin') {
+      document.querySelectorAll('.admin-only-link').forEach(el => el.classList.remove('hidden'));
+    }
 
     // Initialize
     loadCart();

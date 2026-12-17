@@ -433,6 +433,11 @@ body {
   }
 }
 
+.admin-only-link.hidden,
+.admin-nav-item-link.hidden {
+  display: none !important;
+}
+
   </style>
 </head>
 <body class="bg-cream text-stone-900 font-sans antialiased selection:bg-gold/30 selection:text-botania-dark flex flex-col min-h-screen">
@@ -494,17 +499,19 @@ body {
         </a>
 
         <!-- Desktop Navigation Links -->
-        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium">
-          <a href="#home" class="nav-link nav-link-btn" data-view="home">Beranda</a>
-          <a href="#menu" class="nav-link nav-link-btn" data-view="menu">Menu & Pemesanan</a>
-          <a href="#reservasi" class="nav-link nav-link-btn" data-view="reservasi">Reservasi Online</a>
-          <a href="#promo" class="nav-link nav-link-btn" data-view="promo">Promo & Event</a>
-          <a href="#fasilitas" class="nav-link nav-link-btn" data-view="fasilitas">Galeri & Fasilitas</a>
-          <a href="#riwayat" class="nav-link nav-link-btn" data-view="riwayat">Riwayat & Voucher</a>
-          <a href="#admin" class="nav-link nav-link-btn admin-nav-item-link text-amber-700 font-bold" data-view="admin">
+        <nav class="hidden lg:flex items-center gap-5 xl:gap-7 text-xs xl:text-sm font-medium">
+          <a href="#home" class="nav-link nav-link-btn whitespace-nowrap" data-view="home">Beranda</a>
+          <a href="#tentang" class="nav-link nav-link-btn whitespace-nowrap" data-view="tentang">Tentang</a>
+          <a href="#menu" class="nav-link nav-link-btn whitespace-nowrap" data-view="menu">Menu & Pemesanan</a>
+          <a href="#reservasi" class="nav-link nav-link-btn whitespace-nowrap" data-view="reservasi">Reservasi</a>
+          <a href="#promo" class="nav-link nav-link-btn whitespace-nowrap" data-view="promo">Promo & Event</a>
+          <a href="#fasilitas" class="nav-link nav-link-btn whitespace-nowrap" data-view="fasilitas">Fasilitas</a>
+          <a href="#riwayat" class="nav-link nav-link-btn whitespace-nowrap" data-view="riwayat">Riwayat</a>
+          <a href="#kontak" class="nav-link nav-link-btn whitespace-nowrap" data-view="kontak">Kontak</a>
+          <a href="#admin" class="nav-link nav-link-btn admin-nav-item-link admin-only-link hidden whitespace-nowrap text-amber-700 font-bold" data-view="admin">
             Dashboard Admin
           </a>
-          <a href="./upload-foto.html" target="_blank" class="nav-link text-emerald-800 font-semibold flex items-center gap-1 hover:text-emerald-950 transition" title="Studio Pengelola & Pengedit Foto">
+          <a href="./upload-foto.html" target="_blank" class="nav-link admin-only-link hidden whitespace-nowrap text-emerald-800 font-semibold flex items-center gap-1 hover:text-emerald-950 transition" title="Studio Pengelola & Pengedit Foto">
             <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
             <span>Studio Foto</span>
           </a>
@@ -534,15 +541,6 @@ body {
             </span>
           </button>
 
-          <!-- User Account / Login Button -->
-          <button 
-            type="button" 
-            class="open-auth-btn hidden sm:flex items-center gap-2 px-4 py-2 rounded-full border border-stone-300 hover:border-botania bg-white text-xs font-semibold text-stone-700 transition shadow-sm"
-          >
-            <i data-lucide="user" class="w-4 h-4 text-botania"></i>
-            <span class="user-name-display">Masuk</span>
-          </button>
-
           <!-- Quick Reserve CTA (Desktop) -->
           <a 
             href="#reservasi" 
@@ -568,22 +566,23 @@ body {
     <!-- Mobile Navigation Drawer Dropdown -->
     <div id="mobile-menu" class="lg:hidden hidden bg-cream-warm border-b border-stone-200 px-4 pt-3 pb-6 space-y-3">
       <a href="#home" class="block py-2 text-sm font-semibold text-stone-800 nav-link-btn" data-view="home">Beranda</a>
+      <a href="#tentang" class="block py-2 text-sm font-semibold text-stone-800 nav-link-btn" data-view="tentang">Tentang Botania</a>
       <a href="#menu" class="block py-2 text-sm font-semibold text-stone-800 nav-link-btn" data-view="menu">Menu & Pemesanan</a>
       <a href="#reservasi" class="block py-2 text-sm font-semibold text-stone-800 nav-link-btn" data-view="reservasi">Reservasi Online</a>
       <a href="#promo" class="block py-2 text-sm font-semibold text-stone-800 nav-link-btn" data-view="promo">Promo & Event (Back to 90's)</a>
       <a href="#fasilitas" class="block py-2 text-sm font-semibold text-stone-800 nav-link-btn" data-view="fasilitas">Galeri & Fasilitas (Glass House, AC Smoking)</a>
       <a href="#riwayat" class="block py-2 text-sm font-semibold text-stone-800 nav-link-btn" data-view="riwayat">Riwayat & Voucher (Ubah Jadwal WA)</a>
-      <a href="#admin" class="block py-2 text-sm font-bold text-amber-800 nav-link-btn admin-nav-item-link" data-view="admin">Dashboard Admin Botania</a>
-      <a href="./upload-foto.html" target="_blank" class="block py-2 text-sm font-bold text-emerald-800 flex items-center gap-2">📷 Studio Foto (Upload & Edit Foto)</a>
+      <a href="#kontak" class="block py-2 text-sm font-semibold text-stone-800 nav-link-btn" data-view="kontak">Kontak & Lokasi</a>
+      <a href="#admin" class="block py-2 text-sm font-bold text-amber-800 nav-link-btn admin-nav-item-link admin-only-link hidden" data-view="admin">Dashboard Admin Botania</a>
+      <a href="./upload-foto.html" target="_blank" class="block py-2 text-sm font-bold text-emerald-800 admin-only-link hidden flex items-center gap-2">📷 Studio Foto (Upload & Edit Foto)</a>
 
       <div class="pt-4 border-t border-stone-200 flex items-center justify-between">
         <button type="button" class="role-toggle-btn text-xs font-bold text-stone-700">
           <span class="active-role-pill">Ganti Mode</span>
         </button>
-        <button type="button" class="open-auth-btn text-xs font-bold text-botania flex items-center gap-1.5">
-          <i data-lucide="user" class="w-4 h-4"></i>
-          <span class="user-name-display">Masuk Akun</span>
-        </button>
+        <a href="#reservasi" class="btn-gold text-xs py-2 px-4 font-bold nav-link-btn" data-view="reservasi">
+          Reservasi Meja
+        </a>
       </div>
     </div>
   </header>
@@ -600,13 +599,26 @@ body {
       
       <!-- HERO SECTION: Glass House Ambience & "Timeless Calm Inside" -->
       <div class="relative min-h-[85vh] flex items-center justify-center bg-stone-900 overflow-hidden">
-        <!-- Background Hero Image -->
+        <!-- Fallback Background Hero Image -->
         <img 
           id="hero-main-bg"
           src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1920&auto=format&fit=crop" 
           alt="Botania Glass House Dining" 
-          class="absolute inset-0 w-full h-full object-cover opacity-50 scale-105 animate-pulse-slow"
+          class="absolute inset-0 w-full h-full object-cover opacity-45"
         />
+        <!-- Autoplay Ambient Hero Video (Beranda) -->
+        <video
+          id="hero-main-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1920&auto=format&fit=crop"
+          class="absolute inset-0 w-full h-full object-cover opacity-65"
+        >
+          <source src="./assets/botania-beranda.mp4" type="video/mp4" />
+        </video>
         <div class="absolute inset-0 hero-glass-overlay"></div>
 
         <!-- Hero Content -->
@@ -697,29 +709,35 @@ body {
             </div>
           </div>
 
-          <div class="relative">
+          <div class="relative space-y-4">
+            <div class="rounded-3xl overflow-hidden shadow-xl border border-stone-200 bg-botania-dark relative">
+              <video
+                autoplay
+                muted
+                loop
+                playsinline
+                controls
+                preload="auto"
+                class="w-full h-72 sm:h-80 object-cover"
+              >
+                <source src="./assets/botania-beranda.mp4" type="video/mp4" />
+              </video>
+              <div class="px-4 py-2.5 bg-botania-dark text-white flex items-center justify-between text-xs">
+                <span class="font-serif font-semibold text-gold-light">Video Suasana Botania Coffee & Eatery</span>
+                <span class="text-[11px] text-stone-300">Autoplay</span>
+              </div>
+            </div>
             <div class="grid grid-cols-2 gap-4">
               <img 
                 src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=800&auto=format&fit=crop" 
                 alt="Botania Glass Interior" 
-                class="rounded-3xl object-cover h-64 w-full shadow-md"
+                class="rounded-3xl object-cover h-40 w-full shadow-md"
               />
               <img 
                 src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?q=80&w=800&auto=format&fit=crop" 
                 alt="Beef Short Ribs Mee Sua" 
-                class="rounded-3xl object-cover h-64 w-full shadow-md translate-y-6"
+                class="rounded-3xl object-cover h-40 w-full shadow-md"
               />
-            </div>
-            <div class="absolute -bottom-6 -left-6 bg-white p-5 rounded-2xl border border-stone-200 shadow-xl max-w-xs hidden sm:block">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
-                  ★
-                </div>
-                <div>
-                  <div class="font-bold text-xs text-stone-900">Beef Short Ribs Mee Sua</div>
-                  <div class="text-[11px] text-stone-500">Signature Dish • Rp 144.800 ($8.00)</div>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -909,15 +927,42 @@ body {
         </div>
       </div>
 
-      <!-- Category Filter Tabs -->
-      <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-none" id="menu-category-tabs">
-        <!-- Injected via menu.js -->
+      <!-- Video Highlight di Halaman Menu (Autoplay) -->
+      <div class="mb-8 rounded-3xl overflow-hidden border border-stone-200 bg-botania-dark text-white shadow-md grid grid-cols-1 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-5 p-6 sm:p-8 space-y-2">
+          <span class="badge-gold bg-white/10 text-gold-light border-white/20">Culinary & Coffee Experience</span>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold">Sajian Segar Dari Dapur & Bar Botania</h3>
+          <p class="text-xs text-stone-300 leading-relaxed">
+            Saksikan suasana racikan kopi dan hidangan kami sebelum memesan. Pilih kelompok menu favorit Anda di bawah ini.
+          </p>
+        </div>
+        <div class="lg:col-span-7 bg-black">
+          <video
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+            preload="auto"
+            class="w-full h-56 sm:h-64 object-cover"
+          >
+            <source src="./assets/botania-beranda.mp4" type="video/mp4" />
+          </video>
+        </div>
       </div>
 
-      <!-- Menu Items Grid -->
-      <div id="menu-items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        <!-- Injected via menu.js -->
+      <!-- Category Filter Tabs (Kelompok Makanan dengan Gambar) -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-7 gap-3 mb-8" id="menu-category-tabs">
+        <!-- Injected via JS -->
       </div>
+
+      <!-- Menu Items Grid (3 Gambar Awal + Show More) -->
+      <div id="menu-items-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- Show More / Show Less Container -->
+      <div id="menu-show-more-container" class="mt-8 text-center"></div>
 
       <!-- Quick Floating Notice to Cart -->
       <div class="mt-16 p-6 rounded-2xl bg-stone-100 border border-stone-200 text-center max-w-2xl mx-auto text-xs text-stone-600">
@@ -1139,6 +1184,22 @@ body {
         <!-- Injected via app.js -->
       </div>
 
+      <!-- Galeri Foto Suasana & Momen Botania (Bisa ditambah/edit/hapus dari Mode Admin) -->
+      <div class="mt-16 pt-12 border-t border-stone-200">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="badge-gold">Galeri Suasana & Momen</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-botania mt-2">
+            Galeri Foto Botania
+          </h3>
+          <p class="text-stone-500 text-xs sm:text-sm mt-1">
+            Dokumentasi ruang makan Glass House, sajian signature, dan momen berharga di Botania Coffee & Eatery.
+          </p>
+        </div>
+        <div id="web-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Rendered dynamically from store.gallery -->
+        </div>
+      </div>
+
     </section>
 
     <!-- ========================================================
@@ -1250,6 +1311,671 @@ body {
 
     </section>
 
+    <!-- ========================================================
+         VIEW 8: TENTANG BOTANIA (ABOUT PAGE)
+         ======================================================== -->
+    <section id="view-tentang" class="page-view hidden py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      
+      <!-- Header / Intro -->
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="badge-gold">Tentang Botania Coffee & Eatery</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-botania mt-3 leading-tight">
+          “Timeless Calm Inside”
+        </h2>
+        <p class="text-stone-600 text-xs sm:text-base mt-4 leading-relaxed">
+          Botania Coffee & Eatery adalah kafe dan restoran premium di Sukoharjo (Solo Raya) yang menghadirkan ruang makan bernuansa taman tropis dan rumah kaca (<em>Glass House</em>) penuh cahaya alami, kehangatan, serta ketenangan yang tak lekang oleh waktu.
+        </p>
+      </div>
+
+      <!-- Story & Glass House Highlight -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center bg-white rounded-3xl p-6 sm:p-10 border border-stone-200 shadow-sm">
+        <div class="relative rounded-2xl overflow-hidden h-72 sm:h-96 shadow-md bg-botania-dark">
+          <video
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+            preload="auto"
+            poster="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1000&auto=format&fit=crop"
+            class="w-full h-full object-cover"
+          >
+            <source src="./assets/botania-tentang.mp4" type="video/mp4" />
+          </video>
+          <div class="pointer-events-none absolute top-3 left-3 bg-botania-dark/80 backdrop-blur-sm text-gold-light px-3 py-1 rounded-full text-[11px] font-semibold border border-gold/30">
+            Sukoharjo • Arsitektur Glass House
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <span class="badge-botania">Filosofi Ruang & Layanan</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
+            Menyatukan Alam, Privasi & Kuliner Berkelas
+          </h3>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            Dikelilingi oleh lebih dari 40 spesies tanaman tropis, pencahayaan matahari alami 360°, serta tata akustik yang menenangkan, Botania dirancang sebagai destinasi representatif bagi para tamu yang mengutamakan kenyamanan, privasi, dan estetika.
+          </p>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            Dari secangkir <em>Botania Botanical Latte</em> dan pastry hangat di pagi hari, rapat bisnis di <em>Executive Meeting Suite</em>, hingga makan malam romantis <em>Candlelight Dinner</em> di bawah temaram lampu taman kaca — setiap detail kami kurasi dengan standar terbaik.
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+            <div class="p-3.5 rounded-2xl bg-cream border border-stone-200 text-center">
+              <div class="font-serif text-xl font-bold text-botania">40+</div>
+              <div class="text-[11px] text-stone-500">Spesies Tanaman</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-cream border border-stone-200 text-center">
+              <div class="font-serif text-xl font-bold text-botania">10.00–22.00</div>
+              <div class="text-[11px] text-stone-500">Jam Buka (WIB)</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-cream border border-stone-200 text-center col-span-2 sm:col-span-1">
+              <div class="font-serif text-xl font-bold text-botania">50+ Mobil</div>
+              <div class="text-[11px] text-stone-500">Parkir & VIP Valet</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Core Pillars / Target Market -->
+      <div>
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="badge-gold">Didedikasikan Untuk Anda</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-2">
+            Ruang yang Tepat untuk Setiap Momen Berharga
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
+          <div class="bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-sm card-hover group flex flex-col">
+            <div class="relative h-44 w-full overflow-hidden bg-stone-100">
+              <img 
+                src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop" 
+                alt="Executive Meeting Room Botania" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 w-9 h-9 rounded-xl bg-white/95 text-botania flex items-center justify-center shadow">
+                <i data-lucide="briefcase" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <div class="p-5 space-y-2 flex-1">
+              <h4 class="font-serif text-lg font-bold text-stone-900">Profesional & Eksekutif</h4>
+              <p class="text-stone-600 leading-relaxed">
+                Executive Meeting Room kedap suara dengan Smart 4K TV, internet dedicated, dan sajian coffee break representatif untuk jamuan klien maupun rapat bisnis.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-sm card-hover group flex flex-col">
+            <div class="relative h-44 w-full overflow-hidden bg-stone-100">
+              <img 
+                src="./assets/pasangan-dinner.jpg" 
+                alt="Pasangan sedang dinner romantis di restoran Glass House Botania" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 w-9 h-9 rounded-xl bg-white/95 text-amber-800 flex items-center justify-center shadow">
+                <i data-lucide="heart" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <div class="p-5 space-y-2 flex-1">
+              <h4 class="font-serif text-lg font-bold text-stone-900">Pasangan Romantis</h4>
+              <p class="text-stone-600 leading-relaxed">
+                Paket eksklusif Romantic Candlelight Dinner ($50.00 / Rp 905.000 per pasangan) dengan dekorasi bunga segar, lilin aromaterapi, dan 4-course set menu.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-sm card-hover group flex flex-col">
+            <div class="relative h-44 w-full overflow-hidden bg-stone-100">
+              <img 
+                src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=800&auto=format&fit=crop" 
+                alt="Indoor Botanical Courtyard Keluarga Mapan" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 w-9 h-9 rounded-xl bg-white/95 text-botania flex items-center justify-center shadow">
+                <i data-lucide="users" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <div class="p-5 space-y-2 flex-1">
+              <h4 class="font-serif text-lg font-bold text-stone-900">Keluarga Mapan</h4>
+              <p class="text-stone-600 leading-relaxed">
+                Area taman indoor yang asri, higienis, bebas asap rokok, serta pemisahan total dengan Glass AC Smoking Lounge berfilter HEPA demi kenyamanan keluarga.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-sm card-hover group flex flex-col">
+            <div class="relative h-44 w-full overflow-hidden bg-stone-100">
+              <img 
+                src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=800&auto=format&fit=crop" 
+                alt="Glass House Private Gathering Komunitas" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 w-9 h-9 rounded-xl bg-white/95 text-amber-800 flex items-center justify-center shadow">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <div class="p-5 space-y-2 flex-1">
+              <h4 class="font-serif text-lg font-bold text-stone-900">Komunitas & Acara Privat</h4>
+              <p class="text-stone-600 leading-relaxed">
+                Menyelenggarakan acara bertema (seperti <em>Back to 90’s Acoustic Night</em>) hingga sewa area Glass House untuk gathering, arisan, atau perayaan khusus.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Banner -->
+      <div class="bg-gradient-to-r from-botania to-botania-dark rounded-3xl p-8 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
+        <div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold">Siap Merasakan Ketenangan di Botania?</h3>
+          <p class="text-stone-300 text-xs sm:text-sm mt-1">
+            Jelajahi menu signature kami atau reservasi meja dan ruangan pilihan Anda secara online.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href="#menu" class="btn-gold text-xs py-3 px-6 font-bold">Lihat Menu</a>
+          <a href="#reservasi" class="btn-primary text-xs py-3 px-6 bg-white/15 hover:bg-white/25 border-white/25">Reservasi Online</a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================
+         VIEW 9: KONTAK, CUSTOMER SERVICE & PENGADUAN
+         ======================================================== -->
+    <section id="view-kontak" class="page-view hidden py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="badge-gold">Customer Service & Pengaduan Pelanggan</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-botania mt-2">
+          Hubungi, Customer Service & Pengaduan
+        </h2>
+        <p class="text-stone-500 text-xs sm:text-sm mt-2">
+          Tim Customer Service dan Pusat Pengaduan Botania siap membantu reservasi, informasi menu, perubahan jadwal, hingga penanganan keluhan & masukan pelanggan.
+        </p>
+      </div>
+
+      <!-- Highlight Cards: Customer Service & Pusat Pengaduan -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Customer Service Card -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-emerald-200/80 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-botania flex items-center justify-center shrink-0">
+              <i data-lucide="headphones" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-bold uppercase tracking-wider">Layanan Pelanggan</span>
+              <h3 class="font-serif text-xl font-bold text-stone-900 mt-1">Customer Service Botania</h3>
+              <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                Konsultasi menu, informasi alergi bahan, pemesanan paket <em>Meeting Room</em>, <em>Candlelight Dinner</em>, acara privat, dan bantuan <em>reschedule</em> jadwal setiap hari pukul <strong>10.00 – 22.00 WIB</strong>.
+              </p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <span class="text-stone-500">WhatsApp CS: <strong class="text-botania font-mono">0851-5620-4526</strong></span>
+            <a 
+              href="https://wa.me/6285156204526?text=Halo%20Customer%20Service%20Botania%2C%20saya%20membutuhkan%20bantuan%20terkait%20layanan%20Botania." 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="btn-whatsapp py-2 px-4 text-xs font-bold"
+            >
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+              <span>Chat Customer Service</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Pusat Pengaduan Card -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-amber-200/90 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-800 flex items-center justify-center shrink-0">
+              <i data-lucide="shield-alert" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold uppercase tracking-wider">Garansi Pelayanan</span>
+              <h3 class="font-serif text-xl font-bold text-stone-900 mt-1">Pusat Pengaduan & Masukan</h3>
+              <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                Sampaikan keluhan pelayanan, kualitas hidangan/minuman, kenyamanan ruangan, parkir, atau kendala pembayaran QRIS. Setiap laporan mendapat nomor tiket dan ditindaklanjuti langsung oleh manajemen.
+              </p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <span class="text-stone-500">Hotline Pengaduan: <strong class="text-amber-900 font-mono">0851-5620-4526</strong></span>
+            <button 
+              type="button" 
+              onclick="window.botaniaSwitchContactTab('pengaduan')" 
+              class="px-4 py-2 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition flex items-center gap-1.5"
+            >
+              <i data-lucide="file-warning" class="w-3.5 h-3.5"></i>
+              <span>Buat Laporan Pengaduan</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 Column: Contact Details + Direct WhatsApp Inquiry / Complaint Form -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Column: Info Cards & Map (6 Cols) -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-5 text-xs sm:text-sm">
+            <h3 class="font-serif font-bold text-xl text-stone-900 border-b border-stone-100 pb-3">
+              Informasi Resmi Botania Coffee & Eatery
+            </h3>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-botania flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <strong class="block text-stone-900 font-bold">Alamat Kafe & Restoran:</strong>
+                <p class="text-stone-600 mt-0.5">Jl. Slamet Riyadi No. 128, Sukoharjo, Jawa Tengah (Solo Raya)</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-botania flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <strong class="block text-stone-900 font-bold">Jam Operasional & Customer Service:</strong>
+                <p class="text-stone-600 mt-0.5">Setiap Hari: <strong>10.00 – 22.00 WIB</strong> (Last Order 21.30 WIB)</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <strong class="block text-stone-900 font-bold">WhatsApp Customer Service & Pengaduan:</strong>
+                <a href="https://wa.me/6285156204526" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-bold hover:underline mt-0.5 inline-block">
+                  0851-5620-4526 (Klik untuk Chat Langsung)
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-2xl bg-amber-50 text-amber-800 flex items-center justify-center shrink-0">
+                <i data-lucide="car" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <strong class="block text-stone-900 font-bold">Area Parkir & Metode Pembayaran:</strong>
+                <p class="text-stone-600 mt-0.5">Kapasitas 50+ Mobil & 80+ Motor (VIP Valet Gratis) • Pembayaran Resmi QRIS (ShopeePay)</p>
+              </div>
+            </div>
+
+            <div class="pt-3 flex flex-wrap gap-3">
+              <a 
+                href="https://maps.google.com/?q=Jl.+Slamet+Riyadi+No.+128+Sukoharjo+Jawa+Tengah" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="btn-primary text-xs py-2.5 px-5 font-semibold"
+              >
+                <i data-lucide="navigation" class="w-4 h-4"></i>
+                Buka Google Maps
+              </a>
+              <a 
+                href="https://wa.me/6285156204526" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="btn-whatsapp text-xs py-2.5 px-5 font-bold"
+              >
+                <i data-lucide="message-square" class="w-4 h-4"></i>
+                Chat WhatsApp Sekarang
+              </a>
+            </div>
+          </div>
+
+          <!-- Map Visual Card -->
+          <div class="rounded-3xl overflow-hidden border border-stone-200 shadow-sm relative h-56 bg-stone-100">
+            <img 
+              src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1000&auto=format&fit=crop" 
+              alt="Peta Lokasi Botania Sukoharjo" 
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-botania-dark/45 backdrop-blur-[1px] flex items-center justify-center p-6 text-center text-white">
+              <div class="bg-stone-900/80 px-6 py-4 rounded-2xl border border-gold/30">
+                <i data-lucide="map-pin" class="w-6 h-6 text-gold mx-auto mb-1.5"></i>
+                <div class="font-serif font-bold text-base">Botania Coffee & Eatery</div>
+                <div class="text-[11px] text-stone-300">Jl. Slamet Riyadi No. 128, Sukoharjo (Solo Raya)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: 2-Tab Form (Customer Service & Pengaduan Pelanggan) (6 Cols) -->
+        <div class="lg:col-span-6" id="contact-forms-card">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-5">
+            <!-- Form Mode Switcher -->
+            <div class="grid grid-cols-2 gap-2 p-1.5 bg-stone-100 rounded-2xl text-xs font-bold">
+              <button 
+                type="button" 
+                id="tab-btn-cs" 
+                onclick="window.botaniaSwitchContactTab('cs')" 
+                class="py-2.5 px-3 rounded-xl bg-botania text-white shadow-sm transition flex items-center justify-center gap-1.5"
+              >
+                <i data-lucide="headphones" class="w-3.5 h-3.5"></i>
+                <span>Customer Service</span>
+              </button>
+              <button 
+                type="button" 
+                id="tab-btn-pengaduan" 
+                onclick="window.botaniaSwitchContactTab('pengaduan')" 
+                class="py-2.5 px-3 rounded-xl text-stone-600 hover:text-stone-900 transition flex items-center justify-center gap-1.5"
+              >
+                <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+                <span>Pengaduan Pelanggan</span>
+              </button>
+            </div>
+
+            <!-- Panel 1: Customer Service Form -->
+            <div id="panel-contact-cs" class="space-y-4">
+              <div class="border-b border-stone-100 pb-3">
+                <span class="badge-gold">Customer Service (Respon Cepat)</span>
+                <h3 class="font-serif font-bold text-xl text-stone-900 mt-2">
+                  Hubungi Customer Service via WhatsApp
+                </h3>
+                <p class="text-xs text-stone-500 mt-0.5">
+                  Tanyakan ketersediaan meja, paket acara, atau bantuan pemesanan langsung ke tim CS Botania (<strong>0851-5620-4526</strong>).
+                </p>
+              </div>
+
+              <form id="contact-whatsapp-form" class="space-y-4 text-xs">
+                <div>
+                  <label class="block font-bold text-stone-700 uppercase mb-1.5">Nama Lengkap *</label>
+                  <input 
+                    type="text" 
+                    id="contact-name" 
+                    placeholder="Contoh: Ibu Kartika Sari" 
+                    required 
+                    class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-botania focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label class="block font-bold text-stone-700 uppercase mb-1.5">Nomor WhatsApp Anda *</label>
+                  <input 
+                    type="tel" 
+                    id="contact-phone" 
+                    placeholder="08xxxxxxxxxx" 
+                    required 
+                    class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-botania focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label class="block font-bold text-stone-700 uppercase mb-1.5">Topik Layanan CS:</label>
+                  <select id="contact-topic" class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl font-semibold text-stone-800">
+                    <option value="Informasi Reservasi Meja">Informasi Reservasi Meja</option>
+                    <option value="Paket Meeting Room VIP">Paket Meeting Room VIP ($12 / pax)</option>
+                    <option value="Paket Candlelight Dinner">Paket Candlelight Dinner ($50 / 2 pax)</option>
+                    <option value="Acara Privat / Gathering Komunitas">Acara Privat / Gathering Komunitas</option>
+                    <option value="Ubah Jadwal / Pembatalan Reservasi">Ubah Jadwal / Pembatalan Reservasi</option>
+                    <option value="Pertanyaan Menu & Lainnya">Pertanyaan Menu & Lainnya</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block font-bold text-stone-700 uppercase mb-1.5">Pesan / Pertanyaan Anda *</label>
+                  <textarea 
+                    id="contact-message" 
+                    rows="4" 
+                    required 
+                    placeholder="Tuliskan pertanyaan, rencana tanggal acara, atau permintaan khusus Anda..." 
+                    class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-botania focus:outline-none"
+                  ></textarea>
+                </div>
+
+                <button 
+                  type="submit" 
+                  class="w-full btn-whatsapp py-3.5 text-xs font-bold flex items-center justify-center gap-2 shadow-lg"
+                >
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Kirim ke Customer Service via WhatsApp</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Panel 2: Formulir Komplain Pelanggan (Ala Shopee - Produk, Pelayanan & Upload Foto) -->
+            <div id="panel-contact-pengaduan" class="hidden space-y-4">
+              <div class="border-b border-stone-100 pb-3">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold">Pusat Komplain Resmi (Seperti Shopee)</span>
+                <h3 class="font-serif font-bold text-xl text-stone-900 mt-2">
+                  Ajukan Komplain Produk, Pelayanan & Lainnya
+                </h3>
+                <p class="text-xs text-stone-500 mt-0.5">
+                  Pilih masalah Anda, unggah foto bukti produk/kondisi langsung, lalu pilih solusi yang diharapkan. Tim kami akan menindaklanjuti via WhatsApp (<strong>0851-5620-4526</strong>).
+                </p>
+              </div>
+
+              <form id="complaint-whatsapp-form" class="space-y-4 text-xs">
+                <!-- Identitas Pelapor -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block font-bold text-stone-700 uppercase mb-1.5">Nama Pelanggan *</label>
+                    <input 
+                      type="text" 
+                      id="complaint-name" 
+                      placeholder="Nama Anda" 
+                      required 
+                      class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-amber-600 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label class="block font-bold text-stone-700 uppercase mb-1.5">No. WhatsApp Aktif *</label>
+                    <input 
+                      type="tel" 
+                      id="complaint-phone" 
+                      placeholder="08xxxxxxxxxx" 
+                      required 
+                      class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-amber-600 focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <!-- Pilihan Jenis Komplain (Ala Shopee) -->
+                <div>
+                  <label class="block font-bold text-stone-700 uppercase mb-1.5">Apa yang Ingin Anda Komplain? *</label>
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    <label class="p-2.5 rounded-xl border border-stone-300 bg-stone-50 cursor-pointer has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50 has-[:checked]:text-amber-950 font-semibold flex items-center gap-1.5 transition">
+                      <input type="radio" name="complaint-type" value="Produk / Menu Makanan & Minuman" required class="accent-amber-600" />
+                      <span>🍽️ Produk / Menu</span>
+                    </label>
+                    <label class="p-2.5 rounded-xl border border-stone-300 bg-stone-50 cursor-pointer has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50 has-[:checked]:text-amber-950 font-semibold flex items-center gap-1.5 transition">
+                      <input type="radio" name="complaint-type" value="Pelayanan Staf / Kasir" class="accent-amber-600" />
+                      <span>🧑‍🍳 Pelayanan</span>
+                    </label>
+                    <label class="p-2.5 rounded-xl border border-stone-300 bg-stone-50 cursor-pointer has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50 has-[:checked]:text-amber-950 font-semibold flex items-center gap-1.5 transition">
+                      <input type="radio" name="complaint-type" value="Kebersihan & Fasilitas Ruangan" class="accent-amber-600" />
+                      <span>🏛️ Fasilitas</span>
+                    </label>
+                    <label class="p-2.5 rounded-xl border border-stone-300 bg-stone-50 cursor-pointer has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50 has-[:checked]:text-amber-950 font-semibold flex items-center gap-1.5 transition">
+                      <input type="radio" name="complaint-type" value="Pembayaran QRIS / DP / Harga" class="accent-amber-600" />
+                      <span>💳 Pembayaran</span>
+                    </label>
+                    <label class="p-2.5 rounded-xl border border-stone-300 bg-stone-50 cursor-pointer has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50 has-[:checked]:text-amber-950 font-semibold flex items-center gap-1.5 transition">
+                      <input type="radio" name="complaint-type" value="Reservasi / Parkir / Lainnya" class="accent-amber-600" />
+                      <span>📌 Lainnya</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Pilih Menu dengan Foto (Klik Menu yang Dikomplain) & Kode Pesanan -->
+                <div id="complaint-menu-picker-wrapper" class="space-y-2.5 hidden">
+                  <div class="flex items-center justify-between gap-2">
+                    <label class="block font-bold text-stone-700 uppercase">Pilih Menu yang Ingin Dikomplain (Klik Foto Menu):</label>
+                    <input 
+                      type="text" 
+                      id="complaint-menu-search" 
+                      placeholder="Cari menu..." 
+                      class="w-32 sm:w-40 px-2.5 py-1 text-[11px] bg-stone-50 border border-stone-300 rounded-lg focus:ring-1 focus:ring-amber-600 focus:outline-none"
+                    />
+                  </div>
+
+                  <!-- Selected Menu Pill -->
+                  <div id="complaint-selected-menu-pill" class="hidden p-2 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <img id="complaint-selected-menu-img" src="" alt="Menu dipilih" class="w-9 h-9 rounded-lg object-cover border border-amber-200 shrink-0" />
+                      <div class="min-w-0">
+                        <span class="text-[10px] font-bold text-amber-800 uppercase block">Menu Dipilih:</span>
+                        <span id="complaint-selected-menu-name" class="font-bold text-stone-900 truncate block"></span>
+                      </div>
+                    </div>
+                    <button type="button" id="complaint-clear-menu-btn" class="px-2 py-1 text-[10px] font-bold text-amber-900 hover:bg-amber-200 rounded-lg">✕ Ganti</button>
+                  </div>
+
+                  <!-- Grid Foto Menu untuk Diklik -->
+                  <div id="complaint-menu-picker-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-52 overflow-y-auto p-1.5 bg-stone-50 rounded-2xl border border-stone-200">
+                    <!-- Rendered dynamically from store.menu -->
+                  </div>
+                </div>
+
+                <!-- Pilih Fasilitas dengan Foto (Hanya Muncul Saat Klik Fasilitas) -->
+                <div id="complaint-facility-picker-wrapper" class="space-y-2.5 hidden">
+                  <div class="flex items-center justify-between gap-2">
+                    <label class="block font-bold text-stone-700 uppercase">Pilih Fasilitas yang Ingin Dikomplain (Klik Foto Fasilitas):</label>
+                    <input 
+                      type="text" 
+                      id="complaint-facility-search" 
+                      placeholder="Cari fasilitas..." 
+                      class="w-32 sm:w-40 px-2.5 py-1 text-[11px] bg-stone-50 border border-stone-300 rounded-lg focus:ring-1 focus:ring-amber-600 focus:outline-none"
+                    />
+                  </div>
+
+                  <!-- Selected Facility Pill -->
+                  <div id="complaint-selected-facility-pill" class="hidden p-2 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <img id="complaint-selected-facility-img" src="" alt="Fasilitas dipilih" class="w-9 h-9 rounded-lg object-cover border border-amber-200 shrink-0" />
+                      <div class="min-w-0">
+                        <span class="text-[10px] font-bold text-amber-800 uppercase block">Fasilitas Dipilih:</span>
+                        <span id="complaint-selected-facility-name" class="font-bold text-stone-900 truncate block"></span>
+                      </div>
+                    </div>
+                    <button type="button" id="complaint-clear-facility-btn" class="px-2 py-1 text-[10px] font-bold text-amber-900 hover:bg-amber-200 rounded-lg">✕ Ganti</button>
+                  </div>
+
+                  <!-- Grid Foto Fasilitas untuk Diklik -->
+                  <div id="complaint-facility-picker-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-52 overflow-y-auto p-1.5 bg-stone-50 rounded-2xl border border-stone-200">
+                    <!-- Rendered dynamically from store.spaces -->
+                  </div>
+                </div>
+
+                <!-- Kode Pesanan / Produk & Tanggal -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block font-bold text-stone-700 uppercase mb-1.5">Menu / Fasilitas / No. Pesanan</label>
+                    <input 
+                      type="text" 
+                      id="complaint-product" 
+                      placeholder="Klik foto menu/fasilitas di atas atau ketik nama / ORD-1088" 
+                      class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-amber-600 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label class="block font-bold text-stone-700 uppercase mb-1.5">Tanggal Kejadian</label>
+                    <input 
+                      type="date" 
+                      id="complaint-date" 
+                      class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-amber-600 focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <!-- Solusi yang Diharapkan (Ala Shopee) -->
+                <div>
+                  <label class="block font-bold text-stone-700 uppercase mb-1.5">Solusi yang Diajukan *</label>
+                  <select id="complaint-solution" class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl font-semibold text-stone-800">
+                    <option value="Penggantian Produk / Menu Baru">Penggantian Produk / Menu Baru</option>
+                    <option value="Pengembalian Dana (Refund)">Pengembalian Dana (Refund)</option>
+                    <option value="Perbaikan Layanan & Tindak Lanjut Manajemen">Perbaikan Layanan & Tindak Lanjut Manajemen</option>
+                  </select>
+                </div>
+
+                <!-- Alasan / Kronologi Komplain -->
+                <div>
+                  <label class="block font-bold text-stone-700 uppercase mb-1.5">Alasan & Detail Komplain *</label>
+                  <textarea 
+                    id="complaint-detail" 
+                    rows="3" 
+                    required 
+                    placeholder="Contoh: Pesanan kopi tumpah / makanan datang dingin / pelayanan staf terlalu lama..." 
+                    class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-amber-600 focus:outline-none"
+                  ></textarea>
+                </div>
+
+                <!-- Upload Foto Bukti Komplain oleh Pelanggan (Ala Shopee) -->
+                <div class="p-4 rounded-2xl bg-amber-50/60 border border-dashed border-amber-300 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <span class="font-bold text-stone-800 block">📸 Upload Foto Produk / Bukti Komplain</span>
+                      <span class="text-[11px] text-stone-500">Pelanggan dapat memasukkan hingga 4 foto (JPG, PNG, WEBP).</span>
+                    </div>
+                    <span id="complaint-photo-count" class="text-[11px] font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">0 / 4 Foto</span>
+                  </div>
+
+                  <label id="complaint-photo-dropzone" class="flex flex-col items-center justify-center p-4 rounded-xl bg-white border border-stone-200 hover:border-amber-500 cursor-pointer transition text-center">
+                    <input type="file" id="complaint-photo-input" accept="image/*" multiple class="hidden" />
+                    <i data-lucide="camera" class="w-6 h-6 text-amber-700 mb-1"></i>
+                    <span class="font-bold text-stone-700">Klik untuk Tambah Foto Produk / Bukti dari HP atau Komputer</span>
+                    <span class="text-[10px] text-stone-400 mt-0.5">Bisa pilih beberapa foto sekaligus</span>
+                  </label>
+
+                  <!-- Preview Grid Foto Bukti Pelanggan -->
+                  <div id="complaint-photo-preview-grid" class="grid grid-cols-4 gap-2 hidden">
+                    <!-- Dynamic thumbnails -->
+                  </div>
+                </div>
+
+                <button 
+                  type="submit" 
+                  class="w-full py-3.5 px-5 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-lg transition"
+                >
+                  <i data-lucide="shield-alert" class="w-4 h-4"></i>
+                  <span>Ajukan Komplain & Kirim ke WhatsApp Admin</span>
+                </button>
+              </form>
+
+              <!-- Ticket Confirmation Box -->
+              <div id="complaint-ticket-box" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-1">
+                <div class="font-bold">✓ Tiket Komplain Berhasil Diajukan</div>
+                <p>Nomor Tiket: <strong id="complaint-ticket-id" class="font-mono"></strong> — Laporan dan foto bukti Anda tercatat di bawah dan siap ditindaklanjuti via WhatsApp.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Riwayat & Status Tiket Komplain Pelanggan (Ala Shopee) -->
+      <div id="complaint-history-section" class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-100 pb-3">
+          <div>
+            <span class="badge-gold">Pusat Resolusi Pelanggan</span>
+            <h3 class="font-serif font-bold text-xl text-stone-900 mt-1">Daftar Komplain & Bukti Foto Terkirim</h3>
+            <p class="text-xs text-stone-500">Pantau status komplain Anda (produk, pelayanan, fasilitas, pembayaran) beserta foto bukti yang telah dilampirkan.</p>
+          </div>
+          <span id="complaint-history-badge" class="text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl self-start sm:self-auto">
+            0 Tiket Komplain
+          </span>
+        </div>
+
+        <div id="complaint-history-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+
+    </section>
+
   </main>
 
   <!-- ========================================================
@@ -1315,10 +2041,12 @@ body {
         </div>
         <div class="flex flex-wrap items-center gap-4">
           <a href="./index.html" class="hover:text-stone-300">Halaman Utama</a>
+          <a href="./tentang.html" class="hover:text-gold font-semibold">Tentang (tentang.html)</a>
           <a href="./menu.html" class="hover:text-gold font-semibold">Katalog Menu (menu.html)</a>
           <a href="./reservasi.html" class="hover:text-gold font-semibold">Reservasi Online (reservasi.html)</a>
-          <a href="./upload-foto.html" target="_blank" class="hover:text-gold font-semibold text-emerald-400">Studio Foto (upload-foto.html)</a>
-          <a href="./admin.html" class="hover:text-amber-400 font-bold">Portal Admin (admin.html)</a>
+          <a href="./kontak.html" class="hover:text-gold font-semibold">Kontak (kontak.html)</a>
+          <a href="./upload-foto.html" target="_blank" class="hover:text-gold font-semibold text-emerald-400 admin-only-link hidden">Studio Foto (upload-foto.html)</a>
+          <a href="./admin.html" class="hover:text-amber-400 font-bold admin-only-link hidden">Portal Admin (admin.html)</a>
         </div>
       </div>
     </div>
@@ -1604,61 +2332,6 @@ body {
   </div>
 
   <!-- ========================================================
-       MODAL: USER LOGIN / REGISTER
-       ======================================================== -->
-  <div id="auth-modal" class="modal-overlay fixed inset-0 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
-      <button type="button" id="close-auth-modal" class="absolute top-4 right-4 text-stone-400 hover:text-stone-600">
-        ✕
-      </button>
-
-      <div class="text-center mb-6">
-        <span class="badge-gold">Akun Tamu Botania</span>
-        <h3 class="font-serif text-2xl font-bold text-stone-900 mt-2">Masuk atau Daftar</h3>
-        <p class="text-xs text-stone-500 mt-1">Simpan riwayat reservasi dan nikmati kemudahan memesan.</p>
-      </div>
-
-      <form id="auth-login-form" class="space-y-4 text-xs">
-        <div>
-          <label class="block font-bold text-stone-700 uppercase mb-1">Nama Lengkap:</label>
-          <input 
-            type="text" 
-            id="auth-name" 
-            placeholder="Contoh: Dion Prasetya" 
-            required 
-            class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-botania focus:outline-none"
-          />
-        </div>
-
-        <div>
-          <label class="block font-bold text-stone-700 uppercase mb-1">No. WhatsApp Aktif:</label>
-          <input 
-            type="tel" 
-            id="auth-phone" 
-            placeholder="08xxxxxxxx" 
-            required 
-            class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-botania focus:outline-none"
-          />
-        </div>
-
-        <div>
-          <label class="block font-bold text-stone-700 uppercase mb-1">Email (opsional):</label>
-          <input 
-            type="email" 
-            id="auth-email" 
-            placeholder="nama@email.com" 
-            class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-botania focus:outline-none"
-          />
-        </div>
-
-        <button type="submit" class="w-full btn-primary py-3 text-xs font-bold mt-2">
-          Masuk ke Akun Saya
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- ========================================================
        TOAST CONTAINER
        ======================================================== -->
   <div id="toast-container" class="fixed bottom-6 left-6 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
@@ -1687,7 +2360,7 @@ body {
     };
 
     // Tutup modal ketika klik di luar area kartu (overlay) atau tekan Escape
-    ['qris-modal', 'item-detail-modal', 'reservation-voucher-modal', 'order-receipt-modal', 'admin-edit-schedule-modal', 'auth-modal'].forEach(function(id) {
+    ['qris-modal', 'item-detail-modal', 'reservation-voucher-modal', 'order-receipt-modal', 'admin-edit-schedule-modal'].forEach(function(id) {
       const el = document.getElementById(id);
       if (el) {
         el.addEventListener('click', function(e) {
@@ -1697,7 +2370,7 @@ body {
     });
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') {
-        ['qris-modal', 'item-detail-modal', 'reservation-voucher-modal', 'order-receipt-modal', 'admin-edit-schedule-modal', 'auth-modal'].forEach(function(id) {
+        ['qris-modal', 'item-detail-modal', 'reservation-voucher-modal', 'order-receipt-modal', 'admin-edit-schedule-modal'].forEach(function(id) {
           const el = document.getElementById(id);
           if (el) el.classList.add('hidden');
         });
@@ -1756,13 +2429,48 @@ body {
   };
 
   const CATEGORIES = [
-    { id: "all", name: "Semua Menu" },
-    { id: "signature-coffee", name: "Signature Coffee" },
-    { id: "tea-noncoffee", name: "Tea & Non-Coffee" },
-    { id: "pastry-snack", name: "Pastry & Snack" },
-    { id: "main-course", name: "Main Course" },
-    { id: "dessert", name: "Dessert" },
-    { id: "bundles", name: "Paket & Daily Specials" }
+    {
+      id: "all",
+      name: "Semua Menu",
+      subtitle: "Semua hidangan & minuman pilihan",
+      image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=400&auto=format&fit=crop"
+    },
+    {
+      id: "signature-coffee",
+      name: "Signature Coffee",
+      subtitle: "Kopi espresso & cold brew artisan",
+      image: "https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=400&auto=format&fit=crop"
+    },
+    {
+      id: "tea-noncoffee",
+      name: "Tea & Non-Coffee",
+      subtitle: "Teh botanikal, matcha & sparkling",
+      image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?q=80&w=400&auto=format&fit=crop"
+    },
+    {
+      id: "pastry-snack",
+      name: "Pastry & Snack",
+      subtitle: "Croissant mentega & camilan hangat",
+      image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=400&auto=format&fit=crop"
+    },
+    {
+      id: "main-course",
+      name: "Main Course",
+      subtitle: "Hidangan utama Western & Nusantara",
+      image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?q=80&w=400&auto=format&fit=crop"
+    },
+    {
+      id: "dessert",
+      name: "Dessert",
+      subtitle: "Cheesecake, lava cake & pavlova",
+      image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=400&auto=format&fit=crop"
+    },
+    {
+      id: "bundles",
+      name: "Paket & Specials",
+      subtitle: "Paket sarapan & afternoon high tea",
+      image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=400&auto=format&fit=crop"
+    }
   ];
 
   const MENU_ITEMS = [
@@ -2359,6 +3067,37 @@ body {
     }
   ];
 
+  const INITIAL_GALLERY = [
+    {
+      id: "gal-01",
+      title: "Cahaya Pagi di The Glass House",
+      category: "Suasana & Interior",
+      image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=900&auto=format&fit=crop",
+      createdAt: "2026-11-20"
+    },
+    {
+      id: "gal-02",
+      title: "Botania Botanical Latte & Croissant",
+      category: "Kuliner & Kopi",
+      image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=900&auto=format&fit=crop",
+      createdAt: "2026-11-20"
+    },
+    {
+      id: "gal-03",
+      title: "Makan Malam Romantis di Glass House",
+      category: "Event & Momen",
+      image: "./assets/pasangan-dinner.jpg",
+      createdAt: "2026-12-16"
+    },
+    {
+      id: "gal-04",
+      title: "Indoor Botanical Courtyard",
+      category: "Ruang & Fasilitas",
+      image: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=900&auto=format&fit=crop",
+      createdAt: "2026-11-20"
+    }
+  ];
+
   // ====================================================
   // 2. STORE & STATE MANAGEMENT
   // ====================================================
@@ -2372,6 +3111,7 @@ body {
         MENU: 'botania_menu',
         SPACES: 'botania_spaces',
         PROMOS: 'botania_promos',
+        GALLERY: 'botania_gallery',
         HERO: 'botania_hero_image',
         MEDIA: 'botania_media_library',
         CURRENCY: 'botania_currency',
@@ -2392,7 +3132,11 @@ body {
         const savedPromos = localStorage.getItem(this.STORAGE_KEYS.PROMOS);
         this.promos = savedPromos ? JSON.parse(savedPromos) : [...PROMOS_EVENTS];
 
-        this.heroImage = localStorage.getItem(this.STORAGE_KEYS.HERO) || "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1920&auto=format&fit=crop";
+        const savedGallery = localStorage.getItem(this.STORAGE_KEYS.GALLERY);
+        this.gallery = savedGallery ? JSON.parse(savedGallery) : [...INITIAL_GALLERY];
+
+        const savedHero = localStorage.getItem(this.STORAGE_KEYS.HERO);
+        this.heroImage = savedHero !== null ? savedHero : "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1920&auto=format&fit=crop";
 
         const savedRes = localStorage.getItem(this.STORAGE_KEYS.RESERVATIONS);
         this.reservations = savedRes ? JSON.parse(savedRes) : [...INITIAL_RESERVATIONS];
@@ -2417,6 +3161,7 @@ body {
         this.menu = [...MENU_ITEMS];
         this.spaces = [...SPACES_FACILITIES];
         this.promos = [...PROMOS_EVENTS];
+        this.gallery = [...INITIAL_GALLERY];
         this.heroImage = "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1920&auto=format&fit=crop";
         this.reservations = [...INITIAL_RESERVATIONS];
         this.orders = [...INITIAL_ORDERS];
@@ -2751,6 +3496,7 @@ body {
   // ====================================================
   let activeCategory = 'all';
   let searchQuery = '';
+  let showAllMenuItems = false;
 
   function renderCategoryTabs() {
     const container = document.getElementById('menu-category-tabs');
@@ -2758,17 +3504,29 @@ body {
 
     container.innerHTML = CATEGORIES.map(cat => {
       const isActive = cat.id === activeCategory;
+      const count = cat.id === 'all'
+        ? store.menu.length
+        : store.menu.filter(m => m.category === cat.id).length;
       return `
         <button 
           type="button"
-          class="category-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap flex items-center gap-2 ${
+          class="category-tab-btn p-2 rounded-2xl text-left transition-all duration-200 flex items-center gap-2.5 border ${
             isActive 
-              ? 'bg-botania text-white shadow-md shadow-emerald-950/20' 
-              : 'bg-white text-stone-700 hover:bg-stone-100 border border-stone-200'
+              ? 'bg-botania text-white border-botania shadow-md shadow-emerald-950/20' 
+              : 'bg-white text-stone-700 hover:bg-stone-50 border-stone-200 hover:border-botania/40'
           }"
           data-category="${cat.id}"
         >
-          <span>${cat.name}</span>
+          <img 
+            src="${cat.image}" 
+            alt="${cat.name}" 
+            class="w-10 h-10 rounded-xl object-cover shrink-0 border ${isActive ? 'border-gold/60' : 'border-stone-200'}"
+            loading="lazy"
+          />
+          <div class="min-w-0">
+            <div class="text-xs font-bold leading-tight truncate">${cat.name}</div>
+            <div class="text-[10px] ${isActive ? 'text-gold-light' : 'text-stone-400'} mt-0.5">${count} Menu</div>
+          </div>
         </button>
       `;
     }).join('');
@@ -2776,6 +3534,7 @@ body {
     container.querySelectorAll('.category-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         activeCategory = btn.dataset.category;
+        showAllMenuItems = false;
         renderCategoryTabs();
         renderMenuItems();
       });
@@ -2784,6 +3543,7 @@ body {
 
   function renderMenuItems() {
     const container = document.getElementById('menu-items-grid');
+    const showMoreContainer = document.getElementById('menu-show-more-container');
     if (!container) return;
 
     let items = store.menu;
@@ -2802,6 +3562,7 @@ body {
     }
 
     if (items.length === 0) {
+      if (showMoreContainer) showMoreContainer.innerHTML = '';
       container.innerHTML = `
         <div class="col-span-full py-16 text-center">
           <div class="w-16 h-16 mx-auto mb-4 bg-stone-100 rounded-full flex items-center justify-center text-stone-400">
@@ -2819,6 +3580,7 @@ body {
         resetBtn.addEventListener('click', () => {
           activeCategory = 'all';
           searchQuery = '';
+          showAllMenuItems = false;
           const searchInput = document.getElementById('menu-search-input');
           if (searchInput) searchInput.value = '';
           renderCategoryTabs();
@@ -2829,20 +3591,29 @@ body {
       return;
     }
 
-    container.innerHTML = items.map(item => {
+    const visibleItems = showAllMenuItems ? items : items.slice(0, 3);
+
+    container.innerHTML = visibleItems.map(item => {
       const priceDisplay = store.formatPrice(item.idrPrice, item.usdPrice);
       const isAvailable = item.isAvailable !== false;
 
       return `
         <div class="bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col card-hover group">
           <div class="relative h-48 w-full overflow-hidden bg-stone-100 cursor-pointer" onclick="window.botaniaOpenDetail('${item.id}')">
-            <img 
-              src="${item.image}" 
-              alt="${item.name}" 
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${!isAvailable ? 'grayscale opacity-60' : ''}"
-              loading="lazy"
-              onerror="this.src='https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=800&auto=format&fit=crop'"
-            />
+            ${item.image ? `
+              <img 
+                src="${item.image}" 
+                alt="${item.name}" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${!isAvailable ? 'grayscale opacity-60' : ''}"
+                loading="lazy"
+                onerror="this.src='https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=800&auto=format&fit=crop'"
+              />
+            ` : `
+              <div class="w-full h-full flex flex-col items-center justify-center bg-stone-100 text-stone-400 text-xs gap-1.5">
+                <i data-lucide="image-off" class="w-8 h-8 text-stone-300"></i>
+                <span>Foto belum tersedia</span>
+              </div>
+            `}
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
               <span class="text-white text-xs font-medium flex items-center gap-1.5">
                 <i data-lucide="eye" class="w-3.5 h-3.5"></i> Klik untuk komposisi
@@ -2899,6 +3670,31 @@ body {
       `;
     }).join('');
 
+    if (showMoreContainer) {
+      if (items.length > 3) {
+        const remaining = items.length - 3;
+        showMoreContainer.innerHTML = showAllMenuItems
+          ? `<button type="button" id="menu-toggle-show-more-btn" class="btn-outline text-xs py-2.5 px-6 font-bold">
+              <i data-lucide="chevron-up" class="w-4 h-4"></i>
+              <span>Tampilkan Lebih Sedikit (3 Menu)</span>
+            </button>`
+          : `<button type="button" id="menu-toggle-show-more-btn" class="btn-primary text-xs py-3 px-7 font-bold">
+              <span>Show More (${remaining} Menu Lainnya)</span>
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </button>`;
+
+        const toggleBtn = document.getElementById('menu-toggle-show-more-btn');
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            showAllMenuItems = !showAllMenuItems;
+            renderMenuItems();
+          });
+        }
+      } else {
+        showMoreContainer.innerHTML = '';
+      }
+    }
+
     if (window.lucide) window.lucide.createIcons();
   }
 
@@ -2907,6 +3703,7 @@ body {
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
         searchQuery = e.target.value;
+        showAllMenuItems = false;
         renderMenuItems();
       });
     }
@@ -4161,41 +4958,71 @@ body {
         </div>
       `;
     } else if (activeAdminTab === 'media') {
+      const spacesList = store.spaces || [...SPACES_FACILITIES];
+      const promosList = store.promos || [...PROMOS_EVENTS];
+      const galleryList = Array.isArray(store.gallery) ? store.gallery : [...INITIAL_GALLERY];
+
+      const allPhotos = [
+        ...galleryList.map(g => ({ type: 'gallery', id: g.id, name: g.title, sub: g.category || 'Galeri Website', image: g.image })),
+        ...store.menu.map(m => ({ type: 'menu', id: m.id, name: m.name, sub: `Menu • ${m.category}`, image: m.image })),
+        ...spacesList.map(s => ({ type: 'facility', id: s.id, name: s.name, sub: 'Fasilitas & Ruangan', image: s.image })),
+        ...promosList.map(p => ({ type: 'promo', id: p.id, name: p.title, sub: 'Promo & Event', image: p.image })),
+        { type: 'hero', id: 'main', name: 'Wallpaper Utama Beranda (Hero)', sub: 'Halaman Utama', image: store.heroImage || '' }
+      ];
+
       container.innerHTML = `
         <div class="space-y-6">
+          <!-- Top Header -->
           <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <span class="badge-gold">Studio Foto & Media Terintegrasi</span>
-              <h2 class="font-serif text-xl font-bold text-stone-900 mt-1">Kelola, Edit & Upload Foto Website</h2>
-              <p class="text-xs text-stone-500 mt-0.5">Unggah foto baru untuk menu makanan, fasilitas ruangan glass house, banner promo, atau wallpaper.</p>
+              <span class="badge-gold">Manajemen Foto Mode Admin</span>
+              <h2 class="font-serif text-xl font-bold text-stone-900 mt-1">Tambah, Edit & Hapus Foto Website</h2>
+              <p class="text-xs text-stone-500 mt-0.5">Kelola seluruh foto di website secara langsung: tambah foto baru ke galeri, edit tampilan/filter, atau hapus foto.</p>
             </div>
-            <a 
-              href="./upload-foto.html" 
-              target="_blank" 
-              class="btn-primary py-2.5 px-5 text-xs font-semibold flex items-center gap-2"
-            >
-              <i data-lucide="external-link" class="w-4 h-4"></i>
-              Buka Halaman Studio Foto Lengkap
-            </a>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="admin-media-reset-all-btn" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-red-50 hover:text-red-700 text-stone-600 text-xs font-semibold border border-stone-200 transition flex items-center gap-1.5">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                Reset Foto Awal
+              </button>
+              <a 
+                href="./upload-foto.html" 
+                target="_blank" 
+                class="btn-primary py-2 px-4 text-xs font-semibold flex items-center gap-1.5"
+              >
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                Studio Foto Lengkap
+              </a>
+            </div>
           </div>
 
-          <!-- Quick Replace Box inside Admin Dashboard -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Quick Upload Form -->
-            <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-4 text-xs">
-              <h3 class="font-serif font-bold text-base text-stone-900">Upload & Ganti Cepat Foto Item</h3>
-              
-              <div>
-                <label class="block font-bold text-stone-700 uppercase mb-1">Pilih Target yang Ingin Diganti:</label>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- LEFT: TAMBAH / EDIT FOTO PANEL (5 COLS) -->
+            <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-4 text-xs">
+              <!-- Mode Toggle: Tambah vs Edit -->
+              <div class="grid grid-cols-2 gap-1.5 p-1 bg-stone-100 rounded-xl font-bold">
+                <button type="button" id="admin-media-mode-add" class="py-2 px-3 rounded-lg text-stone-600 hover:text-stone-900 transition">
+                  + Tambah Foto Baru
+                </button>
+                <button type="button" id="admin-media-mode-edit" class="py-2 px-3 rounded-lg bg-botania text-white shadow-sm transition">
+                  ✏️ Edit / Ganti Foto
+                </button>
+              </div>
+
+              <!-- Target Selector (only shown in Edit mode) -->
+              <div id="admin-media-edit-target-wrap">
+                <label class="block font-bold text-stone-700 uppercase mb-1">Pilih Foto Website yang Diedit:</label>
                 <select id="admin-quick-target-select" class="w-full px-3 py-2 bg-stone-50 border border-stone-300 rounded-xl font-semibold">
+                  <optgroup label="Galeri Foto Website">
+                    ${galleryList.map(g => `<option value="gallery:${g.id}">🖼️ ${g.title}</option>`).join('')}
+                  </optgroup>
                   <optgroup label="Menu Makanan & Minuman">
                     ${store.menu.map(m => `<option value="menu:${m.id}">🍽 ${m.name}</option>`).join('')}
                   </optgroup>
                   <optgroup label="Fasilitas & Ruangan">
-                    ${(store.spaces || SPACES_FACILITIES).map(s => `<option value="facility:${s.id}">🏛 ${s.name}</option>`).join('')}
+                    ${spacesList.map(s => `<option value="facility:${s.id}">🏛 ${s.name}</option>`).join('')}
                   </optgroup>
                   <optgroup label="Promo & Event">
-                    ${(store.promos || PROMOS_EVENTS).map(p => `<option value="promo:${p.id}">🎉 ${p.title}</option>`).join('')}
+                    ${promosList.map(p => `<option value="promo:${p.id}">🎉 ${p.title}</option>`).join('')}
                   </optgroup>
                   <optgroup label="Halaman Utama">
                     <option value="hero:main">🌟 Wallpaper Utama Beranda (Hero)</option>
@@ -4203,8 +5030,26 @@ body {
                 </select>
               </div>
 
+              <!-- Title & Category Inputs (shown for Add mode or Gallery Edit) -->
+              <div id="admin-media-meta-wrap" class="space-y-2.5 hidden">
+                <div>
+                  <label class="block font-bold text-stone-700 uppercase mb-1">Judul / Keterangan Foto *</label>
+                  <input type="text" id="admin-media-title-input" placeholder="Contoh: Sudut Sore Glass House" class="w-full px-3 py-2 bg-stone-50 border border-stone-300 rounded-xl" />
+                </div>
+                <div>
+                  <label class="block font-bold text-stone-700 uppercase mb-1">Kategori Galeri:</label>
+                  <select id="admin-media-cat-input" class="w-full px-3 py-2 bg-stone-50 border border-stone-300 rounded-xl font-semibold">
+                    <option value="Suasana & Interior">Suasana & Interior</option>
+                    <option value="Kuliner & Kopi">Kuliner & Kopi</option>
+                    <option value="Event & Momen">Event & Momen</option>
+                    <option value="Ruang & Fasilitas">Ruang & Fasilitas</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- File Upload & URL -->
               <div>
-                <label class="block font-bold text-stone-700 uppercase mb-1">Pilih File Foto Baru dari Komputer / HP:</label>
+                <label class="block font-bold text-stone-700 uppercase mb-1">Upload File Foto (Komputer / HP):</label>
                 <input type="file" id="admin-quick-file-input" accept="image/*" class="w-full px-3 py-2 bg-stone-50 border border-stone-300 rounded-xl" />
               </div>
 
@@ -4213,80 +5058,393 @@ body {
                 <input type="url" id="admin-quick-url-input" placeholder="https://..." class="w-full px-3 py-2 bg-stone-50 border border-stone-300 rounded-xl" />
               </div>
 
-              <div id="admin-quick-preview-box" class="p-3 bg-stone-50 rounded-xl border border-stone-200 flex items-center gap-3">
-                <img id="admin-quick-preview-img" src="${store.menu[0]?.image || ''}" class="w-14 h-14 rounded-lg object-cover bg-stone-200 border" />
-                <div>
-                  <div class="font-bold text-stone-800" id="admin-quick-preview-name">${store.menu[0]?.name || ''}</div>
-                  <div class="text-[11px] text-stone-400">Pratinjau foto yang akan diganti</div>
+              <!-- Built-in Mini Canvas Editor -->
+              <div class="p-3 bg-stone-50 rounded-2xl border border-stone-200 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-stone-700 uppercase text-[10px]">Pratinjau & Editor Foto</span>
+                  <span id="admin-quick-preview-name" class="text-[11px] font-semibold text-botania truncate max-w-[180px]">-</span>
+                </div>
+                <div class="w-full h-44 rounded-xl bg-stone-200 overflow-hidden flex items-center justify-center relative border border-stone-300">
+                  <canvas id="admin-media-canvas" class="max-w-full max-h-full object-contain"></canvas>
+                  <div id="admin-media-canvas-empty" class="hidden text-stone-400 text-[11px] flex flex-col items-center gap-1">
+                    <i data-lucide="image-off" class="w-6 h-6"></i>
+                    <span>Belum ada foto</span>
+                  </div>
+                </div>
+
+                <!-- Quick Transform & Filter Controls -->
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <div class="flex items-center gap-1">
+                    <button type="button" id="admin-ed-rot-l" class="p-1.5 bg-white border border-stone-200 rounded-lg hover:bg-stone-100" title="Putar Kiri 90°">↺</button>
+                    <button type="button" id="admin-ed-rot-r" class="p-1.5 bg-white border border-stone-200 rounded-lg hover:bg-stone-100" title="Putar Kanan 90°">↻</button>
+                    <button type="button" id="admin-ed-flip" class="p-1.5 bg-white border border-stone-200 rounded-lg hover:bg-stone-100" title="Balik Horizontal">⇄</button>
+                    <button type="button" id="admin-ed-reset" class="px-2 py-1 bg-white border border-stone-200 rounded-lg hover:bg-stone-100 text-[10px] font-semibold">Reset</button>
+                  </div>
+                  <select id="admin-ed-filter" class="px-2 py-1 bg-white border border-stone-200 rounded-lg text-[11px] font-semibold">
+                    <option value="normal">Filter: Normal</option>
+                    <option value="warm">Warm Botanical</option>
+                    <option value="glow">Glass House Glow</option>
+                    <option value="vintage">Back to 90's</option>
+                  </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 text-[10px]">
+                  <label class="block">
+                    <span class="font-semibold text-stone-600">Kecerahan (<span id="admin-ed-bright-val">100%</span>)</span>
+                    <input type="range" id="admin-ed-bright" min="60" max="140" value="100" class="w-full accent-emerald-800" />
+                  </label>
+                  <label class="block">
+                    <span class="font-semibold text-stone-600">Kontras (<span id="admin-ed-contrast-val">100%</span>)</span>
+                    <input type="range" id="admin-ed-contrast" min="60" max="140" value="100" class="w-full accent-emerald-800" />
+                  </label>
                 </div>
               </div>
 
-              <button type="button" id="admin-quick-save-btn" class="w-full btn-gold py-2.5 text-xs font-bold flex items-center justify-center gap-2">
-                <i data-lucide="check" class="w-4 h-4"></i>
-                Simpan & Pasang Foto Sekarang
-              </button>
+              <!-- Action Buttons: Save / Delete -->
+              <div class="flex gap-2">
+                <button type="button" id="admin-quick-save-btn" class="flex-1 btn-gold py-2.5 text-xs font-bold flex items-center justify-center gap-1.5">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                  <span id="admin-quick-save-label">Simpan Perubahan Foto</span>
+                </button>
+                <button type="button" id="admin-quick-delete-btn" class="px-3.5 py-2.5 rounded-full bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 text-xs font-bold transition flex items-center gap-1" title="Hapus foto ini dari website">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  <span>Hapus</span>
+                </button>
+              </div>
             </div>
 
-            <!-- Library / Recent Media List -->
-            <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-4 text-xs">
-              <div class="flex justify-between items-center">
-                <h3 class="font-serif font-bold text-base text-stone-900">Foto Menu & Fasilitas Aktif</h3>
-                <span class="text-stone-400 font-medium">Klik untuk ganti foto</span>
+            <!-- RIGHT: ALL WEBSITE PHOTOS GRID WITH FILTER + EDIT / DELETE (7 COLS) -->
+            <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-4 text-xs">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-100 pb-3">
+                <div>
+                  <h3 class="font-serif font-bold text-base text-stone-900">Semua Foto Aktif di Website (${allPhotos.length})</h3>
+                  <p class="text-[11px] text-stone-400">Pilih foto untuk langsung diedit atau dihapus dari tampilan web.</p>
+                </div>
               </div>
-              <div class="grid grid-cols-3 gap-2.5 max-h-96 overflow-y-auto p-1">
-                ${store.menu.slice(0, 9).map(m => `
-                  <div class="rounded-xl overflow-hidden border border-stone-200 relative group cursor-pointer" onclick="window.adminSelectTargetPhoto('menu', '${m.id}')">
-                    <img src="${m.image}" alt="${m.name}" class="w-full h-20 object-cover" />
-                    <div class="p-1 bg-white text-[10px] font-bold truncate text-stone-800">${m.name}</div>
-                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-[10px] font-bold">
-                      Ganti Foto
+
+              <!-- Category Filter Pills -->
+              <div class="flex flex-wrap gap-1.5" id="admin-media-filter-bar">
+                <button type="button" class="admin-media-filter-btn px-3 py-1 rounded-full bg-botania text-white font-bold text-[11px]" data-filter="all">Semua (${allPhotos.length})</button>
+                <button type="button" class="admin-media-filter-btn px-3 py-1 rounded-full bg-stone-100 text-stone-700 font-semibold text-[11px]" data-filter="gallery">Galeri (${galleryList.length})</button>
+                <button type="button" class="admin-media-filter-btn px-3 py-1 rounded-full bg-stone-100 text-stone-700 font-semibold text-[11px]" data-filter="menu">Menu (${store.menu.length})</button>
+                <button type="button" class="admin-media-filter-btn px-3 py-1 rounded-full bg-stone-100 text-stone-700 font-semibold text-[11px]" data-filter="facility">Fasilitas (${spacesList.length})</button>
+                <button type="button" class="admin-media-filter-btn px-3 py-1 rounded-full bg-stone-100 text-stone-700 font-semibold text-[11px]" data-filter="promo">Promo (${promosList.length})</button>
+                <button type="button" class="admin-media-filter-btn px-3 py-1 rounded-full bg-stone-100 text-stone-700 font-semibold text-[11px]" data-filter="hero">Hero (1)</button>
+              </div>
+
+              <!-- Photos Grid -->
+              <div id="admin-all-photos-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[540px] overflow-y-auto p-1">
+                ${allPhotos.map(p => `
+                  <div class="admin-photo-card rounded-2xl overflow-hidden border border-stone-200 bg-stone-50 flex flex-col justify-between group" data-type="${p.type}">
+                    <div class="relative h-28 bg-stone-200 overflow-hidden">
+                      ${p.image ? `
+                        <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" loading="lazy" />
+                      ` : `
+                        <div class="w-full h-full flex flex-col items-center justify-center text-stone-400 text-[10px]">
+                          <span>Foto Dihapus</span>
+                        </div>
+                      `}
+                      <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-black/60 text-white text-[9px] font-semibold">
+                        ${p.type.toUpperCase()}
+                      </span>
+                    </div>
+                    <div class="p-2.5 space-y-2 bg-white">
+                      <div>
+                        <div class="font-bold text-stone-900 truncate text-[11px]" title="${p.name}">${p.name}</div>
+                        <div class="text-[10px] text-stone-400 truncate">${p.sub}</div>
+                      </div>
+                      <div class="flex gap-1.5">
+                        <button 
+                          type="button" 
+                          class="flex-1 py-1.5 px-2 rounded-lg bg-emerald-50 hover:bg-botania text-botania hover:text-white font-bold text-[10px] transition"
+                          onclick="window.adminSelectTargetPhoto('${p.type}', '${p.id}')"
+                        >
+                          ✏️ Edit
+                        </button>
+                        <button 
+                          type="button" 
+                          class="py-1.5 px-2 rounded-lg bg-red-50 hover:bg-red-600 text-red-700 hover:text-white font-bold text-[10px] transition"
+                          onclick="window.adminDeleteWebsitePhoto('${p.type}', '${p.id}')"
+                        >
+                          🗑️ Hapus
+                        </button>
+                      </div>
                     </div>
                   </div>
                 `).join('')}
               </div>
-              <a href="./upload-foto.html" target="_blank" class="block text-center text-emerald-800 font-bold hover:underline pt-2">
-                Buka Editor & Pengunggah Foto Lengkap (Rotasi, Zoom, Filter) →
-              </a>
             </div>
           </div>
         </div>
       `;
 
-      // Quick Upload handlers
+      // Media Studio Logic inside Admin Dashboard
+      let mediaMode = 'edit'; // 'add' or 'edit'
+      let quickDataUrl = '';
+      let originalLoadedSrc = '';
+      let edImg = new Image();
+      let edRot = 0;
+      let edFlip = 1;
+      let edBright = 100;
+      let edContrast = 100;
+      let edSaturate = 100;
+      let edTouched = false;
+
+      const modeAddBtn = document.getElementById('admin-media-mode-add');
+      const modeEditBtn = document.getElementById('admin-media-mode-edit');
+      const editTargetWrap = document.getElementById('admin-media-edit-target-wrap');
+      const metaWrap = document.getElementById('admin-media-meta-wrap');
+      const titleInp = document.getElementById('admin-media-title-input');
+      const catInp = document.getElementById('admin-media-cat-input');
+
       const targetSel = document.getElementById('admin-quick-target-select');
       const fileInp = document.getElementById('admin-quick-file-input');
       const urlInp = document.getElementById('admin-quick-url-input');
-      const prevImg = document.getElementById('admin-quick-preview-img');
       const prevName = document.getElementById('admin-quick-preview-name');
       const saveBtn = document.getElementById('admin-quick-save-btn');
+      const saveLabel = document.getElementById('admin-quick-save-label');
+      const delBtn = document.getElementById('admin-quick-delete-btn');
 
-      let quickDataUrl = '';
+      const edCanvas = document.getElementById('admin-media-canvas');
+      const edCtx = edCanvas ? edCanvas.getContext('2d') : null;
+      const edEmpty = document.getElementById('admin-media-canvas-empty');
+      const edBrightInp = document.getElementById('admin-ed-bright');
+      const edContrastInp = document.getElementById('admin-ed-contrast');
+      const edFilterSel = document.getElementById('admin-ed-filter');
+
+      function renderAdminCanvas() {
+        if (!edCanvas || !edCtx) return;
+        if (!edImg.src) {
+          edCanvas.classList.add('hidden');
+          if (edEmpty) edEmpty.classList.remove('hidden');
+          return;
+        }
+        edCanvas.classList.remove('hidden');
+        if (edEmpty) edEmpty.classList.add('hidden');
+
+        const isSide = edRot === 90 || edRot === 270;
+        const w = isSide ? edImg.naturalHeight : edImg.naturalWidth;
+        const h = isSide ? edImg.naturalWidth : edImg.naturalHeight;
+        const maxD = 1000;
+        const ratio = Math.max(w, h) > maxD ? maxD / Math.max(w, h) : 1;
+
+        edCanvas.width = Math.max(1, Math.round(w * ratio));
+        edCanvas.height = Math.max(1, Math.round(h * ratio));
+
+        edCtx.save();
+        edCtx.clearRect(0, 0, edCanvas.width, edCanvas.height);
+        edCtx.filter = `brightness(${edBright}%) contrast(${edContrast}%) saturate(${edSaturate}%)`;
+        edCtx.translate(edCanvas.width / 2, edCanvas.height / 2);
+        edCtx.rotate((edRot * Math.PI) / 180);
+        edCtx.scale(edFlip, 1);
+        const dw = edImg.naturalWidth * ratio;
+        const dh = edImg.naturalHeight * ratio;
+        edCtx.drawImage(edImg, -dw / 2, -dh / 2, dw, dh);
+        edCtx.restore();
+
+        if (edTouched) {
+          try {
+            quickDataUrl = edCanvas.toDataURL('image/jpeg', 0.9);
+          } catch (err) {
+            // CORS fallback: keep original URL if tainted
+          }
+        }
+      }
+
+      function loadIntoAdminEditor(src, keepSrcAsQuick = true) {
+        edRot = 0; edFlip = 1; edBright = 100; edContrast = 100; edSaturate = 100; edTouched = false;
+        if (edBrightInp) { edBrightInp.value = 100; document.getElementById('admin-ed-bright-val').textContent = '100%'; }
+        if (edContrastInp) { edContrastInp.value = 100; document.getElementById('admin-ed-contrast-val').textContent = '100%'; }
+        if (edFilterSel) edFilterSel.value = 'normal';
+
+        if (!src) {
+          edImg = new Image();
+          quickDataUrl = '';
+          if (keepSrcAsQuick) originalLoadedSrc = '';
+          renderAdminCanvas();
+          return;
+        }
+        if (keepSrcAsQuick) {
+          quickDataUrl = src;
+          originalLoadedSrc = src;
+        }
+
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          edImg = img;
+          renderAdminCanvas();
+        };
+        img.onerror = () => {
+          // Retry without crossOrigin if external host rejects CORS
+          const fallbackImg = new Image();
+          fallbackImg.onload = () => {
+            edImg = fallbackImg;
+            renderAdminCanvas();
+          };
+          fallbackImg.src = src;
+        };
+        img.src = src;
+      }
+
+      function setMediaMode(mode) {
+        mediaMode = mode;
+        if (mode === 'add') {
+          modeAddBtn.className = 'py-2 px-3 rounded-lg bg-botania text-white shadow-sm transition';
+          modeEditBtn.className = 'py-2 px-3 rounded-lg text-stone-600 hover:text-stone-900 transition';
+          editTargetWrap.classList.add('hidden');
+          metaWrap.classList.remove('hidden');
+          delBtn.classList.add('hidden');
+          saveLabel.textContent = 'Tambah Foto ke Website';
+          prevName.textContent = 'Foto Galeri Baru';
+          if (titleInp) titleInp.value = '';
+          if (fileInp) fileInp.value = '';
+          if (urlInp) urlInp.value = '';
+          loadIntoAdminEditor('', true);
+        } else {
+          modeEditBtn.className = 'py-2 px-3 rounded-lg bg-botania text-white shadow-sm transition';
+          modeAddBtn.className = 'py-2 px-3 rounded-lg text-stone-600 hover:text-stone-900 transition';
+          editTargetWrap.classList.remove('hidden');
+          delBtn.classList.remove('hidden');
+          saveLabel.textContent = 'Simpan Perubahan Foto';
+          if (targetSel) targetSel.dispatchEvent(new Event('change'));
+        }
+      }
+
+      if (modeAddBtn) modeAddBtn.onclick = () => setMediaMode('add');
+      if (modeEditBtn) modeEditBtn.onclick = () => setMediaMode('edit');
+
+      function refreshWebViews() {
+        const heroBg = document.getElementById('hero-main-bg');
+        if (heroBg) {
+          if (store.heroImage) {
+            heroBg.src = store.heroImage;
+            heroBg.classList.remove('hidden');
+          } else {
+            heroBg.classList.add('hidden');
+          }
+        }
+        renderAdminContent();
+        renderMenuItems();
+        renderFacilitiesGallery();
+        renderWebGallery();
+        renderPromosSection();
+      }
 
       window.adminSelectTargetPhoto = (category, id) => {
+        setMediaMode('edit');
         if (targetSel) {
           targetSel.value = `${category}:${id}`;
           targetSel.dispatchEvent(new Event('change'));
+          targetSel.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
       };
 
-      if (targetSel && prevImg && prevName) {
+      window.adminDeleteWebsitePhoto = (cat, id) => {
+        if (cat === 'gallery') {
+          const current = Array.isArray(store.gallery) ? store.gallery : [...INITIAL_GALLERY];
+          const target = current.find(g => g.id === id);
+          if (!target || !confirm(`Hapus foto galeri "${target.title}" dari website?`)) return;
+          store.gallery = current.filter(g => g.id !== id);
+          try { localStorage.setItem(store.STORAGE_KEYS.GALLERY, JSON.stringify(store.gallery)); } catch(e){}
+          showToast(`Foto "${target.title}" dihapus dari galeri website!`, 'success');
+        } else if (cat === 'menu') {
+          const item = store.menu.find(m => m.id === id);
+          if (!item || !confirm(`Hapus foto dari menu "${item.name}"?`)) return;
+          item.image = '';
+          try { localStorage.setItem(store.STORAGE_KEYS.MENU, JSON.stringify(store.menu)); } catch(e){}
+          showToast(`Foto menu "${item.name}" telah dihapus!`, 'success');
+        } else if (cat === 'facility') {
+          const spaces = store.spaces || [...SPACES_FACILITIES];
+          const space = spaces.find(s => s.id === id);
+          if (!space || !confirm(`Hapus foto dari fasilitas "${space.name}"?`)) return;
+          space.image = '';
+          store.spaces = spaces;
+          try { localStorage.setItem(store.STORAGE_KEYS.SPACES, JSON.stringify(spaces)); } catch(e){}
+          showToast(`Foto fasilitas "${space.name}" telah dihapus!`, 'success');
+        } else if (cat === 'promo') {
+          const promos = store.promos || [...PROMOS_EVENTS];
+          const promo = promos.find(p => p.id === id);
+          if (!promo || !confirm(`Hapus banner foto "${promo.title}"?`)) return;
+          promo.image = '';
+          store.promos = promos;
+          try { localStorage.setItem(store.STORAGE_KEYS.PROMOS, JSON.stringify(promos)); } catch(e){}
+          showToast(`Foto promo "${promo.title}" telah dihapus!`, 'success');
+        } else if (cat === 'hero') {
+          if (!confirm('Hapus wallpaper foto utama beranda (Hero)?')) return;
+          store.heroImage = '';
+          try { localStorage.setItem(store.STORAGE_KEYS.HERO, ''); } catch(e){}
+          showToast('Wallpaper hero utama dihapus!', 'success');
+        }
+        refreshWebViews();
+      };
+
+      if (targetSel) {
         targetSel.onchange = () => {
           const [cat, id] = targetSel.value.split(':');
-          if (cat === 'menu') {
-            const m = store.menu.find(it => it.id === id);
-            if (m) { prevImg.src = m.image; prevName.textContent = m.name; }
-          } else if (cat === 'facility') {
-            const s = (store.spaces || SPACES_FACILITIES).find(it => it.id === id);
-            if (s) { prevImg.src = s.image; prevName.textContent = s.name; }
-          } else if (cat === 'promo') {
-            const p = (store.promos || PROMOS_EVENTS).find(it => it.id === id);
-            if (p) { prevImg.src = p.image; prevName.textContent = p.title; }
-          } else if (cat === 'hero') {
-            prevImg.src = store.heroImage || '';
-            prevName.textContent = "Wallpaper Utama Beranda";
+          if (cat === 'gallery') {
+            metaWrap.classList.remove('hidden');
+            const g = (Array.isArray(store.gallery) ? store.gallery : INITIAL_GALLERY).find(it => it.id === id);
+            if (g) {
+              prevName.textContent = g.title;
+              if (titleInp) titleInp.value = g.title;
+              if (catInp && g.category) catInp.value = g.category;
+              loadIntoAdminEditor(g.image, true);
+            }
+          } else {
+            metaWrap.classList.add('hidden');
+            if (cat === 'menu') {
+              const m = store.menu.find(it => it.id === id);
+              if (m) { prevName.textContent = m.name; loadIntoAdminEditor(m.image, true); }
+            } else if (cat === 'facility') {
+              const s = (store.spaces || SPACES_FACILITIES).find(it => it.id === id);
+              if (s) { prevName.textContent = s.name; loadIntoAdminEditor(s.image, true); }
+            } else if (cat === 'promo') {
+              const p = (store.promos || PROMOS_EVENTS).find(it => it.id === id);
+              if (p) { prevName.textContent = p.title; loadIntoAdminEditor(p.image, true); }
+            } else if (cat === 'hero') {
+              prevName.textContent = 'Wallpaper Utama Beranda';
+              loadIntoAdminEditor(store.heroImage || '', true);
+            }
           }
         };
+        targetSel.dispatchEvent(new Event('change'));
       }
+
+      // Editor button events
+      const rotL = document.getElementById('admin-ed-rot-l');
+      const rotR = document.getElementById('admin-ed-rot-r');
+      const flipB = document.getElementById('admin-ed-flip');
+      const resetB = document.getElementById('admin-ed-reset');
+
+      if (rotL) rotL.onclick = () => { edRot = (edRot - 90 + 360) % 360; edTouched = true; renderAdminCanvas(); };
+      if (rotR) rotR.onclick = () => { edRot = (edRot + 90) % 360; edTouched = true; renderAdminCanvas(); };
+      if (flipB) flipB.onclick = () => { edFlip *= -1; edTouched = true; renderAdminCanvas(); };
+      if (resetB) resetB.onclick = () => loadIntoAdminEditor(originalLoadedSrc || quickDataUrl || edImg.src, true);
+
+      if (edBrightInp) edBrightInp.oninput = (e) => {
+        edBright = e.target.value;
+        document.getElementById('admin-ed-bright-val').textContent = `${edBright}%`;
+        edTouched = true;
+        renderAdminCanvas();
+      };
+      if (edContrastInp) edContrastInp.oninput = (e) => {
+        edContrast = e.target.value;
+        document.getElementById('admin-ed-contrast-val').textContent = `${edContrast}%`;
+        edTouched = true;
+        renderAdminCanvas();
+      };
+      if (edFilterSel) edFilterSel.onchange = (e) => {
+        const f = e.target.value;
+        edTouched = true;
+        if (f === 'normal') { edBright = 100; edContrast = 100; edSaturate = 100; }
+        else if (f === 'warm') { edBright = 106; edContrast = 112; edSaturate = 128; }
+        else if (f === 'glow') { edBright = 118; edContrast = 108; edSaturate = 108; }
+        else if (f === 'vintage') { edBright = 95; edContrast = 124; edSaturate = 75; }
+        if (edBrightInp) { edBrightInp.value = edBright; document.getElementById('admin-ed-bright-val').textContent = `${edBright}%`; }
+        if (edContrastInp) { edContrastInp.value = edContrast; document.getElementById('admin-ed-contrast-val').textContent = `${edContrast}%`; }
+        renderAdminCanvas();
+      };
 
       if (fileInp) {
         fileInp.onchange = (e) => {
@@ -4294,9 +5452,8 @@ body {
           if (!file) return;
           const reader = new FileReader();
           reader.onload = (evt) => {
-            quickDataUrl = evt.target.result;
-            if (prevImg) prevImg.src = quickDataUrl;
-            showToast("Foto berhasil dimuat, klik Simpan untuk menerapkan");
+            loadIntoAdminEditor(evt.target.result, true);
+            showToast('Foto dimuat ke editor!', 'info');
           };
           reader.readAsDataURL(file);
         };
@@ -4305,57 +5462,127 @@ body {
       if (urlInp) {
         urlInp.oninput = (e) => {
           const val = e.target.value.trim();
-          if (val) {
-            quickDataUrl = val;
-            if (prevImg) prevImg.src = quickDataUrl;
-          }
+          if (val) loadIntoAdminEditor(val, true);
+        };
+      }
+
+      if (delBtn) {
+        delBtn.onclick = () => {
+          if (!targetSel) return;
+          const [cat, id] = targetSel.value.split(':');
+          window.adminDeleteWebsitePhoto(cat, id);
         };
       }
 
       if (saveBtn) {
         saveBtn.onclick = () => {
-          if (!quickDataUrl) {
-            showToast("Pilih file foto atau masukkan link URL terlebih dahulu", "error");
-            return;
+          if (edTouched && edImg.src) {
+            try { quickDataUrl = edCanvas.toDataURL('image/jpeg', 0.9); } catch(e) {}
           }
-          const [cat, id] = targetSel.value.split(':');
-          if (cat === 'menu') {
-            const item = store.menu.find(m => m.id === id);
-            if (item) {
-              item.image = quickDataUrl;
-              try { localStorage.setItem(store.STORAGE_KEYS.MENU, JSON.stringify(store.menu)); } catch(e){}
-              showToast(`Foto menu "${item.name}" berhasil diganti!`, 'success');
+          const finalUrl = quickDataUrl;
+
+          if (mediaMode === 'add') {
+            if (!finalUrl) {
+              showToast('Pilih file foto atau masukkan URL gambar terlebih dahulu!', 'error');
+              return;
             }
-          } else if (cat === 'facility') {
-            const spaces = store.spaces || [...SPACES_FACILITIES];
-            const space = spaces.find(s => s.id === id);
-            if (space) {
-              space.image = quickDataUrl;
-              store.spaces = spaces;
-              try { localStorage.setItem(store.STORAGE_KEYS.SPACES, JSON.stringify(spaces)); } catch(e){}
-              showToast(`Foto fasilitas "${space.name}" berhasil diganti!`, 'success');
+            const title = (titleInp && titleInp.value.trim()) || `Foto Botania #${Date.now().toString().slice(-4)}`;
+            const category = (catInp && catInp.value) || 'Suasana & Interior';
+            const current = Array.isArray(store.gallery) ? store.gallery : [...INITIAL_GALLERY];
+            current.unshift({
+              id: `gal-${Date.now()}`,
+              title,
+              category,
+              image: finalUrl,
+              createdAt: new Date().toLocaleDateString('id-ID')
+            });
+            store.gallery = current;
+            try { localStorage.setItem(store.STORAGE_KEYS.GALLERY, JSON.stringify(current)); } catch(e){}
+            showToast(`Foto "${title}" berhasil ditambahkan ke Galeri Website!`, 'success');
+          } else {
+            if (!finalUrl) {
+              showToast('Pilih file foto atau masukkan URL foto terlebih dahulu!', 'error');
+              return;
             }
-          } else if (cat === 'promo') {
-            const promos = store.promos || [...PROMOS_EVENTS];
-            const promo = promos.find(p => p.id === id);
-            if (promo) {
-              promo.image = quickDataUrl;
-              store.promos = promos;
-              try { localStorage.setItem(store.STORAGE_KEYS.PROMOS, JSON.stringify(promos)); } catch(e){}
-              showToast(`Banner promo "${promo.title}" berhasil diganti!`, 'success');
+            const [cat, id] = targetSel.value.split(':');
+            if (cat === 'gallery') {
+              const current = Array.isArray(store.gallery) ? store.gallery : [...INITIAL_GALLERY];
+              const g = current.find(it => it.id === id);
+              if (g) {
+                g.image = finalUrl;
+                if (titleInp && titleInp.value.trim()) g.title = titleInp.value.trim();
+                if (catInp && catInp.value) g.category = catInp.value;
+                store.gallery = current;
+                try { localStorage.setItem(store.STORAGE_KEYS.GALLERY, JSON.stringify(current)); } catch(e){}
+                showToast(`Foto galeri "${g.title}" berhasil diperbarui!`, 'success');
+              }
+            } else if (cat === 'menu') {
+              const item = store.menu.find(m => m.id === id);
+              if (item) {
+                item.image = finalUrl;
+                try { localStorage.setItem(store.STORAGE_KEYS.MENU, JSON.stringify(store.menu)); } catch(e){}
+                showToast(`Foto menu "${item.name}" berhasil disimpan!`, 'success');
+              }
+            } else if (cat === 'facility') {
+              const spaces = store.spaces || [...SPACES_FACILITIES];
+              const space = spaces.find(s => s.id === id);
+              if (space) {
+                space.image = finalUrl;
+                store.spaces = spaces;
+                try { localStorage.setItem(store.STORAGE_KEYS.SPACES, JSON.stringify(spaces)); } catch(e){}
+                showToast(`Foto fasilitas "${space.name}" berhasil disimpan!`, 'success');
+              }
+            } else if (cat === 'promo') {
+              const promos = store.promos || [...PROMOS_EVENTS];
+              const promo = promos.find(p => p.id === id);
+              if (promo) {
+                promo.image = finalUrl;
+                store.promos = promos;
+                try { localStorage.setItem(store.STORAGE_KEYS.PROMOS, JSON.stringify(promos)); } catch(e){}
+                showToast(`Banner promo "${promo.title}" berhasil disimpan!`, 'success');
+              }
+            } else if (cat === 'hero') {
+              store.heroImage = finalUrl;
+              try { localStorage.setItem(store.STORAGE_KEYS.HERO, finalUrl); } catch(e){}
+              showToast('Wallpaper utama beranda berhasil diperbarui!', 'success');
             }
-          } else if (cat === 'hero') {
-            store.heroImage = quickDataUrl;
-            try { localStorage.setItem(store.STORAGE_KEYS.HERO, quickDataUrl); } catch(e){}
-            const heroBg = document.getElementById('hero-main-bg');
-            if (heroBg) heroBg.src = quickDataUrl;
-            showToast("Wallpaper utama beranda berhasil diganti!", 'success');
           }
 
-          renderAdminContent();
-          renderMenuItems();
-          renderFacilitiesGallery();
-          renderPromosSection();
+          refreshWebViews();
+        };
+      }
+
+      // Filter buttons on right grid
+      document.querySelectorAll('.admin-media-filter-btn').forEach(btn => {
+        btn.onclick = () => {
+          const f = btn.dataset.filter;
+          document.querySelectorAll('.admin-media-filter-btn').forEach(b => {
+            b.className = 'admin-media-filter-btn px-3 py-1 rounded-full bg-stone-100 text-stone-700 font-semibold text-[11px]';
+          });
+          btn.className = 'admin-media-filter-btn px-3 py-1 rounded-full bg-botania text-white font-bold text-[11px]';
+          document.querySelectorAll('.admin-photo-card').forEach(card => {
+            if (f === 'all' || card.dataset.type === f) card.classList.remove('hidden');
+            else card.classList.add('hidden');
+          });
+        };
+      });
+
+      const resetAllBtn = document.getElementById('admin-media-reset-all-btn');
+      if (resetAllBtn) {
+        resetAllBtn.onclick = () => {
+          if (!confirm('Reset seluruh foto menu, fasilitas, promo, galeri, dan hero ke foto bawaan awal?')) return;
+          localStorage.removeItem(store.STORAGE_KEYS.MENU);
+          localStorage.removeItem(store.STORAGE_KEYS.SPACES);
+          localStorage.removeItem(store.STORAGE_KEYS.PROMOS);
+          localStorage.removeItem(store.STORAGE_KEYS.GALLERY);
+          localStorage.removeItem(store.STORAGE_KEYS.HERO);
+          store.menu = [...MENU_ITEMS];
+          store.spaces = [...SPACES_FACILITIES];
+          store.promos = [...PROMOS_EVENTS];
+          store.gallery = [...INITIAL_GALLERY];
+          store.heroImage = "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1920&auto=format&fit=crop";
+          showToast('Seluruh foto website dikembalikan ke awal!', 'success');
+          refreshWebViews();
         };
       }
     }
@@ -4383,6 +5610,14 @@ body {
     const navLinks = document.querySelectorAll('.nav-link-btn');
 
     function showView(viewId) {
+      if (viewId === 'admin' && store.activeRole !== 'admin') {
+        viewId = 'home';
+        if (window.location.hash === '#admin') {
+          history.replaceState(null, '', '#home');
+        }
+        showToast('Aktifkan Mode Admin untuk mengakses Dashboard Admin.', 'info');
+      }
+
       views.forEach(v => {
         if (v.id === `view-${viewId}`) v.classList.remove('hidden');
         else v.classList.add('hidden');
@@ -4395,6 +5630,18 @@ body {
 
       if (viewId === 'riwayat') renderCustomerHistory();
       if (viewId === 'admin') renderAdminContent();
+
+      // Pastikan video autoplay tetap berjalan saat berpindah tab/halaman
+      const activeSection = document.getElementById(`view-${viewId}`);
+      if (activeSection) {
+        activeSection.querySelectorAll('video[autoplay]').forEach(vid => {
+          vid.muted = true;
+          const playPromise = vid.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
+        });
+      }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -4439,13 +5686,22 @@ body {
     });
 
     function updateRolePills() {
+      const isAdmin = store.activeRole === 'admin';
       document.querySelectorAll('.active-role-pill').forEach(pill => {
-        if (store.activeRole === 'admin') {
+        if (isAdmin) {
           pill.textContent = 'Mode: Admin';
           pill.className = 'active-role-pill px-3 py-1 bg-amber-500 text-stone-900 rounded-full text-xs font-bold shadow-sm';
         } else {
           pill.textContent = 'Mode: Pelanggan';
           pill.className = 'active-role-pill px-3 py-1 bg-stone-100 text-stone-700 hover:bg-stone-200 rounded-full text-xs font-semibold border border-stone-300';
+        }
+      });
+
+      document.querySelectorAll('.admin-only-link, .admin-nav-item-link').forEach(el => {
+        if (isAdmin) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
         }
       });
     }
@@ -4470,57 +5726,20 @@ body {
     });
     updateCurrencyButtons();
 
-    // Auth modal
-    const authModal = document.getElementById('auth-modal');
-    document.querySelectorAll('.open-auth-btn').forEach(btn => {
-      btn.onclick = () => {
-        if (store.user && store.user.isLoggedIn) {
-          if (confirm(`Halo ${store.user.name}, ingin keluar dari akun Anda?`)) {
-            store.logout();
-            showToast('Anda telah keluar akun', 'info');
-            updateUserDisplay();
-          }
-        } else {
-          if (authModal) authModal.classList.remove('hidden');
-        }
-      };
-    });
-
-    const closeAuthBtn = document.getElementById('close-auth-modal');
-    if (closeAuthBtn && authModal) closeAuthBtn.onclick = () => authModal.classList.add('hidden');
-
-    const authForm = document.getElementById('auth-login-form');
-    if (authForm) {
-      authForm.onsubmit = (e) => {
-        e.preventDefault();
-        const name = document.getElementById('auth-name')?.value.trim() || 'Tamu Botania';
-        const phone = document.getElementById('auth-phone')?.value.trim() || '085156204526';
-        const email = document.getElementById('auth-email')?.value.trim() || 'pelanggan@botania.id';
-
-        store.login(name, phone, email);
-        if (authModal) authModal.classList.add('hidden');
-        updateUserDisplay();
-        showToast(`Selamat datang, ${name}!`, 'success');
-      };
-    }
-
-    function updateUserDisplay() {
-      document.querySelectorAll('.user-name-display').forEach(el => {
-        if (store.user && store.user.isLoggedIn) {
-          el.textContent = store.user.name.split(' ')[0];
-        } else {
-          el.textContent = 'Masuk';
-        }
-      });
-    }
-    updateUserDisplay();
-
-    // Render Highlights, Facilities, Promos, Testimonials
+    // Render Highlights, Facilities, Gallery, Promos, Testimonials
     const heroBg = document.getElementById('hero-main-bg');
-    if (heroBg && store.heroImage) heroBg.src = store.heroImage;
+    if (heroBg) {
+      if (store.heroImage) {
+        heroBg.src = store.heroImage;
+        heroBg.classList.remove('hidden');
+      } else {
+        heroBg.classList.add('hidden');
+      }
+    }
 
     renderLandingHighlights();
     renderFacilitiesGallery();
+    renderWebGallery();
     renderPromosSection();
     renderTestimonials();
 
@@ -4534,6 +5753,479 @@ body {
     setupTimeSlots();
     setupReservationEvents();
     setupAdminEvents();
+
+    // Contact WhatsApp Form handler
+    const contactForm = document.getElementById('contact-whatsapp-form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const cName = document.getElementById('contact-name')?.value.trim() || '-';
+        const cPhone = document.getElementById('contact-phone')?.value.trim() || '-';
+        const cTopic = document.getElementById('contact-topic')?.value || 'Pertanyaan Umum';
+        const cMsg = document.getElementById('contact-message')?.value.trim() || '-';
+
+        const waText =
+          `*PESAN PENGUNJUNG - BOTANIA COFFEE & EATERY*\n` +
+          `-----------------------------------\n` +
+          `👤 *Nama*: ${cName}\n` +
+          `📱 *No. WhatsApp*: ${cPhone}\n` +
+          `🏷️ *Topik*: ${cTopic}\n\n` +
+          `💬 *Pesan*:\n${cMsg}\n` +
+          `-----------------------------------\n` +
+          `Dikirim melalui halaman Kontak Website Botania.`;
+
+        const waUrl = `https://wa.me/${CONFIG.adminPhoneIntl}?text=${encodeURIComponent(waText)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        showToast('Pesan Anda disiapkan & diarahkan ke WhatsApp Admin Botania!', 'success');
+        contactForm.reset();
+      });
+    }
+
+    // Contact Tab Switcher (Customer Service <-> Pengaduan)
+    window.botaniaSwitchContactTab = (tab) => {
+      const btnCs = document.getElementById('tab-btn-cs');
+      const btnPengaduan = document.getElementById('tab-btn-pengaduan');
+      const panelCs = document.getElementById('panel-contact-cs');
+      const panelPengaduan = document.getElementById('panel-contact-pengaduan');
+      if (!btnCs || !btnPengaduan || !panelCs || !panelPengaduan) return;
+
+      if (tab === 'pengaduan') {
+        btnPengaduan.className = 'py-2.5 px-3 rounded-xl bg-amber-600 text-white shadow-sm transition flex items-center justify-center gap-1.5';
+        btnCs.className = 'py-2.5 px-3 rounded-xl text-stone-600 hover:text-stone-900 transition flex items-center justify-center gap-1.5';
+        panelPengaduan.classList.remove('hidden');
+        panelCs.classList.add('hidden');
+        const card = document.getElementById('contact-forms-card');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        btnCs.className = 'py-2.5 px-3 rounded-xl bg-botania text-white shadow-sm transition flex items-center justify-center gap-1.5';
+        btnPengaduan.className = 'py-2.5 px-3 rounded-xl text-stone-600 hover:text-stone-900 transition flex items-center justify-center gap-1.5';
+        panelCs.classList.remove('hidden');
+        panelPengaduan.classList.add('hidden');
+      }
+      if (window.lucide) window.lucide.createIcons();
+    };
+
+    // Complaint Form Handler (Komplain ala Shopee + Pilih Foto Menu + Upload Foto Bukti)
+    let selectedComplaintMenuId = '';
+    let complaintMenuSearchQuery = '';
+    const complaintMenuGrid = document.getElementById('complaint-menu-picker-grid');
+    const complaintMenuSearch = document.getElementById('complaint-menu-search');
+    const complaintSelectedPill = document.getElementById('complaint-selected-menu-pill');
+    const complaintSelectedImg = document.getElementById('complaint-selected-menu-img');
+    const complaintSelectedName = document.getElementById('complaint-selected-menu-name');
+    const complaintClearMenuBtn = document.getElementById('complaint-clear-menu-btn');
+
+    function renderComplaintMenuPicker() {
+      if (!complaintMenuGrid) return;
+      const q = complaintMenuSearchQuery.toLowerCase().trim();
+      const items = (store.menu || MENU_ITEMS).filter(m => !q || m.name.toLowerCase().includes(q));
+
+      if (items.length === 0) {
+        complaintMenuGrid.innerHTML = `<div class="col-span-full py-6 text-center text-stone-400 text-[11px]">Menu tidak ditemukan.</div>`;
+        return;
+      }
+
+      complaintMenuGrid.innerHTML = items.map(m => {
+        const isSelected = m.id === selectedComplaintMenuId;
+        return `
+          <button 
+            type="button" 
+            class="text-left rounded-xl overflow-hidden border transition flex flex-col bg-white ${
+              isSelected ? 'border-amber-600 ring-2 ring-amber-500/40 bg-amber-50/40' : 'border-stone-200 hover:border-amber-400'
+            }"
+            onclick="window.botaniaPickComplaintMenu('${m.id}')"
+          >
+            <div class="relative h-16 w-full bg-stone-100 overflow-hidden">
+              ${m.image ? `<img src="${m.image}" alt="${m.name}" class="w-full h-full object-cover" loading="lazy" />` : `<div class="w-full h-full flex items-center justify-center text-stone-300 text-[10px]">No Foto</div>`}
+              ${isSelected ? `<span class="absolute top-1 right-1 px-1.5 py-0.5 rounded-full bg-amber-600 text-white text-[9px] font-bold shadow">✓ Dipilih</span>` : ''}
+            </div>
+            <div class="p-1.5">
+              <div class="font-bold text-[10px] text-stone-900 truncate" title="${m.name}">${m.name}</div>
+              <div class="text-[9px] text-botania font-semibold">${formatIDR(m.idrPrice)}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.botaniaPickComplaintMenu = (menuId) => {
+      const m = (store.menu || MENU_ITEMS).find(it => it.id === menuId);
+      if (!m) return;
+      selectedComplaintMenuId = menuId;
+      const prodInp = document.getElementById('complaint-product');
+      if (prodInp) prodInp.value = m.name;
+      if (complaintSelectedImg) complaintSelectedImg.src = m.image || '';
+      if (complaintSelectedName) complaintSelectedName.textContent = m.name;
+      if (complaintSelectedPill) complaintSelectedPill.classList.remove('hidden');
+      renderComplaintMenuPicker();
+    };
+
+    if (complaintClearMenuBtn) {
+      complaintClearMenuBtn.onclick = () => {
+        selectedComplaintMenuId = '';
+        const prodInp = document.getElementById('complaint-product');
+        if (prodInp) prodInp.value = '';
+        if (complaintSelectedPill) complaintSelectedPill.classList.add('hidden');
+        renderComplaintMenuPicker();
+      };
+    }
+
+    if (complaintMenuSearch) {
+      complaintMenuSearch.addEventListener('input', (e) => {
+        complaintMenuSearchQuery = e.target.value;
+        renderComplaintMenuPicker();
+      });
+    }
+
+    renderComplaintMenuPicker();
+
+    let selectedComplaintFacilityId = '';
+    let complaintFacilitySearchQuery = '';
+    const complaintFacilityGrid = document.getElementById('complaint-facility-picker-grid');
+    const complaintFacilitySearch = document.getElementById('complaint-facility-search');
+    const complaintSelectedFacilityPill = document.getElementById('complaint-selected-facility-pill');
+    const complaintSelectedFacilityImg = document.getElementById('complaint-selected-facility-img');
+    const complaintSelectedFacilityName = document.getElementById('complaint-selected-facility-name');
+    const complaintClearFacilityBtn = document.getElementById('complaint-clear-facility-btn');
+
+    function renderComplaintFacilityPicker() {
+      if (!complaintFacilityGrid) return;
+      const q = complaintFacilitySearchQuery.toLowerCase().trim();
+      const items = (store.spaces || SPACES_FACILITIES).filter(f => !q || f.name.toLowerCase().includes(q) || (f.tagline || '').toLowerCase().includes(q));
+
+      if (items.length === 0) {
+        complaintFacilityGrid.innerHTML = `<div class="col-span-full py-6 text-center text-stone-400 text-[11px]">Fasilitas tidak ditemukan.</div>`;
+        return;
+      }
+
+      complaintFacilityGrid.innerHTML = items.map(f => {
+        const isSelected = f.id === selectedComplaintFacilityId;
+        return `
+          <button 
+            type="button" 
+            class="text-left rounded-xl overflow-hidden border transition flex flex-col bg-white ${
+              isSelected ? 'border-amber-600 ring-2 ring-amber-500/40 bg-amber-50/40' : 'border-stone-200 hover:border-amber-400'
+            }"
+            onclick="window.botaniaPickComplaintFacility('${f.id}')"
+          >
+            <div class="relative h-16 w-full bg-stone-100 overflow-hidden">
+              ${f.image ? `<img src="${f.image}" alt="${f.name}" class="w-full h-full object-cover" loading="lazy" />` : `<div class="w-full h-full flex items-center justify-center text-stone-300 text-[10px]">No Foto</div>`}
+              ${isSelected ? `<span class="absolute top-1 right-1 px-1.5 py-0.5 rounded-full bg-amber-600 text-white text-[9px] font-bold shadow">✓ Dipilih</span>` : ''}
+            </div>
+            <div class="p-1.5">
+              <div class="font-bold text-[10px] text-stone-900 truncate" title="${f.name}">${f.name}</div>
+              <div class="text-[9px] text-botania font-semibold truncate">${f.tagline || 'Fasilitas Botania'}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.botaniaPickComplaintFacility = (facilityId) => {
+      const f = (store.spaces || SPACES_FACILITIES).find(it => it.id === facilityId);
+      if (!f) return;
+      selectedComplaintFacilityId = facilityId;
+      const prodInp = document.getElementById('complaint-product');
+      if (prodInp) prodInp.value = f.name;
+      if (complaintSelectedFacilityImg) complaintSelectedFacilityImg.src = f.image || '';
+      if (complaintSelectedFacilityName) complaintSelectedFacilityName.textContent = f.name;
+      if (complaintSelectedFacilityPill) complaintSelectedFacilityPill.classList.remove('hidden');
+      renderComplaintFacilityPicker();
+    };
+
+    if (complaintClearFacilityBtn) {
+      complaintClearFacilityBtn.onclick = () => {
+        selectedComplaintFacilityId = '';
+        const prodInp = document.getElementById('complaint-product');
+        if (prodInp) prodInp.value = '';
+        if (complaintSelectedFacilityPill) complaintSelectedFacilityPill.classList.add('hidden');
+        renderComplaintFacilityPicker();
+      };
+    }
+
+    if (complaintFacilitySearch) {
+      complaintFacilitySearch.addEventListener('input', (e) => {
+        complaintFacilitySearchQuery = e.target.value;
+        renderComplaintFacilityPicker();
+      });
+    }
+
+    renderComplaintFacilityPicker();
+
+    const complaintMenuPickerWrapper = document.getElementById('complaint-menu-picker-wrapper');
+    const complaintFacilityPickerWrapper = document.getElementById('complaint-facility-picker-wrapper');
+    const syncComplaintMenuPickerVisibility = () => {
+      const selectedType = document.querySelector('input[name="complaint-type"]:checked')?.value || '';
+      const isMenuComplaint = selectedType === 'Produk / Menu Makanan & Minuman';
+      const isFacilityComplaint = selectedType === 'Kebersihan & Fasilitas Ruangan';
+      if (complaintMenuPickerWrapper) {
+        complaintMenuPickerWrapper.classList.toggle('hidden', !isMenuComplaint);
+      }
+      if (complaintFacilityPickerWrapper) {
+        complaintFacilityPickerWrapper.classList.toggle('hidden', !isFacilityComplaint);
+      }
+      if (!isMenuComplaint) {
+        if (selectedComplaintMenuId) {
+          const prodInp = document.getElementById('complaint-product');
+          if (prodInp) prodInp.value = '';
+        }
+        selectedComplaintMenuId = '';
+        if (complaintSelectedPill) complaintSelectedPill.classList.add('hidden');
+        renderComplaintMenuPicker();
+      }
+      if (!isFacilityComplaint) {
+        if (selectedComplaintFacilityId) {
+          const prodInp = document.getElementById('complaint-product');
+          if (prodInp) prodInp.value = '';
+        }
+        selectedComplaintFacilityId = '';
+        if (complaintSelectedFacilityPill) complaintSelectedFacilityPill.classList.add('hidden');
+        renderComplaintFacilityPicker();
+      }
+    };
+
+    document.querySelectorAll('input[name="complaint-type"]').forEach((radio) => {
+      radio.addEventListener('change', syncComplaintMenuPickerVisibility);
+    });
+    const complaintFormEl = document.getElementById('complaint-whatsapp-form');
+    if (complaintFormEl) {
+      complaintFormEl.addEventListener('reset', () => setTimeout(syncComplaintMenuPickerVisibility, 0));
+    }
+    syncComplaintMenuPickerVisibility();
+
+    let complaintPhotos = [];
+    const complaintPhotoInp = document.getElementById('complaint-photo-input');
+    const complaintPhotoGrid = document.getElementById('complaint-photo-preview-grid');
+    const complaintPhotoCount = document.getElementById('complaint-photo-count');
+
+    function compressComplaintImage(file, callback) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 700;
+          let w = img.naturalWidth;
+          let h = img.naturalHeight;
+          if (Math.max(w, h) > maxDim) {
+            const ratio = maxDim / Math.max(w, h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          const cx = c.getContext('2d');
+          cx.drawImage(img, 0, 0, w, h);
+          callback(c.toDataURL('image/jpeg', 0.8));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderComplaintPhotoPreviews() {
+      if (complaintPhotoCount) complaintPhotoCount.textContent = `${complaintPhotos.length} / 4 Foto`;
+      if (!complaintPhotoGrid) return;
+
+      if (complaintPhotos.length === 0) {
+        complaintPhotoGrid.classList.add('hidden');
+        complaintPhotoGrid.innerHTML = '';
+        return;
+      }
+
+      complaintPhotoGrid.classList.remove('hidden');
+      complaintPhotoGrid.innerHTML = complaintPhotos.map((src, idx) => `
+        <div class="relative rounded-xl overflow-hidden border border-stone-300 bg-white aspect-square group">
+          <img src="${src}" alt="Bukti Komplain ${idx + 1}" class="w-full h-full object-cover" />
+          <button 
+            type="button" 
+            class="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center shadow"
+            onclick="window.botaniaRemoveComplaintPhoto(${idx})"
+            title="Hapus Foto"
+          >✕</button>
+        </div>
+      `).join('');
+    }
+
+    window.botaniaRemoveComplaintPhoto = (idx) => {
+      complaintPhotos.splice(idx, 1);
+      renderComplaintPhotoPreviews();
+    };
+
+    if (complaintPhotoInp) {
+      complaintPhotoInp.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        const remaining = 4 - complaintPhotos.length;
+        if (remaining <= 0) {
+          showToast('Maksimal 4 foto bukti komplain.', 'error');
+          return;
+        }
+        files.slice(0, remaining).forEach(file => {
+          if (!file.type.startsWith('image/')) return;
+          compressComplaintImage(file, (dataUrl) => {
+            if (complaintPhotos.length < 4) {
+              complaintPhotos.push(dataUrl);
+              renderComplaintPhotoPreviews();
+            }
+          });
+        });
+        complaintPhotoInp.value = '';
+      });
+    }
+
+    function renderComplaintHistory() {
+      const listEl = document.getElementById('complaint-history-list');
+      const badgeEl = document.getElementById('complaint-history-badge');
+      if (!listEl) return;
+
+      let list = [];
+      try {
+        const raw = localStorage.getItem('botania_complaints');
+        list = raw ? JSON.parse(raw) : [];
+      } catch(e) { list = []; }
+
+      if (badgeEl) badgeEl.textContent = `${list.length} Tiket Komplain`;
+
+      if (list.length === 0) {
+        listEl.innerHTML = `
+          <div class="col-span-full py-10 text-center text-stone-400 bg-stone-50 rounded-2xl border border-stone-200">
+            Belum ada tiket komplain yang diajukan. Gunakan formulir komplain di atas jika Anda mengalami kendala produk atau pelayanan.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = list.map((item, idx) => {
+        const waFollowUp = `https://wa.me/${CONFIG.adminPhoneIntl}?text=${encodeURIComponent(
+          `*TINDAK LANJUT KOMPLAIN ${item.id}*\nNama: ${item.name}\nJenis: ${item.category}\nProduk/Pesanan: ${item.product || '-'}\nSolusi: ${item.solution || '-'}\nDetail: ${item.detail}\n(${(item.photos || []).length} foto bukti dilampirkan di website)`
+        )}`;
+        return `
+          <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono font-bold text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-md text-[11px]">${item.id}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">${item.status || 'Menunggu Tinjauan'}</span>
+              </div>
+              <div>
+                <div class="font-bold text-stone-900">${item.category}</div>
+                <div class="text-[11px] text-stone-500">Pelapor: <strong>${item.name}</strong> • ${item.createdAt || ''}</div>
+                ${item.product ? `<div class="text-[11px] text-botania font-semibold mt-0.5">Produk/Pesanan: ${item.product}</div>` : ''}
+                ${item.solution ? `<div class="text-[11px] text-amber-800 font-semibold">Solusi Diajukan: ${item.solution}</div>` : ''}
+              </div>
+              <p class="text-stone-600 bg-white p-2.5 rounded-xl border border-stone-200 leading-relaxed">"${item.detail}"</p>
+              ${(item.photos && item.photos.length > 0) ? `
+                <div>
+                  <span class="text-[10px] font-bold text-stone-500 uppercase block mb-1">Foto Bukti Pelanggan (${item.photos.length}):</span>
+                  <div class="grid grid-cols-4 gap-1.5">
+                    ${item.photos.map((ph, pIdx) => `
+                      <a href="${ph}" target="_blank" class="block aspect-square rounded-lg overflow-hidden border border-stone-300 bg-white" title="Lihat foto bukti ${pIdx + 1}">
+                        <img src="${ph}" alt="Bukti ${pIdx + 1}" class="w-full h-full object-cover" />
+                      </a>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+            <div class="pt-2 border-t border-stone-200 flex items-center justify-between gap-2">
+              <a href="${waFollowUp}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp py-1.5 px-3 text-[11px] font-bold">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                <span>Lanjutkan di WhatsApp</span>
+              </a>
+              <button type="button" class="text-[11px] text-red-600 hover:underline font-semibold" onclick="window.botaniaDeleteComplaint(${idx})">
+                Hapus Tiket
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    window.botaniaDeleteComplaint = (idx) => {
+      try {
+        const raw = localStorage.getItem('botania_complaints');
+        const list = raw ? JSON.parse(raw) : [];
+        list.splice(idx, 1);
+        localStorage.setItem('botania_complaints', JSON.stringify(list));
+        renderComplaintHistory();
+        showToast('Tiket komplain dihapus.', 'info');
+      } catch(e) {}
+    };
+
+    renderComplaintHistory();
+
+    const complaintForm = document.getElementById('complaint-whatsapp-form');
+    if (complaintForm) {
+      complaintForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('complaint-name')?.value.trim() || '-';
+        const phone = document.getElementById('complaint-phone')?.value.trim() || '-';
+        const category = document.querySelector('input[name="complaint-type"]:checked')?.value || 'Produk / Menu';
+        const product = document.getElementById('complaint-product')?.value.trim() || '-';
+        const visitDate = document.getElementById('complaint-date')?.value || '-';
+        const solution = document.getElementById('complaint-solution')?.value || '-';
+        const detail = document.getElementById('complaint-detail')?.value.trim() || '-';
+        const ticketId = `KMP-BOT-${Math.floor(1000 + Math.random() * 9000)}`;
+        const attachedPhotos = [...complaintPhotos];
+
+        try {
+          const raw = localStorage.getItem('botania_complaints');
+          const list = raw ? JSON.parse(raw) : [];
+          list.unshift({
+            id: ticketId,
+            name,
+            phone,
+            category,
+            product,
+            visitDate,
+            solution,
+            detail,
+            photos: attachedPhotos,
+            status: 'Menunggu Tinjauan CS',
+            createdAt: new Date().toLocaleString('id-ID')
+          });
+          localStorage.setItem('botania_complaints', JSON.stringify(list.slice(0, 20)));
+        } catch(err) {
+          showToast('Penyimpanan penuh, coba kurangi jumlah foto bukti.', 'error');
+        }
+
+        const ticketBox = document.getElementById('complaint-ticket-box');
+        const ticketIdEl = document.getElementById('complaint-ticket-id');
+        if (ticketIdEl) ticketIdEl.textContent = ticketId;
+        if (ticketBox) ticketBox.classList.remove('hidden');
+
+        const photoNote = attachedPhotos.length > 0
+          ? `📸 *Foto Bukti*: ${attachedPhotos.length} foto dilampirkan (akan saya kirimkan di chat ini)`
+          : `📸 *Foto Bukti*: Tidak ada foto dilampirkan`;
+
+        const waText =
+          `*PENGAJUAN KOMPLAIN PELANGGAN - BOTANIA*\n` +
+          `-----------------------------------\n` +
+          `🎫 *Nomor Tiket*: ${ticketId}\n` +
+          `👤 *Nama Pelanggan*: ${name}\n` +
+          `📱 *No. WhatsApp*: ${phone}\n` +
+          `📂 *Jenis Komplain*: ${category}\n` +
+          `🍽️ *Produk / Pesanan*: ${product}\n` +
+          `📅 *Tgl Kejadian*: ${visitDate}\n` +
+          `🤝 *Solusi Diajukan*: ${solution}\n` +
+          `${photoNote}\n\n` +
+          `📝 *Alasan & Detail Komplain*:\n${detail}\n` +
+          `-----------------------------------\n` +
+          `Mohon peninjauan dan penyelesaian dari tim Botania. Terima kasih.`;
+
+        const waUrl = `https://wa.me/${CONFIG.adminPhoneIntl}?text=${encodeURIComponent(waText)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        showToast(`Komplain ${ticketId} berhasil diajukan!`, 'success');
+        complaintForm.reset();
+        selectedComplaintMenuId = '';
+        if (complaintSelectedPill) complaintSelectedPill.classList.add('hidden');
+        renderComplaintMenuPicker();
+        complaintPhotos = [];
+        renderComplaintPhotoPreviews();
+        renderComplaintHistory();
+      });
+    }
 
     // Store subscriptions
     store.subscribe((event) => {
@@ -4616,8 +6308,15 @@ body {
     container.innerHTML = spaces.map(space => `
       <div class="bg-white rounded-3xl overflow-hidden border border-stone-200/80 shadow-sm card-hover flex flex-col justify-between">
         <div>
-          <div class="relative h-52 w-full overflow-hidden">
-            <img src="${space.image}" alt="${space.name}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" loading="lazy" />
+          <div class="relative h-52 w-full overflow-hidden bg-stone-200">
+            ${space.image ? `
+              <img src="${space.image}" alt="${space.name}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" loading="lazy" />
+            ` : `
+              <div class="w-full h-full flex flex-col items-center justify-center bg-stone-100 text-stone-400 text-xs gap-1">
+                <i data-lucide="image-off" class="w-8 h-8 text-stone-300"></i>
+                <span>Foto fasilitas dihapus</span>
+              </div>
+            `}
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
             <div class="absolute bottom-4 left-4 right-4 text-white">
               <span class="badge-gold text-[10px] py-0.5 px-2 bg-black/40 text-amber-300 border-amber-300/30">${space.tagline}</span>
@@ -4645,6 +6344,37 @@ body {
     `).join('');
   }
 
+  function renderWebGallery() {
+    const container = document.getElementById('web-gallery-grid');
+    if (!container) return;
+
+    const gallery = Array.isArray(store.gallery) ? store.gallery : INITIAL_GALLERY;
+
+    if (gallery.length === 0) {
+      container.innerHTML = `
+        <div class="col-span-full py-12 text-center text-stone-400 text-xs bg-white rounded-3xl border border-stone-200">
+          Belum ada foto di galeri. Admin dapat menambahkan foto baru dari Dashboard Admin.
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = gallery.map(g => `
+      <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm card-hover group">
+        <div class="relative h-48 bg-stone-100 overflow-hidden">
+          <img src="${g.image}" alt="${g.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+          <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-botania text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow">
+            ${g.category || 'Galeri'}
+          </span>
+        </div>
+        <div class="p-3.5">
+          <h4 class="font-serif font-bold text-sm text-stone-900 truncate" title="${g.title}">${g.title}</h4>
+          <p class="text-[10px] text-stone-400 mt-0.5">${g.createdAt || 'Botania Gallery'}</p>
+        </div>
+      </div>
+    `).join('');
+  }
+
   function renderPromosSection() {
     const container = document.getElementById('promos-events-grid');
     if (!container) return;
@@ -4654,8 +6384,15 @@ body {
     container.innerHTML = promos.map(item => `
       <div class="bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-sm card-hover flex flex-col justify-between">
         <div>
-          <div class="relative h-44 w-full overflow-hidden">
-            <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" />
+          <div class="relative h-44 w-full overflow-hidden bg-stone-100">
+            ${item.image ? `
+              <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" />
+            ` : `
+              <div class="w-full h-full flex flex-col items-center justify-center bg-stone-100 text-stone-400 text-xs gap-1">
+                <i data-lucide="image-off" class="w-7 h-7 text-stone-300"></i>
+                <span>Banner belum tersedia</span>
+              </div>
+            `}
             <span class="absolute top-3 left-3 badge-gold shadow">${item.badge}</span>
           </div>
           <div class="p-5">
